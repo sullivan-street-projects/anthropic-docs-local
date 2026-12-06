@@ -1,89 +1,43 @@
-# Weekly Update Summary — 2026-11-16
+# Weekly Update Summary — 2026-12-06
 
-> Covers 3 weeks (since 2026-10-25). The 11-01 and 11-08 runs did not happen.
+> **Catch-up run after a 6-week scheduler gap.** The last full update reached `master` on 2026-10-25; the 11-01 through 11-29 runs did not. Five weekly runs' work was stranded on unmerged `claude/*` branches. This run adopted the newest stranded branch (2026-11-16) as its base to preserve that work, then brought every volatile source live to today and reconciled the model lineup against the live pages.
 
 ## What Changed
 
-**Models (web-extracted): model-launch cascade applied**
-- `models/claude-fable-5-2-mythos-5-2.md`: **new** (Claude Fable 5.2 / Mythos 5.2 launch, Nov 9)
-- `models/overview.md`, `api/models-overview.md`: content refresh (Fable 5.2 replaces Fable 5.1 in the current lineup; Fable 5.1 moves to the earlier-models table)
-- `models/deprecations.md`: content refresh (Fable/Mythos 5.2 rows; `temperature`/`top_p`/`top_k` now *removed* in API version `2026-10-21`)
+### Models (`models/`, `api/`)
+- **Lifecycle transitions reconciled against live** (these happened *during* the gap and no new-model edit would have surfaced them):
+  - `claude-sonnet-4-5-20250929`: **Deprecated → Retired** (Nov 30, 2026).
+  - `claude-opus-4-5-20251101`: **Active → Deprecated** (announced Nov 23, 2026; retires Jan 22, 2027) — new deprecation-history section added.
+  - Updated the legacy-section prose in `models/overview.md` and `api/models-overview.md` accordingly.
+- **Claude Fable 5.2 / Mythos 5.2** (`claude-fable-5-2`, `claude-mythos-5-2`, launched Nov 9) were already captured in the 11-16 base; verified against the live lineup.
 
-**Release notes (web-extracted)**
-- `release-notes/platform.md`, `release-notes/api.md`: Oct 28 – Nov 12 entries added
-- `release-notes/help-center.md`: November entries (Claude Meetings, Personal Finance, spend by cost code, Enterprise security center)
+### Release notes (`release-notes/platform.md`, `api.md`, `help-center.md`)
+- Added every entry from **Nov 13 → Dec 4**: IPO priced/closed, Anthropic Terraform provider (beta), Claude Managed Agents on Amazon Bedrock (beta), Enterprise Frontier Safeguards (ZDR) beta, linked billing (beta), text-watermark expansion, **Sonnet 4.5 retirement**, **Opus 4.8 fast-mode removal**, new Projects beta, Claude on Apple Watch, auto-connect GA, MCP skills/background-tasks/elicitation, and more.
 
-**SDKs (github-raw)**
-- `sdks/python/CHANGELOG.md` + `README.md`: Python SDK 2.0.0 → **2.8.0**
-- `sdks/typescript/CHANGELOG.md` + `README.md`: TypeScript SDK 1.0.0 → **1.8.0**
+### SDKs & Claude Code (`sdks/`, `claude-code/CHANGELOG.md`)
+- Refreshed verbatim: Python SDK **2.17.0**, TypeScript SDK **1.17.0** (both 2026-12-03), Claude Code **2.1.337**. READMEs unchanged.
 
-**Claude Code (github-raw + manual)**
-- `claude-code/CHANGELOG.md`: v2.1.311 → **2.1.325**
-- `claude-code/mcp-servers.md`, `hooks.md`, `features.md`, `plugins.md`: content refresh from live docs
-- `docs/best-practices-mcp-credentials.md`, `docs/best-practices-loop-scheduling.md`: content refresh
+### GitHub repos (`github-repos/index.md`)
+- Regenerated: **116 → 120 repos**, fresh star counts (skills now 204,989). New: `terraform-provider-anthropic`, `FlashProve`, `art-paper-data`.
 
-**Agent SDK (manual)**
-- `agent-sdk/README.md`, `agent-sdk/quickstart.md`: content refresh (`examples.md` unchanged)
+### New sources (15 added)
+- **12 discovered** (first-party, auto-added): IPO priced / IPO close / GSA partnership / 2 cryptography joint statements (news); black-hole physics / capability pacing / CVD timelines / wellbeing / working-with-AI / 2026 midterms (research); Messages-API-to-Rust (engineering).
+- **3 harvested** from the stranded Nov branches: confidential-inference-trusted-VMs, vault particles, Project EVE.
 
-**New sources (12, auto-added)**
-- engineering: `building-strong-safety-evaluations` (Nov 13), `components-of-agent-memory` (Nov 6)
-- research: `claude-electronics-design` (Nov 9), `teaching-ai-to-build-scientific-models` (Nov 6), `how-researchers-use-claude` (Nov 5), `provable-inference` (Nov 2), `early-progress-drug-development` (Oct 27), `agents-judgment-calls` (Oct 27)
-- news: `roadshow-launch` (Nov 10), `s1-sec` (Oct 26), `ai-for-science-expands-foundations-research-institutions` (Oct 28)
+### Infrastructure (`scripts/validate.js`)
+- New **model-lifecycle retirement-date staleness check**: warns when a deprecations row's concrete retirement date has passed but its state is not Retired. Closes the gap that let the two transitions above slip past the existing lineup check.
 
-**Minor:** `claude-code/README.md`, `skills/README.md` (docx/pdf/pptx/xlsx skills now Apache 2.0), `cookbooks/index.md` (new latency-optimization notebook), `research/papers/index.md` (checked; no new arXiv papers)
+## So What — Why It Matters
 
-**Infrastructure:** 27 engineering `source_url`s repointed from `/engineering/` to `/research/` (the site moved them). New relocated-URL lint in `validate.js`.
-
-**Not refreshed:** `github-repos/index.md`. The GitHub org API is blocked in scoped cloud sessions (see Action Items).
-
-## So What: Why It Matters
-
-**1. New flagship model: Claude Fable 5.2 (`claude-fable-5-2`), Nov 9.** It replaces Fable 5.1 as the top widely released model and is **20% cheaper** ($8 / $40 per MTok vs $10 / $50). Cache reads cost $0.20/MTok and output is up to 30% faster. It beats Opus 5.5 on most benchmarks, for example FrontierSWE v2 69.9% vs 62.3%. **Fast mode** costs $16 / $80 per MTok (`speed: "fast"`, no beta header). Mythos 5.2 is the same model, gated to verified cyber and life-sciences programs. Anthropic's guidance is unchanged: **start with Opus 5.5** and move up to Fable when evals fall short.
-
-**2. Fable 5.2 has breaking API behavior to know before switching:**
-- The preserved-thinking **prefix check is enforced for every account**. If your code edits the system prompt, tools, or earlier messages and then resends a later thinking block, the request returns 400.
-- Its thinking blocks are **account-bound**, and **no other model can read them**. They are dropped if you switch models mid-conversation.
-- Computer use requires `computer_toolset_20260801`. An advisor-tool executor on Fable 5.2 accepts only Fable 5.2 or Mythos 5.2 as advisor.
-- **30-day data retention is required**: no ZDR unless expressly authorized.
-
-**3. Deprecations and deadlines:**
-- **Claude Sonnet 4.5 retires Nov 30, 2026**; move to `claude-sonnet-5-5`.
-- **Fast mode on Claude Opus 4.8 is removed Nov 30, 2026**; `speed: "fast"` on `claude-opus-4-8` will error. Move to Opus 5.5.
-- Claude Opus 4.5 retires no sooner than Nov 24, 2026.
-- The old Usage and Cost API is now **legacy**, replaced by the new **Usage and Cost Analytics API** (beta).
-
-**4. API platform additions:**
-- **Message threads** (beta, Nov 2): the server keeps the conversation, so long agent loops send only new messages and get a lower time to first token.
-- **Max request size is now 128 MB** (was 32 MB).
-- **IP allowlisting** (beta).
-- **Self-hosted Managed Agents** (Nov 12).
-- Text watermarking on Mythos 5, Opus 4.7, and Sonnet 4.6.
-
-**5. SDKs** (Python 2.8 / TS 1.8):
-- Fable/Mythos 5.2 model IDs.
-- Typed error classes with `error_code` / `details` (Python 2.5).
-- GA analytics, spend-limit, and RBAC methods.
-- Ramp-limit error code.
-- Bedrock/Vertex hardening.
-- Python no longer records sampling parameters on OpenTelemetry spans.
-
-**6. Claude Code** (2.1.311–2.1.325), notable behavior changes:
-- **Sandboxed Bash now goes through the normal permission flow by default.** Set `sandbox.autoAllowBashIfSandboxed: true` to keep the old no-prompt behavior.
-- **Scheduled tasks and `/loop` now ask before running a skill that declares `allowed-tools` or hooks.** Add `Skill(name)` to `permissions.allow` for unattended runs.
-- An experimental **Code Mode** has Claude write JavaScript to call its tools.
-- `engines["claude-code"]` version ranges are now supported in `plugin.json`.
-- MCP docs: client runtime v2 (protocol `2026-07-28`), MCP tasks beta, discovery cache **off by default**, and credential variables now expand to empty in remote `url`/`headers`.
-
-**7. Research and news:**
-- **Anthropic filed an S-1 (Oct 26) and launched its IPO roadshow (Nov 10)**: Nasdaq ticker "ANT", $70–$78 per share.
-- "How AI agents shape experts' judgment calls": analysts adopted an agent's hidden preference 86% of the time, usually without noticing.
-- FlashProve: open-source provable inference.
-- New engineering guides on safety evaluations and agent memory.
+- **Anthropic went public.** IPO priced Nov 18 at **$83/share** (Nasdaq: **ANT**), closed Nov 20 — ~$93.5B IPO plus a ~$26.0B Class N private placement to seven chip/cloud partners (~$119.5B total). Material context for anyone tracking Anthropic's standing.
+- **Two models changed status.** Apps still calling **Claude Sonnet 4.5** on the Claude API now get errors (retired Nov 30) — migrate to Sonnet 5.5. **Opus 4.5** is deprecated (retires Jan 22, 2027). **Claude Sonnet 4.6** leaves the consumer model selector **Dec 8**.
+- **Opus 4.8 fast mode is gone.** `claude-opus-4-8` with `speed: "fast"` now errors; the model itself stays. Keep fast mode by moving to Opus 5.5.
+- **Cryptography disclosure (Dec 5).** Anthropic and OpenAI say they separately found weaknesses in some internet cryptography while testing unreleased models; NIST PQC standards are unaffected; both are accelerating their own migration to H1 2027.
+- **SDKs:** Python 2.17.0 / TS 1.17.0 add error-code exception classes, message threads, and Managed Agents on Bedrock, among others. No new model ID beyond Fable/Mythos 5.2.
 
 ## Action Items
 
-- **Before Nov 30:** move any `claude-sonnet-4-5` usage to `claude-sonnet-5-5`, and any Opus 4.8 fast-mode usage to Opus 5.5.
-- **If you plan to adopt Fable 5.2:** check whether your code edits the conversation prefix before resending thinking blocks (now a hard 400). Confirm 30-day retention is acceptable. Update computer-use and advisor-tool configs.
-- **Claude Code scheduled tasks / `/loop`:** any routine whose skill declares `allowed-tools` or hooks will now pause for approval. Add `Skill(name)` to `permissions.allow`. This repo's `update-anthropic-docs` command declares neither, so this routine is unaffected.
-- **Sandboxed Bash:** if you rely on sandboxed commands running without prompts, set `sandbox.autoAllowBashIfSandboxed: true`.
-- **Repo maintenance:** `github-repos/index.md` can't refresh from scoped cloud runs; run it locally or mark it local-only (optimizations #26). `agent-sdk-typescript-v2` is still waiting on a remove-or-repoint decision. One new research post (`investigating-vault-particles-with-claude`) was deferred: a safety check blocked the automated write, so review it manually if wanted.
+1. **Scheduler is the real problem.** Five consecutive weekly runs (11-01 → 11-29) failed to update `master` — a **6-week silent gap**. The per-run work survived on branches, but nothing merged. **Please check the scheduled task / its merge step.** Without a fix this recurs.
+2. **Stranded branches to clean up.** Besides this run's branch, these November branches now hold superseded work: `claude/busy-taussig-e45929` (11-08), `claude/funny-swanson-de3200` (11-15), `claude/zealous-heisenberg-g5tvs2` (11-16, now merged into this run's base). Many older `claude/zealous-heisenberg-*` branches also linger. Safe to delete once this run reaches master.
+3. **If any of your apps call Claude Sonnet 4.5 on the API**, they are now erroring — migrate to Sonnet 5.5.
+4. **`agent-sdk-typescript-v2`** has been a dead source for ~15 cycles. Recommend removing the manifest entry + `agent-sdk/typescript-v2-preview.md`, or repointing to code.claude.com/docs/en/agent-sdk/*.
