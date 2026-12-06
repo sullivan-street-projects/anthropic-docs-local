@@ -29,15 +29,35 @@ Improvements deferred: N
 
 ## Trends (auto-generated)
 
-Total cycles logged: 14
-Total improvements applied: 12 (this cycle: 27 relocated source_urls updated per Phase 4e + a relocated-URL lint in validate.js)
-Total improvements deferred: 9 (new: the github-api source cannot refresh from scoped cloud sessions; reinforced #18 and #25)
-Most-improved infrastructure: scripts/validate.js (truncation detection → PDF integrity → model-lineup consistency → metadata timestamp consistency → github-repos index self-consistency → relocated-URL lint) / tasks/lessons.md
-Most-informative category: models this cycle (Claude Fable 5.2 / Mythos 5.2 launch, Nov 9: $8/$40, fast mode, prefix check enforced for all accounts); claude-code (MCP runtime v2, MCP tasks beta, hook input changes); release-notes (message threads, 128 MB requests, Opus 4.8 fast-mode deprecation, self-hosted Managed Agents)
-Staleness alerts: agent-sdk-typescript-v2 (github.com/anthropics/agent-sdk) — now unverifiable from this session (proxy 403, not a 404); still escalated for removal. github-repos-index (github-api) not refreshed this cycle — org API blocked by session repo scoping.
-Last cycle: 2026-11-16 — 2 improvements applied, 1 deferred, model-launch cascade applied (Fable/Mythos 5.2), 12 sources auto-added (1 deferred: write blocked), 0 agent stalls (6 background agents, batches ≤6), 0 validation errors
+Total cycles logged: 15
+Total improvements applied: 13 (this cycle: a model-lifecycle retirement-date staleness check in validate.js)
+Total improvements deferred: 9 (reinforced #18 and #25)
+Most-improved infrastructure: scripts/validate.js (truncation detection → PDF integrity → model-lineup consistency → metadata timestamp consistency → github-repos index self-consistency → relocated-URL lint → model-lifecycle retirement-date staleness) / tasks/lessons.md
+Most-informative category: models this cycle (Fable 5.2/Mythos 5.2 already in the 11-16 base; the live signal was two lifecycle TRANSITIONS — Sonnet 4.5 retired, Opus 4.5 deprecated); release-notes (IPO priced/closed, Terraform provider, Managed Agents on Bedrock, EFS, linked billing, Opus 4.8 fast-mode removal); engineering (Messages API → Rust: shadow-traffic verification mirrors verify-from-disk)
+Staleness alerts: agent-sdk-typescript-v2 (github.com/anthropics/agent-sdk) — not re-fetched (known dead); still escalated for removal (#18). threat-intelligence-report-september-2026.md still flagged truncated. NOTE: the org GitHub API WAS reachable this session (120 repos fetched) — g5tvs2's 11-16 "scoped session 403" did not apply here.
+Last cycle: 2026-12-06 — catch-up after a 6-week scheduler gap; adopted the stranded 11-16 branch as base; 1 code improvement (lifecycle-staleness check), 12 sources auto-added + 3 harvested, 2 model-lifecycle transitions reconciled against live, github-repos regenerated (120), 228/228 hashes verified, 0 errors
 
 ## Entries
+
+### 2026-12-06 — Update: all (6-week catch-up)
+
+Content changes analyzed: 14 modified + 15 added (12 discovery + 3 harvested); base was the stranded 2026-11-16 branch
+Improvements identified: 1 applied (code), 2 already-aligned, 1 reinforced-deferred
+
+**Applied (LOW effort, code):**
+
+- The model cascade recurred this cycle not through a new-model edit but through **lifecycle status transitions** that the existing lineup-consistency check cannot see: `claude-sonnet-4-5-20250929` Deprecated → Retired (Nov 30) and `claude-opus-4-5-20251101` Active → Deprecated (Nov 23). The lineup check only asserts *Active* IDs appear in the overviews, so a status gone stale because a retirement date rolled past would ship silently (and so would "retires Nov 30" prose after Nov 30). → Added a **Layer-4 model-lifecycle staleness check** in `validate.js`: it parses the deprecations Model Status table and warns when a row's concrete "Tentative Retirement Date" (ignoring "Not sooner than…", "To be announced", "N/A") is now in the past while the state is not Retired ("No model-deprecation rows past their retirement date"). Verified positive (clean) and negative (flags an injected stale Deprecated Sonnet 4.5 row).
+
+**Already aligned (content independently validates our infra):**
+
+- `engineering/migrating-api-to-rust.md` (new): the Python→Rust Messages API rewrite was verified by **shadowing production traffic against the new service and using production as the oracle** (input match 98% → 99.6%), and an audit found 100+ *weakened* test assertions among ~700 tests. This is exactly our verify-from-disk / recompute-sha256 / validate-as-independent-oracle posture, plus a caution that a passing test suite can be hollow — the same reason we recompute hashes from disk rather than trusting an agent's report. No change needed.
+- `research/measuring-capabilities-pacing-frontier.md` (new, Jared Kaplan): argues a single metric (pretraining loss) "can be gamed" and misses RL gains, so capability pacing should **track several measures together with embedded evaluators** — the same multi-layer, no-single-point-of-truth design as our 5-layer `validate.js`. Aligned.
+
+**Reinforced-deferred:**
+
+- `agent-sdk-typescript-v2` (`github.com/anthropics/agent-sdk`) — still the standing dead source (#18 lifecycle_status). Not re-fetched, not auto-deleted (Phase 4e); removal still escalated to the user.
+
+**Process note (honest):** the dominant event this cycle was operational, not doctrinal — a **6-week scheduler gap** left five full updates stranded on unmerged branches. Recovery (adopt newest ff-able branch + bring volatiles live) is recorded as a lessons.md workflow pattern. The scheduler failure itself is surfaced to the user as the top action item.
 
 ### 2026-11-16 — Update: all
 

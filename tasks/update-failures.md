@@ -18,6 +18,17 @@ Track source-specific failures with resolutions. Review at session start to avoi
 
 ## Log
 
+### 2026-12-06 — scheduler gap: 5 weekly runs stranded on unmerged branches (INFRASTRUCTURE, not a source)
+
+- **Error**: No full update reached `master` between 2026-10-25 and 2026-12-06 (6 weeks). `git branch -r --no-merged master` showed the 11-08 (`busy-taussig-e45929`), 11-15 (`funny-swanson-de3200`), and 11-16 (`zealous-heisenberg-g5tvs2`) runs had each committed a full update to their own branch but the fast-forward-to-master step never landed; the 11-01, 11-22, and 11-29 runs appear not to have run at all. master sat at 2026-10-25 the whole time.
+- **Resolution**: Reset this worktree branch to the newest stranded branch (g5tvs2, 11-16; master was still an ancestor, so ff-able), preserving all November work, then brought the volatile sources live to 2026-12-06 and reconciled the model lineup against the live pages (two lifecycle transitions had stacked up — Sonnet 4.5 retired, Opus 4.5 deprecated). Harvested 3 unique one-off posts from the 11-08 branch. One clean commit, ff-pushed to master.
+- **Prevention**: Surface the scheduler failure to the user as the top action item — a 6-week silent gap is the real defect, bigger than any single doc change. The recovery pattern is recorded in lessons.md ("A skipped-scheduler GAP strands prior work…"). Also added a validate.js model-lifecycle retirement-date staleness check so a stale status (from dates passing during a gap) is flagged automatically next time.
+
+### 2026-12-06 — agent-sdk-typescript-v2 (confirmed dead, ~15th cycle) + no actively-fetched failures
+
+- **Note**: `https://github.com/anthropics/agent-sdk` remains dead (not re-fetched; known). All actively-fetched sources succeeded this run: 3 github-raw CHANGELOGs via curl (Python 2.17.0, TS 1.17.0, Claude Code 2.1.337; READMEs + skills/cookbooks unchanged); live model-deprecations/overview/api-overview and platform/api/help-center release-notes pages (via the built-in browser); org GitHub API pages 1–2 (**reachable this session**, 120 repos — contra the 11-16 scoped-403 note); 12 new-source fetches via 3 parallel **foreground** web-fetch agents (no background agents → zero 600s-watchdog stalls). 0 sha256 mismatches after single-writer reconcile; **228/228 hashes verified**. Only "failure" was the known-dead agent-sdk source, intentionally not fetched.
+- **Prevention**: Remove the `agent-sdk-typescript-v2` manifest entry + `agent-sdk/typescript-v2-preview.md`, or repoint to code.claude.com/docs/en/agent-sdk/*. Still escalated to the user (Phase 4e; permanent deletion needs confirmation). Optimizations item #18.
+
 ### 2026-11-16 — github-repos-index (github-api) not refreshed
 
 - **Error**: `https://api.github.com/orgs/anthropics/repos?per_page=100` returned HTTP 403 via curl and `gh`: "This GitHub API path is not available: sessions are bound to their configured repositories."

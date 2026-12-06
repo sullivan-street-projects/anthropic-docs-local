@@ -19,6 +19,22 @@ Track new sources found per discovery run. Prevents re-discovering or missing so
 
 ## Log
 
+### 2026-12-06 — Discovery Run (Phase 2.5, 6-week catch-up)
+
+- **Context**: first run since 2026-10-25 (the 11-01…11-29 scheduled runs stranded their work on unmerged `claude/*` branches). Base adopted = the newest stranded branch (`zealous-heisenberg-g5tvs2`, 11-16), which had already added ~16 Nov sources + the Fable 5.2/Mythos 5.2 model page.
+- **New sources found**: 12 untracked first-party anthropic.com URLs (all HTTP 200, all distinct — verified via parallel foreground web-fetch agents); all 12 auto-added per unattended policy.
+- **Added** (12):
+  - news (5): `news-anthropic-prices-ipo` (Nov 18 — IPO priced $83/share, Nasdaq "ANT"), `news-ipo-close` (Nov 20 — closed; ~$93.5B IPO + ~$26.0B Class N private placement to AMD/Broadcom/Google/Micron/Microsoft/NVIDIA/TSMC = ~$119.5B), `news-expanding-partnership-gsa` (Oct 27 — 40% gov discount, ~$1B savings), `news-joint-statement-post-quantum-cryptography` (Dec 2 — 9-company statement), `news-joint-statement-cryptography` (Dec 5 — Anthropic+OpenAI found crypto weaknesses, migrating own systems to H1 2027)
+  - research (6): `research-claude-black-hole-physics` (Nov 17 — Fable 5.2 solves 2 black-hole problems), `research-measuring-capabilities-pacing-frontier` (Dec 4 — Kaplan), `research-coordinated-vulnerability-disclosure-timelines` (Nov 16 — CVD 90→30/45 days), `research-wellbeing-ai-use` (Dec 2), `research-working-with-ai` (Nov 23 — Economics), `research-2026-midterms` (Dec 3 — distinct from the tracked `news/2026-us-midterms`)
+  - engineering (1): `engineering-migrating-api-to-rust` (Nov 25 — Messages API Python→Rust, −70% CPU; URL under `/research/`)
+- **Harvested from stranded branches** (3, publication snapshots, not re-fetched): `engineering-confidential-inference-trusted-vms` (source_url corrected to `/research/`), `research-investigating-vault-particles`, `research-project-eve-mmorpgs` — plus their manifest entries from `busy-taussig-e45929` (11-08).
+- **Already in the 11-16 base (not re-added)**: Fable 5.2/Mythos 5.2 model page + ~16 Nov posts (agents-judgment-calls, claude-electronics-design, provable-inference, teaching-ai-to-build-scientific-models, early-progress-drug-development, how-researchers-use-claude, building-strong-safety-evaluations, components-of-agent-memory, s1-sec, roadshow-launch, ai-for-science-…, etc.).
+- **GitHub repos**: org API reachable this session (contra the 11-16 "scoped 403"). 116 → **120** repos; new since 10-25: `terraform-provider-anthropic` (⭐55, 11-02), `FlashProve` (⭐1125, 10-30), `art-paper-data` (⭐3, 11-14). Index regenerated with fresh star counts (skills now 204,989).
+- **SDK versions**: npm @anthropic-ai/sdk (TS) **1.17.0**, PyPI anthropic **2.17.0** (both 2026-12-03) — in sync with the refreshed CHANGELOGs. The only new model ID across the 6-week window was `claude-fable-5-2`/`claude-mythos-5-2` (SDK 2026-11-09), already captured in the 11-16 base.
+- **arXiv**: no new Anthropic-authored papers (name collision; a METR third-party assessment surfaced but is not first-party). `research-papers-index` left at its real date.
+- **Deferred/candidate**: `anthropic.com/research/claude-code-expertise` surfaced in search but did not appear on the live research index front page (likely older / already covered) — revisit next cycle. METR's Nov 5 AI-R&D acceleration assessment (third-party, not first-party) — not added.
+- **Staleness**: `agent-sdk-typescript-v2` still dead (~15th cycle); removal escalated to user, not auto-deleted.
+
 ### 2026-10-25 — Discovery Run (Phase 2.5, during update)
 
 - **New sources found**: 6 untracked first-party anthropic.com URLs; all 6 auto-added per unattended-run policy.
