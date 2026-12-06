@@ -1,6 +1,6 @@
 ---
 title: "Help Center Release Notes"
-source_url: "https://support.claude.com/en/articles/12138966-release-notes"
+source_url: "https://claude.com/changelog"
 source_type: "web-extracted"
 fetched_at: "2026-12-06T00:00:00Z"
 category: "release-notes"

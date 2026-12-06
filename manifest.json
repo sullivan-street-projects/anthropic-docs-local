@@ -33,10 +33,10 @@
       "local_path": "claude-code/features.md",
       "source_url": "https://code.claude.com/docs/en/features-overview",
       "source_type": "manual",
-      "last_fetched": "2026-11-16T00:00:00Z",
+      "last_fetched": "2026-12-06T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "ae5d46ceb327f07d87a5f70356eaaf5cd151e289ed24427b4f518ffd11baa2b9"
+      "sha256": "b161ff342783c87ada9a981762f1f4d61c0a680ed9e78652ebeac9ec58f6d653"
     },
     {
       "id": "claude-code-hooks",
@@ -45,10 +45,10 @@
       "local_path": "claude-code/hooks.md",
       "source_url": "https://code.claude.com/docs/en/hooks",
       "source_type": "manual",
-      "last_fetched": "2026-11-16T00:00:00Z",
+      "last_fetched": "2026-12-06T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "93a2a3aaa06a3224100ae83904a2a15e3ed1bb815227e6db8818b8fa371ea4f3"
+      "sha256": "043e7d78c0fb966af0a2d753550b6930926578604e8f0db6b6cd2d470f409b93"
     },
     {
       "id": "claude-code-mcp",
@@ -57,10 +57,10 @@
       "local_path": "claude-code/mcp-servers.md",
       "source_url": "https://code.claude.com/docs/en/mcp",
       "source_type": "manual",
-      "last_fetched": "2026-11-16T00:00:00Z",
+      "last_fetched": "2026-12-06T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "69da22e13831bff320ca6d26155ec53d5aaee88fff487d6614197e09938b92f0"
+      "sha256": "4e53c60d622d66d5bc9006fdf1e561d04ba668612350955ea03fe0842ffb123e"
     },
     {
       "id": "claude-code-plugins",
@@ -69,10 +69,10 @@
       "local_path": "claude-code/plugins.md",
       "source_url": "https://code.claude.com/docs/en/plugins",
       "source_type": "manual",
-      "last_fetched": "2026-11-16T00:00:00Z",
+      "last_fetched": "2026-12-06T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "506e6889ac6dbd7b624ab8d98285fa8a3cb580fd677a1a73e803ce90c5834e54"
+      "sha256": "52af3536ec3c5300ccf88ad3706361c33a52be5e18931c76fafd8df064380c5e"
     },
     {
       "id": "claude-code-best-practices",
@@ -273,12 +273,12 @@
       "name": "Help Center Release Notes",
       "category": "release-notes",
       "local_path": "release-notes/help-center.md",
-      "source_url": "https://support.claude.com/en/articles/12138966-release-notes",
+      "source_url": "https://claude.com/changelog",
       "source_type": "web-extracted",
       "last_fetched": "2026-12-06T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "321c52715d7230bcad16d526704c0cafc3b5649051186e203cad35e890674c34"
+      "sha256": "5bf43c04641b1917c51bb9a6f55fc47456ecd7b94585bd79897b3a219ab0667f"
     },
     {
       "id": "api-overview",

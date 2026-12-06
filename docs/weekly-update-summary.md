@@ -24,8 +24,13 @@
 - **12 discovered** (first-party, auto-added): IPO priced / IPO close / GSA partnership / 2 cryptography joint statements (news); black-hole physics / capability pacing / CVD timelines / wellbeing / working-with-AI / 2026 midterms (research); Messages-API-to-Rust (engineering).
 - **3 harvested** from the stranded Nov branches: confidential-inference-trusted-VMs, vault particles, Project EVE.
 
+### Manual sources (`claude-code/`)
+- Verified the 4 Claude Code manual docs (`hooks.md`, `features.md`, `mcp-servers.md`, `plugins.md`) against the live `.md` doc endpoints. Hook-event taxonomy is identical (15 events); the newest CHANGELOG items (`built_in` on MCP hook input, Enterprise Admin Console managed hooks, skill `background` frontmatter) are **not yet in the live docs**, so correctly not added locally. Timestamps bumped to reflect verification. The `agent-sdk/*` and `docs/best-practices-*` manual docs were not re-verified this run.
+
 ### Infrastructure (`scripts/validate.js`)
 - New **model-lifecycle retirement-date staleness check**: warns when a deprecations row's concrete retirement date has passed but its state is not Retired. Closes the gap that let the two transitions above slip past the existing lineup check.
+- Harvested a **`local_path` path-containment guard** (errors when a manifest `local_path` is absolute or escapes the repo root) from the stranded 11-08 branch — a security check g5tvs2's lineage never had.
+- Also adopted the `.md`-endpoint doc-fetch technique (append `.md` to any `code.claude.com`/`platform.claude.com` docs URL for verbatim, untruncated Markdown) into `lessons.md`.
 
 ## So What — Why It Matters
 
@@ -37,7 +42,7 @@
 
 ## Action Items
 
-1. **Scheduler is the real problem.** Five consecutive weekly runs (11-01 → 11-29) failed to update `master` — a **6-week silent gap**. The per-run work survived on branches, but nothing merged. **Please check the scheduled task / its merge step.** Without a fix this recurs.
-2. **Stranded branches to clean up.** Besides this run's branch, these November branches now hold superseded work: `claude/busy-taussig-e45929` (11-08), `claude/funny-swanson-de3200` (11-15), `claude/zealous-heisenberg-g5tvs2` (11-16, now merged into this run's base). Many older `claude/zealous-heisenberg-*` branches also linger. Safe to delete once this run reaches master.
+1. **The scheduler is the real problem — and there appear to be TWO scheduled tasks.** No run updated `master` between 2026-10-25 and today (a 6-week silent gap), yet runs kept firing. The unmerged branches split by timezone: `zealous-heisenberg-*` commit at UTC (`+0000`) and go back to **July** without ever merging (a **cloud routine**), while `funny-swanson`/`busy-taussig` commit at `-0500` (a **local run**) and merged fine through 10-25, then stopped in November. **Please check for two overlapping scheduled tasks** — likely one cloud routine whose fast-forward-to-master step has silently failed for months, and the local one that stopped merging in November. This is the top item; without a fix it recurs.
+2. **Stranded branches to review (not blanket-delete).** This run harvested the unique work worth keeping from the November branches — `busy-taussig` (11-08)'s `local_path` containment check and `funny-swanson` (11-15)'s `.md`-endpoint lesson — into this commit. The older `zealous-heisenberg-*` cloud branches may still carry distinct meta-synthesis commits that were **not** reviewed line-by-line. Recommend reviewing before deleting rather than assuming they're superseded. This run deletes only its own branch (`claude/sharp-austin-243006`) after merge.
 3. **If any of your apps call Claude Sonnet 4.5 on the API**, they are now erroring — migrate to Sonnet 5.5.
 4. **`agent-sdk-typescript-v2`** has been a dead source for ~15 cycles. Recommend removing the manifest entry + `agent-sdk/typescript-v2-preview.md`, or repointing to code.claude.com/docs/en/agent-sdk/*.
