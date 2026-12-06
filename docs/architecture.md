@@ -1,23 +1,23 @@
 ---
 title: "Architecture Overview"
-generated_at: "2026-11-16T13:14:01.520Z"
+generated_at: "2026-12-06T14:23:18.116Z"
 generator: "scripts/generate-architecture.js"
 ---
 
 # Anthropic Docs Local - Architecture
 
-> Auto-generated from manifest.json on 2026-11-16
+> Auto-generated from manifest.json on 2026-12-06
 
 ## Overview
 
 | Metric | Value |
 |--------|-------|
-| Total Sources | 213 |
+| Total Sources | 228 |
 | Research Papers | 14 |
 | Categories | 12 |
 | Schema Version | 1.0.0 |
-| Last Full Update | 2026-11-16T00:00:00Z |
-| Last Discovery Run | 2026-11-16T00:00:00Z |
+| Last Full Update | 2026-12-06T00:00:00Z |
+| Last Discovery Run | 2026-12-06T00:00:00Z |
 
 ## Source Types Distribution
 
@@ -25,7 +25,7 @@ generator: "scripts/generate-architecture.js"
 |------|-------|-------------|
 | github-raw | 8 | Direct fetch from GitHub raw URLs |
 | github-api | 1 | GitHub API endpoint parsing |
-| web-extracted | 193 | WebFetch with content extraction |
+| web-extracted | 208 | WebFetch with content extraction |
 | manual | 9 | Agent-synthesized from internal docs |
 | arxiv-pdfs | 2 | Downloaded PDF papers |
 
@@ -33,7 +33,7 @@ generator: "scripts/generate-architecture.js"
 
 | Status | Count | Description |
 |--------|-------|-------------|
-| auto | 183 | High-confidence sources, auto-trusted |
+| auto | 198 | High-confidence sources, auto-trusted |
 | needs-review | 0 | Should be periodically human-verified |
 | human-verified | 0 | Recently verified by human |
 
@@ -128,6 +128,8 @@ generator: "scripts/generate-architecture.js"
 | [Redesigning source control at Anthropic](../engineering/redesigning-source-control.md) | web-extracted | 0.85 |
 | [Building strong safety evaluations](../engineering/building-strong-safety-evaluations.md) | web-extracted | 0.85 |
 | [The components of agent memory](../engineering/components-of-agent-memory.md) | web-extracted | 0.85 |
+| [Confidential Inference via Trusted Virtual Machines](../engineering/confidential-inference-trusted-vms.md) | web-extracted | 0.85 |
+| [Migrating our Messages API to Rust](../engineering/migrating-api-to-rust.md) | web-extracted | 0.85 |
 
 ### github-repos
 
@@ -215,6 +217,11 @@ generator: "scripts/generate-architecture.js"
 | [Anthropic launches roadshow for proposed initial public offering](../news/roadshow-launch.md) | web-extracted | 0.85 |
 | [Anthropic files S-1 with the SEC for proposed initial public offering](../news/s1-sec.md) | web-extracted | 0.85 |
 | [AI for Science expands to foundations and research institutions](../news/ai-for-science-expands-foundations-research-institutions.md) | web-extracted | 0.85 |
+| [Anthropic prices initial public offering](../news/anthropic-prices-initial-public-offering.md) | web-extracted | 0.85 |
+| [Anthropic announces closing of IPO and concurrent private placement](../news/ipo-close.md) | web-extracted | 0.85 |
+| [Expanding our partnership with GSA](../news/expanding-partnership-gsa.md) | web-extracted | 0.85 |
+| [Joint statement on transition to post-quantum cryptography](../news/joint-statement-post-quantum-cryptography.md) | web-extracted | 0.85 |
+| [Joint statement from Anthropic and OpenAI on recent advances in cryptography](../news/joint-statement-cryptography.md) | web-extracted | 0.85 |
 
 ### release-notes
 
@@ -292,6 +299,14 @@ generator: "scripts/generate-architecture.js"
 | [Claude can design electronic prototypes from start to finish](../research/claude-electronics-design.md) | web-extracted | 0.85 |
 | [Teaching AI to build scientific models](../research/teaching-ai-to-build-scientific-models.md) | web-extracted | 0.85 |
 | [AI for scientific discovery: How researchers use Claude](../research/how-researchers-use-claude.md) | web-extracted | 0.85 |
+| [Investigating vault particles with Claude](../research/investigating-vault-particles-with-claude.md) | web-extracted | 0.85 |
+| [Project EVE: Claude plays MMORPGs](../research/project-eve-claude-plays-mmorpgs.md) | web-extracted | 0.85 |
+| [Claude solves two open problems in the physics of black holes](../research/claude-black-hole-physics.md) | web-extracted | 0.85 |
+| [Measuring model capabilities for pacing the frontier](../research/measuring-capabilities-pacing-frontier.md) | web-extracted | 0.85 |
+| [Updating our coordinated vulnerability disclosure policy timelines](../research/coordinated-vulnerability-disclosure-timelines.md) | web-extracted | 0.85 |
+| [Wellbeing and AI use: a study of 2,000 Claude users](../research/wellbeing-ai-use.md) | web-extracted | 0.85 |
+| [Working with AI](../research/working-with-ai.md) | web-extracted | 0.85 |
+| [Looking back on the 2026 midterms](../research/2026-midterms.md) | web-extracted | 0.85 |
 
 ### sdks
 
@@ -395,7 +410,9 @@ anthropic-docs-local/
 │   ├── swe-bench-sonnet.md
 │   ├── redesigning-source-control.md
 │   ├── building-strong-safety-evaluations.md
-│   └── components-of-agent-memory.md
+│   ├── components-of-agent-memory.md
+│   ├── confidential-inference-trusted-vms.md
+│   └── migrating-api-to-rust.md
 ├── github-repos/
 │   └── index.md
 ├── models/
@@ -470,7 +487,12 @@ anthropic-docs-local/
 │   ├── public-benefit-fund.md
 │   ├── roadshow-launch.md
 │   ├── s1-sec.md
-│   └── ai-for-science-expands-foundations-research-institutions.md
+│   ├── ai-for-science-expands-foundations-research-institutions.md
+│   ├── anthropic-prices-initial-public-offering.md
+│   ├── ipo-close.md
+│   ├── expanding-partnership-gsa.md
+│   ├── joint-statement-post-quantum-cryptography.md
+│   └── joint-statement-cryptography.md
 ├── release-notes/
 │   ├── platform.md
 │   ├── api.md
@@ -539,7 +561,15 @@ anthropic-docs-local/
 │   ├── agents-judgment-calls.md
 │   ├── claude-electronics-design.md
 │   ├── teaching-ai-to-build-scientific-models.md
-│   └── how-researchers-use-claude.md
+│   ├── how-researchers-use-claude.md
+│   ├── investigating-vault-particles-with-claude.md
+│   ├── project-eve-claude-plays-mmorpgs.md
+│   ├── claude-black-hole-physics.md
+│   ├── measuring-capabilities-pacing-frontier.md
+│   ├── coordinated-vulnerability-disclosure-timelines.md
+│   ├── wellbeing-ai-use.md
+│   ├── working-with-ai.md
+│   └── 2026-midterms.md
 ├── sdks/
 │   ├── README.md
 │   ├── CHANGELOG.md

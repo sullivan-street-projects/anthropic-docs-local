@@ -2,7 +2,7 @@
 title: "Model Deprecations"
 source_url: "https://platform.claude.com/docs/en/about-claude/model-deprecations"
 source_type: "web-extracted"
-fetched_at: "2026-11-16T00:00:00Z"
+fetched_at: "2026-12-06T00:00:00Z"
 category: "models"
 ---
 
@@ -64,13 +64,13 @@ To identify usage of deprecated models:
 | `claude-opus-4-8`            | Active        | N/A               | Not sooner than May 28, 2027       |
 | `claude-opus-4-7`            | Active        | N/A               | Not sooner than April 16, 2027     |
 | `claude-opus-4-6`            | Active        | N/A               | Not sooner than February 5, 2027   |
-| `claude-opus-4-5-20251101`   | Active        | N/A               | Not sooner than November 24, 2026  |
+| `claude-opus-4-5-20251101`   | Deprecated    | November 23, 2026 | January 22, 2027                   |
 | `claude-opus-4-1-20250805`   | Retired       | June 5, 2026      | August 5, 2026                     |
 | `claude-opus-4-20250514`     | Retired       | April 14, 2026    | June 15, 2026                      |
 | `claude-sonnet-5-5`          | Active        | N/A               | Not sooner than September 28, 2027 |
 | `claude-sonnet-5`            | Active        | N/A               | Not sooner than June 30, 2027      |
 | `claude-sonnet-4-6`          | Active        | N/A               | Not sooner than February 17, 2027  |
-| `claude-sonnet-4-5-20250929` | Deprecated    | September 30, 2026 | November 30, 2026                 |
+| `claude-sonnet-4-5-20250929` | Retired       | September 30, 2026 | November 30, 2026                 |
 | `claude-sonnet-4-20250514`   | Retired       | April 14, 2026    | June 15, 2026                      |
 | `claude-3-7-sonnet-20250219` | Retired       | October 28, 2025  | February 19, 2026                  |
 | `claude-haiku-5-5`           | Active        | N/A               | Not sooner than October 7, 2027    |
@@ -80,7 +80,21 @@ To identify usage of deprecated models:
 
 ## Deprecation History
 
+### 2026-11-23: Claude Opus 4.5 model
+
+On November 23, 2026, Anthropic notified developers using Claude Opus 4.5 of its upcoming retirement on the Claude API.
+
+| Retirement Date  | Deprecated Model           | Recommended Replacement |
+| :--------------- | :------------------------- | :---------------------- |
+| January 22, 2027 | `claude-opus-4-5-20251101` | `claude-opus-5-5`       |
+
+This retirement includes `claude-opus-4-5`, the same model's ID without a date.
+
+To migrate, see Migrating from Claude Opus 4.5 or earlier in the Claude Opus 5.5 migration guide.
+
 ### 2026-09-30: Claude Sonnet 4.5 model
+
+This model was retired on Anthropic-operated platforms on November 30, 2026. It is available as a deprecated model on Amazon Bedrock (bedrock-runtime).
 
 On September 30, 2026, Anthropic notified developers using Claude Sonnet 4.5 of its upcoming retirement on the Claude API.
 

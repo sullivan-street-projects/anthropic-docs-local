@@ -2,7 +2,7 @@
 title: "Help Center Release Notes"
 source_url: "https://support.claude.com/en/articles/12138966-release-notes"
 source_type: "web-extracted"
-fetched_at: "2026-11-16T00:00:00Z"
+fetched_at: "2026-12-06T00:00:00Z"
 category: "release-notes"
 ---
 
@@ -14,7 +14,87 @@ Updates to Claude consumer and business applications.
 
 ---
 
+## December 2026
+
+### December 4, 2026
+
+- Inference hooks can now check uploaded files (beta): your organization's endpoint can deny covered file uploads in claude.ai before Claude stores them.
+
+### December 3, 2026
+
+- Anthropic Terraform provider (beta): manage Claude Platform resources as code (source address `anthropics/anthropic`).
+
+### December 2, 2026
+
+- Mobile app access controls: Owners on Team and Enterprise plans can restrict or block access to their organization from the Claude mobile apps.
+- Sensitivity-label blocking generally available: Claude won't read content with the Microsoft Purview labels your organization blocks, in the Microsoft 365 connector or Claude for Word, Excel, PowerPoint, and Outlook (best-effort).
+- Claude Science (beta) access moving into Claude on the web and desktop app; the standalone Claude Science app will close.
+
+### December 1, 2026
+
+- Claude Design has moved into Claude; the standalone site at claude.ai/design closes December 14 (move or download projects first).
+- Claude Managed Agents for Amazon Bedrock available in beta (supported regions).
+- Claude for Apple Watch available on all plans.
+- Claude auto-connect generally available: once an admin enables it, members with a matching account connect to supported apps on first use with no sign-in screen.
+
+---
+
 ## November 2026
+
+### November 30, 2026
+
+- The Plugins page (one place to find, add, and manage what you add to Claude) starts rolling out to Team plans, Enterprise to follow.
+- Claude Sonnet 4.5 is now retired: requests to it on the Claude API return an error — move apps to Claude Sonnet 5.5.
+- New Projects (Claude runs related work as parallel threads) now in beta on Team and Enterprise plans.
+
+### November 24, 2026
+
+- Claude Security plugin for Claude Code (beta) triages existing findings, analyzes a repository's attack surface, and reviews pull requests in GitHub Actions.
+- Claude Sonnet 4.6 leaves the model selector December 8 on Free, Pro, Max, and Ultra — switch chats to Claude Sonnet 5.5 before then.
+- Install a Claude artifact as a desktop app on Mac or Windows, with its own icon and window (beta).
+- Quiz, translation, and link cards now answer on the iPhone and Android apps.
+- MCP servers can now deliver skills (beta); for Team/Enterprise `/login` members, Skills over MCP stays off until an admin enables it.
+- MCP tool calls can start a background task (GA) in new chats in unified Claude and in Claude Code on the web.
+- MCP elicitation generally available (Pro, Max, Ultra): servers can pause a call to ask for input via form or link.
+- Monthly recap now generally available on mobile.
+
+### November 23, 2026
+
+- Enterprise Frontier Safeguards (EFS) in public beta: misuse detection compatible with zero data retention.
+- The earlier version of Claude Security is retired; most Enterprise projects moved automatically to the latest version.
+- Claude Opus 4.5 is now deprecated: retires January 22, 2027 on the Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), and Microsoft Foundry (AWS lists May 23, 2027 for Amazon Bedrock).
+- Claude Ship available in beta for GitHub repositories on Team and Enterprise: Code Review (GA) plus PR Steward and Claude Approvals (public beta).
+
+### November 20, 2026
+
+- A refreshed look is rolling out to Claude for iOS (iOS 26 or later).
+- Enterprise Admin Console can now manage Claude Code and Claude for Excel, PowerPoint, Word, and Outlook (beta).
+- Computer use rolling out in beta to Team and Enterprise, off until an Owner turns it on.
+- Plugins, skills, and connectors move to one Plugins page on Free, Pro, Max, and Ultra plans.
+
+### November 19, 2026
+
+- Design and Slides in beta on Claude Desktop (version 4.16336.0 or later) through a third-party provider.
+
+### November 18, 2026
+
+- Block files and email by Microsoft Purview sensitivity label (Enterprise public beta; best-effort).
+- Claude Console gets new navigation: sidebar sections, with search, docs, and credit balance in a new top bar.
+
+### November 17, 2026
+
+- Latest release channel in Claude Desktop: opt in for more frequent builds.
+- Claude for Outlook generally available on all paid plans.
+- Linked billing in beta: products built on the Claude API can bill a customer's usage to that customer's Claude Platform organization (both pay Anthropic directly; customer admin approves).
+
+### November 16, 2026
+
+- Unified Claude (chat + Claude Cowork together) is now on by default for eligible existing Claude Enterprise organizations.
+
+### November 13, 2026
+
+- Share a thread from a personal project by link (beta); signed-in viewers can read it.
+- Theme Claude Code in the Claude desktop app with mods (set the Code tab's colors and a backdrop).
 
 ### November 12, 2026
 

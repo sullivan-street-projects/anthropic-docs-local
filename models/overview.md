@@ -2,7 +2,7 @@
 title: "Claude Models Overview"
 source_url: "https://platform.claude.com/docs/en/about-claude/models/overview"
 source_type: "web-extracted"
-fetched_at: "2026-11-16T00:00:00Z"
+fetched_at: "2026-12-06T00:00:00Z"
 category: "models"
 ---
 
@@ -64,7 +64,7 @@ Claude Fable 5.1 (`claude-fable-5-1`) and Claude Mythos 5.1 (`claude-mythos-5-1`
 
 ## Legacy Models
 
-Legacy models remain available. Claude Fable 5.1 moved out of the current lineup when Claude Fable 5.2 launched on November 9, 2026 (it remains Active). Claude Sonnet 5 moved to legacy when Claude Sonnet 5.5 launched on September 28, 2026; Claude Haiku 4.5 moved to legacy when Claude Haiku 5.5 launched on October 7, 2026. Claude Opus 5 moved to legacy status when Claude Opus 5.5 launched on September 22, 2026; Claude Fable 5 moved to legacy when Claude Fable 5.1 launched on September 1, 2026. Claude Sonnet 4.5 is **deprecated** (see Model deprecations): it retires November 30, 2026, with `claude-sonnet-5-5` as the recommended replacement.
+Legacy models remain available. Claude Fable 5.1 moved out of the current lineup when Claude Fable 5.2 launched on November 9, 2026 (it remains Active). Claude Sonnet 5 moved to legacy when Claude Sonnet 5.5 launched on September 28, 2026; Claude Haiku 4.5 moved to legacy when Claude Haiku 5.5 launched on October 7, 2026. Claude Opus 5 moved to legacy status when Claude Opus 5.5 launched on September 22, 2026; Claude Fable 5 moved to legacy when Claude Fable 5.1 launched on September 1, 2026. Claude Sonnet 4.5 **retired** November 30, 2026 (replace with `claude-sonnet-5-5`). Claude Opus 4.5 is **deprecated** (see Model deprecations): it retires January 22, 2027, with `claude-opus-5-5` as the recommended replacement.
 
 | Feature                       | Claude Fable 5.1 | Claude Opus 5             | Claude Sonnet 5             | Claude Fable 5             | Claude Opus 4.8             | Claude Opus 4.7             | Claude Opus 4.6                | Claude Sonnet 4.6             | Claude Haiku 4.5                 | Claude Sonnet 4.5                           | Claude Opus 4.5                           |
 | :---------------------------- | :--- | :------------------------ | :-------------------------- | :------------------------- | :-------------------------- | :-------------------------- | :----------------------------- | :---------------------------- | :------------------------------- | :------------------------------------------ | :---------------------------------------- |

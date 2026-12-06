@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "last_full_update": "2026-11-16T00:00:00Z",
+  "last_full_update": "2026-12-06T00:00:00Z",
   "sources": [
     {
       "id": "claude-code-readme",
@@ -21,10 +21,10 @@
       "local_path": "claude-code/CHANGELOG.md",
       "source_url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
       "source_type": "github-raw",
-      "last_fetched": "2026-11-16T00:00:00Z",
+      "last_fetched": "2026-12-06T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.95,
-      "sha256": "f3e6e4916572d8ac41f7a5c0381f45cfc5346ad39a69085775a94e3c3eed8240"
+      "sha256": "d013f4ef5c653950359326e181bf81fac39c2fbc182bb6eafc4eed0f05470307"
     },
     {
       "id": "claude-code-features",
@@ -141,10 +141,10 @@
       "local_path": "sdks/python/CHANGELOG.md",
       "source_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/CHANGELOG.md",
       "source_type": "github-raw",
-      "last_fetched": "2026-11-16T00:00:00Z",
+      "last_fetched": "2026-12-06T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.95,
-      "sha256": "dcae594da6637117338aba6d20abab2a7ad2d8158bfae8f89b367aaa41b7ff7c"
+      "sha256": "797f57ff485056962945ffdeff7a625b3fbd4858cc80d32455986fe1d38a9452"
     },
     {
       "id": "typescript-sdk-readme",
@@ -165,10 +165,10 @@
       "local_path": "sdks/typescript/CHANGELOG.md",
       "source_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-typescript/main/CHANGELOG.md",
       "source_type": "github-raw",
-      "last_fetched": "2026-11-16T00:00:00Z",
+      "last_fetched": "2026-12-06T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.95,
-      "sha256": "a78f29d28c53695035c92ce51dec4fac4c8a26d66ec121bafe6a4dd3c17d1f6d"
+      "sha256": "f7bc288f514fcd56a218b7a9f23cfa4a2e4807d44396171a2fe02866d61622be"
     },
     {
       "id": "other-sdks-overview",
@@ -239,10 +239,10 @@
       "local_path": "github-repos/index.md",
       "source_url": "https://api.github.com/orgs/anthropics/repos?per_page=100",
       "source_type": "github-api",
-      "last_fetched": "2026-10-25T00:00:00Z",
+      "last_fetched": "2026-12-06T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.9,
-      "sha256": "2c4baf11675915f06143850d4f0a827ec23bfd7470fc036150ae224a7b588f9c"
+      "sha256": "237684846321f333805c43f8ca04687d4edaf72c82f67501b11e18977c943b65"
     },
     {
       "id": "release-notes-platform",
@@ -251,10 +251,10 @@
       "local_path": "release-notes/platform.md",
       "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
       "source_type": "web-extracted",
-      "last_fetched": "2026-11-16T00:00:00Z",
+      "last_fetched": "2026-12-06T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "87286692510ee97e4ce538c39e2337220fcff1ad5c24911f80b3d6b05d4c93bb"
+      "sha256": "7c1000c7f491189f85877d273b40ef8cdc31a88a5756b3d8b53f4af983161a23"
     },
     {
       "id": "release-notes-api",
@@ -263,10 +263,10 @@
       "local_path": "release-notes/api.md",
       "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
       "source_type": "web-extracted",
-      "last_fetched": "2026-11-16T00:00:00Z",
+      "last_fetched": "2026-12-06T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "32cc524475d1761caa2e1961b275c37ca5eeb9b5c1907f863cafc255943c2c81"
+      "sha256": "8e932cbc26d845d5250ea034de089b62221b39fcae956ac64badc61f1fbcf770"
     },
     {
       "id": "release-notes-help-center",
@@ -275,10 +275,10 @@
       "local_path": "release-notes/help-center.md",
       "source_url": "https://support.claude.com/en/articles/12138966-release-notes",
       "source_type": "web-extracted",
-      "last_fetched": "2026-11-16T00:00:00Z",
+      "last_fetched": "2026-12-06T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "fc1c0774475680f014c11f041ee62f4471996d540a4c2ea4f0527ac468c8735a"
+      "sha256": "321c52715d7230bcad16d526704c0cafc3b5649051186e203cad35e890674c34"
     },
     {
       "id": "api-overview",
@@ -359,10 +359,10 @@
       "local_path": "models/overview.md",
       "source_url": "https://platform.claude.com/docs/en/about-claude/models/overview",
       "source_type": "web-extracted",
-      "last_fetched": "2026-11-16T00:00:00Z",
+      "last_fetched": "2026-12-06T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "bc975f528dd9ea1a3a2400160202638d1b858b2f508f3c769aa3ccfc9ba4684b"
+      "sha256": "e96595dd4b80d885b255fdc9cd3bdabc7a0af75c332ebc6580d430a807ce3fc5"
     },
     {
       "id": "model-opus-4-6",
@@ -419,10 +419,10 @@
       "local_path": "models/deprecations.md",
       "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
       "source_type": "web-extracted",
-      "last_fetched": "2026-11-16T00:00:00Z",
+      "last_fetched": "2026-12-06T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "0cc12663245437309fff9efb35d03532dccf8615ea656d13d628124db3f08e12"
+      "sha256": "ba810c22fd9d70f71ba81a7cf437e80ae02cc857813c78926e9a8f2aad7b1fd7"
     },
     {
       "id": "agent-sdk-readme",
@@ -877,10 +877,10 @@
       "local_path": "api/models-overview.md",
       "source_url": "https://platform.claude.com/docs/en/docs/about-claude/models",
       "source_type": "web-extracted",
-      "last_fetched": "2026-11-16T00:00:00Z",
+      "last_fetched": "2026-12-06T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "b3cf812cbc04b75c88e694585a574602ea72ce14bd4836f33c9e9390afd120e5"
+      "sha256": "0c5389b512a17ac925e5a8392686a2fe039c27c141c071b8ec37966daa5fc19e"
     },
     {
       "id": "api-migration-guide",
@@ -2635,11 +2635,191 @@
       "review_status": "auto",
       "confidence": 0.85,
       "sha256": "713cf3d71c3ad94c46990987ba284b190a19e2bf85c96c9a57b768ef95d26f09"
+    },
+    {
+      "id": "research-investigating-vault-particles",
+      "name": "Investigating vault particles with Claude",
+      "category": "research",
+      "local_path": "research/investigating-vault-particles-with-claude.md",
+      "source_url": "https://www.anthropic.com/research/investigating-vault-particles-with-claude",
+      "source_type": "web-extracted",
+      "last_fetched": "2026-11-08T00:00:00Z",
+      "review_status": "auto",
+      "confidence": 0.85,
+      "sha256": "c8b0991aa9096fdb4907eadf9e20ccaf55544fe0065a554987abd1425def8c61"
+    },
+    {
+      "id": "research-project-eve-mmorpgs",
+      "name": "Project EVE: Claude plays MMORPGs",
+      "category": "research",
+      "local_path": "research/project-eve-claude-plays-mmorpgs.md",
+      "source_url": "https://www.anthropic.com/research/project-eve-claude-plays-mmorpgs",
+      "source_type": "web-extracted",
+      "last_fetched": "2026-11-08T00:00:00Z",
+      "review_status": "auto",
+      "confidence": 0.85,
+      "sha256": "28e5cb3f5e8abe216d7cad87f4b5ca3e747ee8078f8879053e75c4957aec3fd4"
+    },
+    {
+      "id": "engineering-confidential-inference-trusted-vms",
+      "name": "Confidential Inference via Trusted Virtual Machines",
+      "category": "engineering",
+      "local_path": "engineering/confidential-inference-trusted-vms.md",
+      "source_url": "https://www.anthropic.com/research/confidential-inference-trusted-vms",
+      "source_type": "web-extracted",
+      "last_fetched": "2026-11-08T00:00:00Z",
+      "review_status": "auto",
+      "confidence": 0.85,
+      "sha256": "f5c66ed8c95e51730fe2428935dd8db66caaa0587d00c74f3073082d8b5d4954"
+    },
+    {
+      "id": "research-claude-black-hole-physics",
+      "name": "Claude solves two open problems in the physics of black holes",
+      "category": "research",
+      "local_path": "research/claude-black-hole-physics.md",
+      "source_url": "https://www.anthropic.com/research/claude-black-hole-physics",
+      "source_type": "web-extracted",
+      "last_fetched": "2026-12-06T00:00:00Z",
+      "review_status": "auto",
+      "confidence": 0.85,
+      "sha256": "cfa9f400edee6b68121e16e195ff57b62c68eaff115f5531bf8c26b7570b1456"
+    },
+    {
+      "id": "research-measuring-capabilities-pacing-frontier",
+      "name": "Measuring model capabilities for pacing the frontier",
+      "category": "research",
+      "local_path": "research/measuring-capabilities-pacing-frontier.md",
+      "source_url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "source_type": "web-extracted",
+      "last_fetched": "2026-12-06T00:00:00Z",
+      "review_status": "auto",
+      "confidence": 0.85,
+      "sha256": "97c3f5f617f1edbe42cc08b7fff95670c1df304419192d4ca096880a45850123"
+    },
+    {
+      "id": "engineering-migrating-api-to-rust",
+      "name": "Migrating our Messages API to Rust",
+      "category": "engineering",
+      "local_path": "engineering/migrating-api-to-rust.md",
+      "source_url": "https://www.anthropic.com/research/migrating-api-to-rust",
+      "source_type": "web-extracted",
+      "last_fetched": "2026-12-06T00:00:00Z",
+      "review_status": "auto",
+      "confidence": 0.85,
+      "sha256": "f2e2f7abaf95744aaeb61327644dbe493ab63d18a650783780c31094dcf83950"
+    },
+    {
+      "id": "research-coordinated-vulnerability-disclosure-timelines",
+      "name": "Updating our coordinated vulnerability disclosure policy timelines",
+      "category": "research",
+      "local_path": "research/coordinated-vulnerability-disclosure-timelines.md",
+      "source_url": "https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines",
+      "source_type": "web-extracted",
+      "last_fetched": "2026-12-06T00:00:00Z",
+      "review_status": "auto",
+      "confidence": 0.85,
+      "sha256": "120551bdf1d875c472bf6e2ecebf56d34e1392d65c016b0636e5f9eaa94d9f31"
+    },
+    {
+      "id": "research-wellbeing-ai-use",
+      "name": "Wellbeing and AI use: a study of 2,000 Claude users",
+      "category": "research",
+      "local_path": "research/wellbeing-ai-use.md",
+      "source_url": "https://www.anthropic.com/research/wellbeing-ai-use",
+      "source_type": "web-extracted",
+      "last_fetched": "2026-12-06T00:00:00Z",
+      "review_status": "auto",
+      "confidence": 0.85,
+      "sha256": "fd463897bf3895b239776c720aba415bb6f94e774d9f2f485d5fd86b661eb517"
+    },
+    {
+      "id": "research-working-with-ai",
+      "name": "Working with AI",
+      "category": "research",
+      "local_path": "research/working-with-ai.md",
+      "source_url": "https://www.anthropic.com/research/working-with-ai",
+      "source_type": "web-extracted",
+      "last_fetched": "2026-12-06T00:00:00Z",
+      "review_status": "auto",
+      "confidence": 0.85,
+      "sha256": "b0230c11e3f237dd4651fd21a54d44502876f0eef3ca7403914ec35c3f76073b"
+    },
+    {
+      "id": "research-2026-midterms",
+      "name": "Looking back on the 2026 midterms",
+      "category": "research",
+      "local_path": "research/2026-midterms.md",
+      "source_url": "https://www.anthropic.com/research/2026-midterms",
+      "source_type": "web-extracted",
+      "last_fetched": "2026-12-06T00:00:00Z",
+      "review_status": "auto",
+      "confidence": 0.85,
+      "sha256": "bb42fc8222b6d65cece06f5b45896d441d93bbc1108a77bf4cdcf675fad90897"
+    },
+    {
+      "id": "news-anthropic-prices-ipo",
+      "name": "Anthropic prices initial public offering",
+      "category": "news",
+      "local_path": "news/anthropic-prices-initial-public-offering.md",
+      "source_url": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering",
+      "source_type": "web-extracted",
+      "last_fetched": "2026-12-06T00:00:00Z",
+      "review_status": "auto",
+      "confidence": 0.85,
+      "sha256": "fe8d9d93a87017bae96d5354fa1dfcd99abf28a0385ea25ffa9987f57fab658d"
+    },
+    {
+      "id": "news-ipo-close",
+      "name": "Anthropic announces closing of IPO and concurrent private placement",
+      "category": "news",
+      "local_path": "news/ipo-close.md",
+      "source_url": "https://www.anthropic.com/news/ipo-close",
+      "source_type": "web-extracted",
+      "last_fetched": "2026-12-06T00:00:00Z",
+      "review_status": "auto",
+      "confidence": 0.85,
+      "sha256": "b9e28e8ec942229dfe1a671718753af7f64dfd3c558ea2b32b9beea15cfb494a"
+    },
+    {
+      "id": "news-expanding-partnership-gsa",
+      "name": "Expanding our partnership with GSA",
+      "category": "news",
+      "local_path": "news/expanding-partnership-gsa.md",
+      "source_url": "https://www.anthropic.com/news/expanding-partnership-gsa",
+      "source_type": "web-extracted",
+      "last_fetched": "2026-12-06T00:00:00Z",
+      "review_status": "auto",
+      "confidence": 0.85,
+      "sha256": "70024fa668649b2d21b046c262158fa72f201c5b18e18cdb3ca5be604f98f0c9"
+    },
+    {
+      "id": "news-joint-statement-post-quantum-cryptography",
+      "name": "Joint statement on transition to post-quantum cryptography",
+      "category": "news",
+      "local_path": "news/joint-statement-post-quantum-cryptography.md",
+      "source_url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+      "source_type": "web-extracted",
+      "last_fetched": "2026-12-06T00:00:00Z",
+      "review_status": "auto",
+      "confidence": 0.85,
+      "sha256": "6ff03c0c3357ff858b155d3d1c7fcdbf9fb83462d784b6b557b6e95c311c12ed"
+    },
+    {
+      "id": "news-joint-statement-cryptography",
+      "name": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "category": "news",
+      "local_path": "news/joint-statement-cryptography.md",
+      "source_url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "source_type": "web-extracted",
+      "last_fetched": "2026-12-06T00:00:00Z",
+      "review_status": "auto",
+      "confidence": 0.85,
+      "sha256": "6bf9f6c6b6febdb730762fdb3b38a9d5c1a869f80705d22a7cfc680b05be15e1"
     }
   ],
-  "last_discovery_run": "2026-11-16T00:00:00Z",
+  "last_discovery_run": "2026-12-06T00:00:00Z",
   "metadata": {
-    "last_full_update": "2026-11-16T00:00:00Z",
-    "last_discovery_run": "2026-11-16T00:00:00Z"
+    "last_full_update": "2026-12-06T00:00:00Z",
+    "last_discovery_run": "2026-12-06T00:00:00Z"
   }
 }
