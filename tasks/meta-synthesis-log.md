@@ -29,15 +29,36 @@ Improvements deferred: N
 
 ## Trends (auto-generated)
 
-Total cycles logged: 13
-Total improvements applied: 10 (1 code change this cycle — a github-repos/index.md total-vs-rows self-consistency check in validate.js, the same dual-source-of-truth guard class as the metadata and lineup checks)
-Total improvements deferred: 8 (reinforced #18 source-lifecycle tracking again; added a new MEDIUM item — a committed `scripts/generate-repos-index.js` so the github-api refresh stops being ad-hoc per-run scripting)
-Most-improved infrastructure: scripts/validate.js (truncation detection → PDF-integrity coverage → model-lineup consistency → metadata timestamp consistency → github-repos index self-consistency) / tasks/lessons.md (agent-stall recovery, model-launch cascade, metadata single-source-of-truth)
-Most-informative category: sdks this cycle (new API version `2026-10-21`, Python 2.0.0 / TS 1.0.0 major bump, message threads, Claude Tag endpoints, MIT→Apache 2.0); claude-code (Monitor tool; hook concurrency cap + skill-hook per-source limits now live); research (UK AISI alignment assessment — "biased reasoning" + "momentum" re-validate verify-from-disk)
-Staleness alerts: agent-sdk-typescript-v2 (github.com/anthropics/agent-sdk) — confirmed 404 again (~14th cycle, 203 days stale); removal still escalated to a user task chip. threat-intelligence-report-september-2026.md still flagged truncated (from 09-13).
-Last cycle: 2026-10-25 — 1 code improvement applied (github-repos index self-consistency check), 6 sources auto-added (4 news + 2 research), NO model launch (lineup unchanged), 0 agents stalled (all fetches inline), 0 validation errors, 201/201 hashes verified
+Total cycles logged: 14
+Total improvements applied: 11 (this cycle: raw `.md` fetch tip added to `references/source-types.md` + 4 lessons)
+Total improvements deferred: 9 (new MEDIUM item #26: committed `.md` fetch/diff helper; #18 source-lifecycle and #25 repos-index generator still open)
+Most-improved infrastructure: scripts/validate.js (truncation detection -> PDF-integrity coverage -> model-lineup consistency -> metadata timestamp consistency -> github-repos index self-consistency) / tasks/lessons.md (agent-stall recovery, model-launch cascade, fetch methods)
+Most-informative category: api + models (Fable 5.2 / Mythos 5.2, API version 2026-10-21, thinking/compaction pages split, 128 MB request limit); claude-code (hooks 34 events, MCP skills/tasks, plugin docs split, plugin evals)
+Staleness alerts: agent-sdk-typescript-v2 (github.com/anthropics/agent-sdk) confirmed 404 again (~15th cycle, 246 days stale); threat-intelligence-report-september-2026.md still flagged truncated
+Last cycle: 2026-12-07 - 43-day catch-up, model cascade applied, 4 watched pages added, 28 docs pages refreshed via raw .md, 0 validation errors, 205/205 hashes verified
 
 ## Entries
+
+### 2026-12-07 - Update: all
+
+Content changes analyzed: ~40 modified + 4 added
+Improvements identified: 2
+Improvements applied: 1 (docs/lessons)
+Improvements deferred: 1
+
+**Applied:**
+
+- [claude-code/plugin-evals.md, docs-site `.md` endpoints] -> raw `.md` fetch method + large-vs-condensed comparison rule documented -> `.claude/commands/references/source-types.md`, `tasks/lessons.md`
+
+**Deferred:**
+
+- [docs-site `.md` endpoints] -> committed `scripts/fetch-docs-md.js` fetch + heading-diff helper -> MEDIUM effort -> added as item #26 in `docs/plans/meta-analysis-optimizations.md`
+
+**Already aligned:**
+
+- `claude plugin eval` (plugin-evals.md): graders (regex / tool_used / llm / baseline) and a no-plugin baseline mirror optimizations item #24 (self-eval harness), still deferred
+- hooks `onFailure` (fail-closed) matches our "never trust an agent report, verify from disk" reconcile; no infra change
+- Model lineup consistency guard in validate.js caught nothing this cycle (cascade done in one pass)
 
 ### 2026-10-25 — Update: all
 

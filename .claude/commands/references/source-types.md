@@ -55,6 +55,11 @@ Manual sources require special handling because they are agent-synthesized:
 - `agent-sdk/quickstart.md` — from https://platform.claude.com/docs/en/agent-sdk/quickstart
 - `agent-sdk/examples.md` — from https://platform.claude.com/docs/en/agent-sdk/overview
 
+## Fetch tip: raw `.md` endpoints (added 2026-12-07)
+
+For `code.claude.com/docs/en/<page>` and `platform.claude.com/docs/en/<path>` sources, append `.md` to the URL and `curl -sL` it: the site returns the page's raw markdown (with a "Documentation Index" blockquote and, on platform pages, a site frontmatter block that must be stripped). This is lossless, unlike WebFetch summarisation, and `https://code.claude.com/docs/llms.txt` lists every page. The raw pages are much larger than the repo's condensed copies, so compare headings and facts against the local file and apply targeted edits instead of overwriting. Redirects are followed with `-L` (platform docs have been reorganised several times; the `.md` of an old URL usually lands on the new page).
+
+
 ## arxiv-pdfs Sources
 
 - WebSearch for new Anthropic papers on arXiv

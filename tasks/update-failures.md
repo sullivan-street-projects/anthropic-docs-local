@@ -18,6 +18,28 @@ Track source-specific failures with resolutions. Review at session start to avoi
 
 ## Log
 
+### 2026-12-07 — agent-sdk-typescript-v2 (confirmed 404, ~15th cycle)
+
+- **Error**: `https://github.com/anthropics/agent-sdk` returns HTTP 404 (curl re-verified; last_fetched 2026-04-05, 246 days stale). One Layer-4 staleness warning per cycle.
+- **Resolution**: NOT re-fetched, NOT auto-deleted (Phase 4e; unattended run). Local file preserved.
+- **Prevention**: Removal or repoint to code.claude.com/docs/en/agent-sdk/* is overdue; needs the owner's confirmation. Optimizations item #18.
+
+### 2026-12-07 — release-notes-help-center (partial retrieval)
+
+- **Error**: The Help Center release-notes page is now a JS-driven changelog; the first-page HTML lists only Nov 24 - Dec 4 entries and the RSS feed (claude.com/changelog/rss.xml) only reaches Nov 10, titles only. Entries between Oct 22 and Nov 9 could not be retrieved.
+- **Resolution**: Added Nov 10 - Dec 4 entries (titles + summaries where the page had them) and an explicit gap note in the file. No guessed entries.
+- **Prevention**: lessons.md entry; next run can retry the "View more" API if one is found.
+
+### 2026-12-07 — resources.anthropic.com / www-cdn PDFs (not re-downloaded)
+
+- **Error**: Both tracked PDFs (building-skills-guide, how-anthropic-teams-use) answered HTTP 200 again (they were 404 on 2026-04-05) but a follow-up hash download returned empty, so no content comparison was possible.
+- **Resolution**: Local PDFs left untouched; timestamps not bumped.
+- **Prevention**: Re-test with a longer timeout next run; if the bytes differ, re-download and re-hash.
+
+### 2026-12-07 — no fetch failures (actively-fetched sources)
+
+- **Note**: 8 github-raw (curl, all changed), 28 docs-site pages via raw `.md` endpoints (all HTTP 200), github-repos API (3 pages), help-center HTML + RSS, 3 discovery index pages, 4 new-source pages. Content refresh done by 7 content agents reading from disk: 0 stalls; 1 harness warning on hooks.md (agent re-read verified: frontmatter and structure intact). 205/205 hashes verified.
+
 ### 2026-10-25 — agent-sdk-typescript-v2 (confirmed 404, ~14th cycle)
 
 - **Error**: `https://github.com/anthropics/agent-sdk` returns HTTP 404 (re-verified via the repos API scan; not fetched). last_fetched 2026-04-05 (203 days stale). Emits one Layer-4 staleness warning per cycle.
