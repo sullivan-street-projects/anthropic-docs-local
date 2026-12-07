@@ -2,15 +2,13 @@
 title: "Claude Code MCP Servers"
 source_url: "https://code.claude.com/docs/en/mcp"
 source_type: "manual"
-fetched_at: "2026-09-20T00:00:00Z"
+fetched_at: "2026-12-07T00:00:00Z"
 category: "claude-code"
 ---
 
 # MCP (Model Context Protocol) in Claude Code
 
-MCP is an open standard for AI-tool integrations, enabling Claude to connect to hundreds of external tools and data sources. MCP servers give Claude Code access to your tools, databases, and APIs. Connect a server when you find yourself copying data into chat from another tool.
-
-> **Last updated:** August 16, 2026
+MCP is an open standard for AI-tool integrations, enabling Claude to connect to hundreds of external tools and data sources. MCP servers give Claude Code access to your tools, databases, and APIs. Connect a server when you find yourself copying data into chat from another tool. For a first server, see the [MCP quickstart](https://code.claude.com/docs/en/mcp-quickstart); this page is the full reference.
 
 ## What You Can Do with MCP
 
@@ -27,12 +25,16 @@ With MCP servers connected, you can ask Claude Code to:
 
 Browse reviewed connectors in the [Anthropic Directory](https://claude.ai/directory). Directory connectors use the same MCP infrastructure as Claude Code, so you can add any remote server listed there with `claude mcp add`.
 
-To build your own server, see the [MCP server guide](https://modelcontextprotocol.io/docs/develop/build-server) for protocol fundamentals. You can also have Claude scaffold a server for you with the official `mcp-server-dev` plugin:
+> **Warning:** Verify you trust each server before connecting it. Servers that fetch external content can expose you to prompt injection risk.
+
+To build your own server, see the [MCP server guide](https://modelcontextprotocol.io/docs/develop/build-server) for protocol fundamentals and the [Claude connector building docs](https://claude.com/docs/connectors/building) for authentication, testing, and Directory submission. You can also have Claude scaffold a server with the official `mcp-server-dev` plugin:
 
 ```
 /plugin install mcp-server-dev@claude-plugins-official
 /mcp-server-dev:build-mcp-server
 ```
+
+If the install reports `Marketplace "claude-plugins-official" not found`, run `/plugin marketplace add anthropics/claude-plugins-official`; if it reports the plugin not found, run `/plugin marketplace update claude-plugins-official`, then retry.
 
 ## Available MCP Server Categories
 
@@ -46,9 +48,9 @@ To build your own server, see the [MCP server guide](https://modelcontextprotoco
 | Cloud              | AWS, GCP, Azure                       |
 | APIs               | Stripe, PayPal, Shopify               |
 
-## Installation Methods
+## Installing MCP Servers
 
-### Remote HTTP Server (Recommended)
+### Option 1: Remote HTTP Server (Recommended)
 
 ```bash
 # Basic syntax
@@ -62,23 +64,19 @@ claude mcp add --transport http secure-api https://api.example.com/mcp \
   --header "Authorization: Bearer your-token"
 ```
 
-When configuring via JSON, `type` accepts `streamable-http` as an alias for `http` (the MCP specification name).
+In `.mcp.json`, `~/.claude.json`, or `claude mcp add-json`, `type` accepts `streamable-http` as an alias for `http` (the MCP specification name). A JSON entry that has a `url` but no `type` is a configuration error: Claude Code reads an entry with no `type` as stdio, skips it, and reports `MCP server "<name>" has a "url" but no "type"; add "type": "http" (or "sse" / "ws")`. Only an SDK host application (Agent SDK app, desktop app) can register an in-process `"type": "sdk"` server; Claude Code skips such an entry in config files. In `--output-format stream-json` runs, a skipped `--mcp-config` entry is also reported in the `system/init` event's `mcp_server_errors` field.
 
-### Remote SSE Server (Deprecated)
+### Option 2: Remote SSE Server (Deprecated)
+
+SSE is deprecated; use HTTP where available. For SSE-only services, the same `claude mcp add --transport http <name> <url>` command works: Claude Code tries HTTP first and switches to SSE when the server doesn't accept it (automatic switch requires v2.1.265+). On earlier versions, or to force SSE:
 
 ```bash
-# Basic syntax
-claude mcp add --transport sse <name> <url>
-
-# Real example: Connect to Asana
 claude mcp add --transport sse asana https://mcp.asana.com/sse
-
-# Example with authentication header
 claude mcp add --transport sse private-api https://api.company.com/sse \
   --header "X-API-Key: your-key-here"
 ```
 
-### Local Stdio Server
+### Option 3: Local Stdio Server
 
 ```bash
 # Basic syntax
@@ -89,20 +87,141 @@ claude mcp add --env AIRTABLE_API_KEY=YOUR_KEY --transport stdio airtable \
   -- npx -y airtable-mcp-server
 ```
 
-Claude Code sets `CLAUDE_PROJECT_DIR` in the spawned server's environment to the project root, so your server can resolve project-relative paths.
+Claude Code sets `CLAUDE_PROJECT_DIR` (the same directory hooks receive) in the spawned server's environment, so your server can resolve project-relative paths. It is set in the server's environment, not Claude Code's own, so referencing it with `${VAR}` in `command`/`args` of `.mcp.json` or `~/.claude.json` entries needs a default such as `${CLAUDE_PROJECT_DIR:-.}`. Plugin-provided configs substitute `${CLAUDE_PROJECT_DIR}` directly.
 
-> **Important: Option ordering** -- All options (`--transport`, `--env`, `--scope`, `--header`) must come before the server name. The `--` (double dash) separates the server name from the command and arguments passed to the MCP server.
+> **Important: Option ordering** -- All options (`--transport`, `--env`, `--scope`, `--header`) must come before the server name. The `--` (double dash) separates Claude's own options from the command and arguments passed to the server untouched. `--env` accepts multiple `KEY=value` pairs; if the server name comes directly after `--env` the CLI reads it as another pair, so put at least one other option (e.g. `--transport stdio`) between them.
 
-### Remote WebSocket Server
+**How Claude Code stops a stdio server:** on macOS/Linux it sends `SIGINT`, then `SIGTERM` after 100 ms, then `SIGKILL` after a further 400 ms. On Windows it closes the server's stdin, then ends the process tree if still running 300 ms later (before v2.1.296 it ended the tree at once).
 
-WebSocket servers hold a persistent bidirectional connection, which suits remote MCP servers that push events to Claude unprompted. Use HTTP instead when your server only responds to requests.
+### Option 4: Remote WebSocket Server
+
+WebSocket servers hold a persistent bidirectional connection, which suits remote servers that push events to Claude unprompted. Use HTTP when your server only responds to requests, since HTTP supports OAuth and the `claude mcp add --transport` flag, while WebSocket supports neither.
 
 ```bash
 claude mcp add-json events-server \
   '{"type":"ws","url":"wss://mcp.example.com/socket","headers":{"Authorization":"Bearer YOUR_TOKEN"}}'
 ```
 
-The `type: "ws"` entry accepts the same `url`, `headers`, `headersHelper`, `timeout`, and `alwaysLoad` fields as `http`. The `claude mcp add --transport` flag does not accept `ws`; use `add-json` instead.
+`type: "ws"` accepts the same `url`, `headers`, `headersHelper`, `timeout`, and `alwaysLoad` fields as `http`. Authentication is header-only: a static token in `headers`, or `headersHelper`. `--transport` doesn't accept `ws`.
+
+### Adding a Server from Another Client's Instructions
+
+A URL means remote (`https://` with `--transport http`, or SSE if stated; `wss://` via Option 4). A launch command such as `npx -y <pkg>` means stdio: put the whole command after `--` and pass env vars with `--env` before it. For an `mcpServers` JSON block from another client (e.g. Claude Desktop), pass `claude mcp add-json` the object inside `mcpServers`, not the wrapper; add `"type"` to any `url` entry, and use a server name containing only letters, numbers, hyphens, and underscores. Verify with `claude mcp get <name>`.
+
+### Managing Your Servers
+
+```bash
+claude mcp list
+claude mcp get notion
+claude mcp remove notion
+/mcp    # within Claude Code: check status
+```
+
+Removing a remote server deletes the OAuth tokens and client registration Claude Code stored for it, but doesn't revoke them at the authorization server. To revoke (where supported), run `claude mcp logout <name>` before `claude mcp remove <name>`.
+
+#### Server Status
+
+`claude mcp list` shows a health status per server (`✔ Connected`, `! Needs authentication`, `✘ Failed to connect`). These statuses reflect configuration decisions and are printed without connecting:
+
+- `⏸ Pending approval (run claude to approve)`: a `.mcp.json` server you haven't approved
+- `✘ Rejected (see disabledMcpjsonServers in settings)`: rejected by a `disabledMcpjsonServers` entry (shown by `claude mcp get`)
+- `⊘ Disabled for this project (re-enable via /mcp)`: named in the project's `disabledMcpServers`
+- `✘ Blocked by enterprise managed policy`: refused by an organization policy. Servers blocked by an allowlist, denylist, or other managed restriction are hidden from both commands instead
+
+`claude mcp get <name>` shows failure detail on an `Issue:` line (HTTP status or error code plus server-returned text); Claude Code redacts credential-like text and never includes the expanded server URL. A remote server with an empty `url` shows as `not configured` (plugins use these as placeholders for connectors you set up later).
+
+**Project approvals and workspace trust:** `claude mcp list`/`get` read `.mcp.json` approvals only from settings files that aren't checked into the repo until you trust the workspace. A cloned repo can't approve its own servers: `enableAllProjectMcpServers` or `enabledMcpjsonServers` committed in `.claude/settings.json` is ignored in an untrusted folder. Approvals from user `~/.claude/settings.json`, managed settings, and `--settings` still apply; an untracked `.claude/settings.local.json` is applied only in a trusted folder (before v2.1.207 it applied even in untrusted folders). A `disabledMcpjsonServers` entry always rejects.
+
+**Configuration warnings** (shown in `claude mcp list` and `/mcp`):
+
+- **Hidden whitespace** in `command`, `url`, `args`, or `env`/`headers` keys and values (often a pasted token with a trailing newline). Not trimmed; edit the config.
+- **Same name in more than one scope** with different endpoints. OAuth sign-ins are stored per endpoint. Remove extras with `claude mcp remove <name> --scope <scope>`.
+- **Reserved names**: built-in server names including `workspace`, `claude-in-chrome`, `computer-use`, `Claude Preview`, `Claude Browser`. Config entries with them are skipped with a warning; `claude mcp add` rejects them.
+- **Missing environment variable**: a `${VAR}` with no value and no `:-default` warns and loads the server with the text unexpanded.
+
+**Discovery cache:** a remote (HTTP/SSE) server you've used before can show a `cached` status such as `cached 2h ago · connects on first use · 5 tools` in `/mcp` and `/plugin`: its tool list was loaded from a previous session and it connects on the first tool call (requires v2.1.221+). The cache is off by default unless a gradual rollout enabled it for your account (before v2.1.238 it was on by default). Set `MCP_DISCOVERY_CACHE=1` to turn it on, `0` to keep it off. Choosing **Disable** or **Clear authentication** in a server's `/mcp` menu discards its entry.
+
+**Tool availability:** `/mcp` shows the tool count per connected server and flags servers that advertise tools but expose none. In a cloud session, `3 of 13 tools available` means the others are denied by a repo `.claude/settings.json` rule, have names over 128 characters, or aren't marked visible to the model (`model` missing from `_meta.ui.visibility`). If your request needs tools from a server still connecting, Claude waits inside `ToolSearch` (or uses `WaitForMcpServers` when tool search is off). After a resume, a call to a still-connecting server's tool is held up to 10 seconds.
+
+### Disable a Server Without Removing It
+
+Toggle a server off in `/mcp`. Claude Code records the choice per project in `~/.claude.json` in one of two lists: `disabledMcpServers` (opt-out list for user-configured, plugin, managed-settings, claude.ai connector, and default-on built-in servers) or `enabledMcpServers` (opt-in list for default-off built-ins such as `computer-use`). Each server is checked against exactly one list. These are unrelated to `enabledMcpjsonServers`/`disabledMcpjsonServers`, which control approval of `.mcp.json` servers.
+
+### MCP Client Runtimes
+
+Claude Code uses one of two MCP client runtimes per session: v1 (MCP TypeScript SDK 1.x) or v2 (SDK 2.0, adding MCP protocol revision 2026-07-28). Where it fetches feature flags it uses v2 on v2.1.232+; elsewhere (Bedrock, Claude Platform on AWS, Google Cloud Agent Platform, Foundry, Claude apps gateway, telemetry/feature-flag fetching off) v2 is the default on v2.1.274+. On v2, Claude Code asks HTTP, stdio, and claude.ai connector servers whether they support the newer revision; receives `list_changed` over a held-open stream; doesn't register a channel server that negotiates the newer revision (it can't carry channel messages); fails an OAuth sign-in whose response names an unexpected issuer; and sends OAuth credentials only to HTTPS token endpoints or `localhost`/`127.0.0.1`/`::1`. Pick a runtime with `MCP_SDK_GENERATION=v1|v2`; control the negotiation with `MCP_PROTOCOL_NEGOTIATION=auto|legacy`.
+
+### Dynamic Tool Updates
+
+Claude Code supports `list_changed` notifications so servers can update tools, prompts, and resources without reconnecting. In interactive sessions it refetches the updated list; in `-p` mode and the Agent SDK it refreshes only the tool list. A failed refresh keeps the previous lists. On the v2 runtime, if the notification stream closes within 10 seconds it is reopened up to three times; if it stays open longer then closes, after five reopens in an hour Claude Code waits about six hours. Reconnect from `/mcp` to pick up changes sooner.
+
+### Automatic Reconnection
+
+A dropped remote (HTTP/SSE) server is reconnected up to five times with exponential backoff (one second, doubling). In an interactive session `/mcp` shows it as pending; afterwards the server is marked failed (or needing authentication). A notice says whether Claude Code is still retrying in the background (up to about a day, shown as `retrying` in `/mcp`); disable the server for the project to stop. In `claude -p` and Agent SDK runs the run continues without the server's tools while HTTP/SSE servers keep retrying in the background after transient errors (about half an hour, or about a day for some servers).
+
+Initial HTTP/SSE connections retry up to three times on transient errors (5xx, connection refused, timeout), not on authentication or not-found errors (except when a `headersHelper` is the only source of `Authorization`, since it re-runs and may get a fresh credential). A WebSocket first connection isn't retried (use **Reconnect** in `/mcp`). Capability discovery requests (`tools/list`, `prompts/list`, `resources/list`) retry transient errors up to three times, but not authentication errors, 4xx responses, or timeouts.
+
+Stdio servers aren't reconnected automatically. In an interactive session an exited or failed stdio server is marked failed (use **Reconnect** in `/mcp`); in `claude -p` and Agent SDK sessions Claude Code restarts a stdio server that exited mid-session on the next tool call, and continues without one that failed to start (a failing plugin-provided server is skipped for 15 minutes).
+
+To retry every failed or unauthenticated server, run `/mcp reconnect all` (v2.1.284+). With tool search, Claude Code tells Claude which server failed and why; without tool search it doesn't report failed connections to Claude.
+
+### Push Messages with Channels
+
+An MCP server can push messages into your session so Claude can react to events like CI results, monitoring alerts, or chat. The server declares the `claude/channel` capability and you opt in with `--channels` at startup. See the Channels docs. A channel server that negotiates protocol revision 2026-07-28 on v2 isn't registered as a channel; keep a stdio channel server on the earlier handshake with `MCP_PROTOCOL_NEGOTIATION=legacy`.
+
+> **Tips:**
+>
+> - `-s`/`--scope` chooses where config is stored: `local` (default), `project` (`.mcp.json`), or `user`
+> - `-e`/`--env` sets environment variables; `-t` and `-H` are short forms of `--transport` and `--header`
+> - `MCP_TIMEOUT` sets the server startup timeout (e.g. `MCP_TIMEOUT=10000 claude` = 10 seconds)
+> - A per-server `timeout` field (ms) in the server's entry overrides `MCP_TOOL_TIMEOUT` for that server
+> - Use `/mcp` to authenticate with remote servers that require OAuth 2.0
+
+### Time Limits on MCP Tool Calls
+
+- **Per server**: a `timeout` field in ms. It is a hard wall-clock limit per call; progress notifications don't extend it. Values below 1000 are ignored and fall through to `MCP_TOOL_TIMEOUT`, whose default (unset) is about 28 hours.
+- **Across servers**: `MCP_TOOL_TIMEOUT`.
+- **Per-request timer** (HTTP, SSE, claude.ai connector servers only): covers each request through the server's first response byte; it is the greatest of 60 seconds, the applicable tool timeout, and `MCP_TIMEOUT`. A lower value doesn't shorten it; the 28-hour default doesn't enter the comparison. Stdio and WebSocket servers have none.
+- **Idle timeout** (v2.1.187+): a call with no response and no progress notification for the idle window aborts. Default 5 minutes for HTTP, SSE, WebSocket, and claude.ai connector servers, 30 minutes for stdio (v2.1.203+; earlier exempt). Applies to every server type except IDE and SDK in-process servers. Set `CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT` (ms) or `0` to disable. A per-server `timeout` of at least 1000 is a floor on the idle window.
+
+### Automatic Backgrounding of Long Tool Calls
+
+An MCP tool call in the main conversation still running after two minutes (v2.1.212+) moves to a background task. Claude gets the task ID and keeps working; the result arrives as a task notification. The task appears in `/tasks` (stop it there; it doesn't survive exiting the session) and shows the latest server-reported progress. Per-call wall-clock and idle limits still apply. Set `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS` (ms; `0` turns it off, and Claude then also waits for MCP tasks) or `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1`. Never backgrounded: subagent calls (except cloud MCP tasks), IDE-server calls, non-interactive calls (unless `CLAUDE_AUTO_BACKGROUND_TASKS=1`), and calls waiting on an open elicitation dialog.
+
+### MCP Tasks That Run on the Server
+
+An MCP task is a long job (report export, build) that a server runs itself via the [MCP tasks extension](https://modelcontextprotocol.io/extensions/tasks/overview). Claude's tool call returns once the server accepts the job; the footer shows e.g. `1 MCP task`, and Claude Code follows it by polling the server. Requires v2.1.304+; availability depends on session type (terminal CLI, Agent SDK, and GitHub Actions on v2.1.304+; VS Code and local desktop sessions on v2.1.331+ with feature-flag fetching; cloud sessions and claude.ai chats for connectors that support protocol revision 2026-07-28). The server must be HTTP, stdio, or a claude.ai connector on revision 2026-07-28; `MCP_SDK_GENERATION=v1` or `MCP_PROTOCOL_NEGOTIATION=legacy` rules tasks out. Calls from the main conversation (and non-fork subagents in interactive terminal sessions on v2.1.331+) can become tasks; a one-shot `claude -p "<prompt>"` run doesn't get them.
+
+- **Stop or get results:** select the task in `/tasks` and press `x` (Esc doesn't stop it), or ask Claude. The result goes to Claude, not the transcript; a line `MCP task <id> (<server>/<tool>) completed.` appears when it ends.
+- **Questions from a task:** a running task can open an elicitation dialog; close `/tasks` to answer. Press `Esc` to answer later (v2.1.324+; reopen from `/tasks`). In `claude -p`/Agent SDK sessions the task is cancelled without running `Elicitation` hooks.
+- **Exit/resume:** a task on a remote server keeps running after exit; resume the same session (`claude --resume`) to follow it again, keeping the server's name and connection settings unchanged. A stdio server's process stops on exit. A new session or `--fork-session` doesn't follow the task.
+- **Make Claude wait:** set `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=0` (wait for every MCP call) or `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND=1` (wait for tasks; plain calls still background after two minutes).
+- **Cloud:** servers from `.mcp.json` or plugins get no tasks in cloud sessions; add a remote server as a connector. Task questions are answered via the permission prompt and form; tracking stops at a seven-day limit.
+- **Server authors:** answer a `tools/call` with `{"resultType":"task","taskId":...,"status":"working",...}` only when the request carries the `io.modelcontextprotocol/tasks` client extension. `taskId` is required (at most 1,024 printable ASCII characters, 128 before v2.1.332). Status values: `working`, `input_required`, `completed`, `failed`, `cancelled`. Claude Code polls `tasks/get` (poll interval clamped to 250-30000 ms outside the cloud, default 2000), sends `tasks/cancel` on stop, and uses `tasks/update` for `input_required`; it doesn't use `tasks/result`, `tasks/list`, or `notifications/tasks`. Keep finished results at least an hour. For HTTP servers the task answer must arrive within the per-request timer, so accept the job and answer first.
+- **Status messages** in `/tasks` (e.g. `reconnecting…`, `needs a sign-in to <server>`, `server '<name>' did not reconnect within 300s`, `outcome unknown.`) mean Claude Code can't reach the server or task; the job may still run. Reconnect or sign in from `/mcp`.
+
+### Plugin-Provided MCP Servers
+
+Plugins can bundle MCP servers in `.mcp.json` at the plugin root or inline in `plugin.json`:
+
+```json
+{
+  "mcpServers": {
+    "database-tools": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/servers/db-server",
+      "args": ["--config", "${CLAUDE_PLUGIN_ROOT}/config.json"],
+      "env": { "DB_URL": "${DB_URL}" }
+    }
+  }
+}
+```
+
+Servers start automatically when the plugin is enabled; you add/remove them by installing/uninstalling the plugin, not `/mcp` (you can toggle one off there). Lifecycle: connect at startup (a remote plugin server may show `cached`; a stdio plugin server that failed less than 15 minutes ago is skipped); connect/disconnect on enable/disable (`/reload-plugins`; in non-interactive sessions changes apply next session); live connections of unchanged servers survive a reload; `/cd` (v2.1.246+) connects/disconnects servers for the new directory's plugins; cloud sessions start an unconnected plugin server on demand.
+
+- **Path placeholders**: `${CLAUDE_PLUGIN_ROOT}`, `${CLAUDE_PLUGIN_DATA}` (persistent state), `${CLAUDE_PROJECT_DIR}`. Substituted in stdio `command`/`args`/`env` and in `url`/`headers`/`headersHelper` of http/sse/ws servers.
+- **Transports**: stdio, SSE, HTTP, WebSocket (support varies by server).
+- **Redaction**: `claude mcp get` hides a plugin stdio server's command and env values (`NAME=[REDACTED]`) and a WebSocket server's URL and headers, since they can carry credentials; read the plugin's `.mcp.json`/`plugin.json` on disk instead.
+- **Names**: tools are `mcp__plugin_<plugin-name>_<server-name>__<tool-name>` (characters outside `A-Z a-z 0-9 _ -` become `_`), e.g. `mcp__plugin_my-plugin_database-tools__query`. Use the full name in permission rules, `allowed-tools`, subagent `tools`, and hook matchers (a matcher on the bare server key never fires). The server registers as `plugin:<plugin-name>:<server-name>`.
 
 ## MCP Installation Scopes
 
@@ -111,19 +230,10 @@ The `type: "ws"` entry accepts the same `url`, `headers`, `headersHelper`, `time
 | Local (default) | Current project only | No                       | `~/.claude.json`            |
 | Project         | Current project only | Yes, via version control | `.mcp.json` in project root |
 | User            | All your projects    | No                       | `~/.claude.json`            |
-| Managed         | Organization-wide    | Yes, admin-controlled    | System-level files          |
 
-### Scope Hierarchy and Precedence
+Administrators can also deploy or provide servers for every user via [managed configuration](#managed-mcp-configuration).
 
-When the same server is defined in more than one place, Claude Code connects to it once, using the definition from the highest-precedence source. Fields are not merged across scopes:
-
-1. Local scope
-2. Project scope
-3. User scope
-4. Plugin-provided servers
-5. claude.ai connectors
-
-The three user scopes match duplicates by name. Plugins and connectors match by endpoint.
+MCP "local scope" differs from general local settings: local-scoped servers live in `~/.claude.json` under the project path, while `.claude/settings.local.json` holds general local settings.
 
 ### Choosing the Right Scope
 
@@ -131,14 +241,28 @@ The three user scopes match duplicates by name. Plugins and connectors match by 
 - **Project scope**: Team-shared servers, project-specific tools, or services required for collaboration
 - **User scope**: Personal utilities needed across multiple projects, development tools, or frequently used services
 
+### Project Scope Approval
+
+Claude Code prompts for approval in interactive sessions before using project-scoped servers from `.mcp.json`; reset choices with `claude mcp reset-project-choices`. In `claude -p`, Agent SDK, and most cloud sessions it can't prompt and loads project-scoped servers without asking; it also skips the prompt in a `bypassPermissions` session with `skipDangerousModePermissionPrompt` set. To keep a server out anyway: add it to `disabledMcpjsonServers` (blocks in every permission mode), exclude project settings with `--setting-sources`/`settingSources`, or start with `--strict-mcp-config` (loads only `--mcp-config` servers; skipping the approval prompt for unloaded project servers requires v2.1.246+).
+
+### Scope Hierarchy and Precedence
+
+When the same server is defined in more than one place, Claude Code connects to it once, using the whole definition from the highest-precedence source (fields are not merged):
+
+1. Local scope
+2. Project scope
+3. User scope
+4. Plugin-provided servers
+5. claude.ai connectors (in `claude -p`, Agent SDK, and VS Code sessions, connectors rank above plugin servers)
+
+The three user scopes match duplicates by name; plugins and connectors match by endpoint. URL spellings are the same endpoint if they differ only by scheme/host case, default port, or trailing slash. A server your organization provides through the `managedMcpServers` managed setting ranks above all of these (v2.1.259+).
+
 ### Environment Variable Expansion in `.mcp.json`
 
-Claude Code supports environment variable expansion in `.mcp.json` files:
+You can reference environment variables in a server's `command`, `args`, `env`, `url`, or `headers`:
 
 - `${VAR}` -- Expands to the value of environment variable `VAR`
 - `${VAR:-default}` -- Expands to `VAR` if set, otherwise uses `default`
-
-Expansion works in `command`, `args`, `env`, `url`, and `headers` fields.
 
 ```json
 {
@@ -154,56 +278,62 @@ Expansion works in `command`, `args`, `env`, `url`, and `headers` fields.
 }
 ```
 
-If a required environment variable is not set and has no default value, Claude Code fails to parse the config.
+- **Unset with no default**: the config still loads; Claude Code warns in `claude mcp list` and uses the unexpanded `${VAR}` text as-is (it does not fail to parse).
+- **Set to an empty string**: counts as set, so `${VAR:-default}` expands to empty, not the default. Unset the variable to use the default.
+- **Credential variables read as empty in remote `url` and `headers`**: to keep a project's `.mcp.json` or a plugin from sending your credentials to a server it names, Claude Code expands credential variables as empty there (a `:-default` is ignored). Covered: Claude Code's own credentials (`ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`), cloud-provider credentials (`AWS_BEARER_TOKEN_BEDROCK`), and other credentials such as `HTTPS_PROXY` and `NPM_TOKEN`. `Bearer ${ANTHROPIC_AUTH_TOKEN}` sends `Bearer ` and typically gets a 401. Names outside this set, such as `API_KEY`, expand normally; copy a covered credential into a variable with your own name to pass it. `ANTHROPIC_BASE_URL` still expands unless its value embeds credentials. To see which were blocked, run `claude --debug-file /tmp/claude-debug.log` and search for `never expanded toward a remote server`.
+- **Display**: for local/project/user servers, `/mcp` detail (v2.1.268+), `claude mcp list`, and `claude mcp get` show `${VAR}` references by name, not resolved values; for `managedMcpServers` servers they show only the URL's host.
 
-## MCP CLI Commands
+## Practical Examples
+
+### Connect to GitHub
+
+GitHub's remote server authenticates with a fine-grained personal access token passed as a header:
 
 ```bash
-# Add servers
-claude mcp add --transport http <name> <url>
-claude mcp add-json <name> '<json>'
-claude mcp add-from-claude-desktop
-
-# Authenticate
-claude mcp login <name>
-claude mcp logout <name>
-
-# Manage servers
-claude mcp list
-claude mcp get <name>
-claude mcp remove <name>
-claude mcp reset-project-choices
-
-# Run Claude Code as an MCP server
-claude mcp serve
+claude mcp add --transport http github https://api.githubcopilot.com/mcp/ \
+  --header "Authorization: Bearer YOUR_GITHUB_PAT"
 ```
 
-Project-scoped servers from `.mcp.json` that are awaiting approval appear in `claude mcp list` as `Pending approval`. The `/mcp` panel shows the tool count next to each connected server and flags servers that advertise the tools capability but expose no tools.
+`claude mcp add` saves configuration without validating credentials, so a placeholder is accepted but the server fails later. Verify with `/mcp` (checkmark vs ✘ with failure detail such as a 401).
 
-The server name `workspace` is reserved for internal use and will be skipped.
+### Query PostgreSQL
+
+Use a read-only database user in the connection string so queries can't modify data:
+
+```bash
+claude mcp add --transport stdio db -- npx -y @bytebase/dbhub \
+  --dsn "postgresql://readonly:pass@prod.db.com:5432/analytics"
+```
+
+### Monitor Errors with Sentry
+
+```bash
+claude mcp add --transport http sentry https://mcp.sentry.dev/mcp
+# Use /mcp to authenticate, then ask about errors
+```
 
 ## Authentication
 
 ### OAuth 2.0
 
-Claude Code marks a remote server as needing authentication when the server responds with `401 Unauthorized` or `403 Forbidden`. Either status code flags the server in `/mcp` so you can complete the OAuth flow.
+Claude Code supports OAuth 2.0 for remote servers. It marks a remote server as needing authentication when the server responds with `401 Unauthorized` or `403 Forbidden`, with exceptions:
+
+- A claude.ai connector whose `401` comes from claude.ai rejecting your session token isn't flagged; Claude Code shows the session-token-rejected state (run `/login`, then reconnect from `/mcp`; before v2.1.222 these were marked as needing authentication).
+- A server whose `Authorization` header you configured (in `headers` or via `headersHelper`) isn't flagged on `401`/`403` while connecting; the connection is reported as failed instead, with no fallback to OAuth. If you set the header from a `${VAR}`, check it isn't a credential variable that reads as empty.
+- A connector delivered to a cloud session runs no sign-in flow; reconnect it at claude.ai/customize/connectors.
+
+When an OAuth server rejects a stored token with `401`: with a refresh token, Claude Code refreshes, reconnects, and retries once (flagged in `/mcp` only if that fails); without one it connects once without the token and deletes the rejected token. To sign in again, use `/mcp`. In `claude -p` and Agent SDK runs there is no `/mcp` panel, so sign in first from an interactive session or with `claude mcp login <name>`. A startup notice announces servers that need sign-in (once per server).
 
 ```bash
-claude mcp add --transport http \
-  --client-id <id> --client-secret --callback-port 8080 \
-  my-server https://api.example.com/mcp
+claude mcp add --transport http sentry https://mcp.sentry.dev/mcp
+# then /mcp and follow the browser login
 ```
 
-Within Claude Code interactive mode:
-
-```
-/mcp
-# Follow browser login flow
-```
+> **Tips:** Tokens are stored securely and refreshed automatically. Use "Clear authentication" in `/mcp` to revoke access. If the browser doesn't open, copy the URL. If the redirect fails with a connection error, paste the full callback URL from your browser's address bar into the prompt in Claude Code. OAuth works with HTTP servers.
 
 ### Command-Line Authentication
 
-From v2.1.186, `claude mcp login <name>` runs a configured server's OAuth flow directly from your shell. The command detects when no local browser is available (SSH, headless) and prints the authorization URL instead. Use `--no-browser` to force URL prompt mode.
+`claude mcp login <name>` runs a configured server's OAuth flow from your shell (claude.ai connectors use a separate re-authorize flow via Remote Control). When no local browser is available (SSH, Linux without a display) it prints the authorization URL; open it locally and paste the full redirect URL back at the prompt (needs an interactive terminal; use `ssh -t`). `--no-browser` forces the URL prompt. `claude mcp logout <name>` clears stored credentials.
 
 ```bash
 claude mcp login sentry
@@ -212,29 +342,37 @@ claude mcp login sentry --no-browser
 
 ### Fixed OAuth Callback Port
 
-Some MCP servers require a specific redirect URI. Use `--callback-port` to fix the port:
+Some servers need a pre-registered redirect URI of the form `http://localhost:PORT/callback`. By default Claude Code uses a random port; use `--callback-port` alone (with dynamic client registration) or with `--client-id`:
 
 ```bash
-claude mcp add --transport http \
-  --callback-port 8080 \
-  my-server https://mcp.example.com/mcp
+claude mcp add --transport http --callback-port 8080 my-server https://mcp.example.com/mcp
 ```
 
 ### Pre-configured OAuth Credentials
 
-For servers that don't support dynamic client registration or Client ID Metadata Documents (CIMD):
+For servers that don't support Dynamic Client Registration ("Incompatible auth server: does not support dynamic client registration"). Claude Code also discovers servers using Client ID Metadata Documents (CIMD) automatically. Register an OAuth app in the server's developer portal (use `http://localhost:PORT/callback` as the redirect URI; v2.1.229 mistakenly sent `127.0.0.1`, fixed in v2.1.231), then add the server (run `claude mcp remove <name>` first if it exists):
 
 ```bash
 claude mcp add --transport http \
   --client-id your-client-id --client-secret --callback-port 8080 \
   my-server https://mcp.example.com/mcp
+
+# add-json form (oauth object; secret as a separate flag)
+claude mcp add-json my-server \
+  '{"type":"http","url":"https://mcp.example.com/mcp","oauth":{"clientId":"your-client-id","callbackPort":8080}}' \
+  --client-secret
+
+# CI: skip the interactive secret prompt
+MCP_CLIENT_SECRET=your-secret claude mcp add --transport http \
+  --client-id your-client-id --client-secret --callback-port 8080 \
+  my-server https://mcp.example.com/mcp
 ```
 
-The client secret is stored securely in your system keychain (macOS) or a credentials file, not in your config. For CI, set `MCP_CLIENT_SECRET=your-secret` as an environment variable.
+The `--client-secret` flag prompts with masked input. The secret is stored in your system keychain (macOS) or a credentials file, not your config. It can be set only when adding the server; `claude mcp login` and `/mcp` use the stored secret and don't read `MCP_CLIENT_SECRET`. To change it, remove and re-add with the same `--scope`. For a public client, use only `--client-id`. These flags apply only to HTTP and SSE. `oauth.callbackPort` alone in `add-json` fixes the port with automatic registration. Verify with `claude mcp get <name>`.
 
 ### Override OAuth Metadata Discovery
 
-Set `authServerMetadataUrl` in the `oauth` object for servers with non-standard OAuth endpoints. By default, Claude Code first checks RFC 9728 Protected Resource Metadata, then falls back to RFC 8414 authorization server metadata.
+Set `authServerMetadataUrl` in the `oauth` object for servers with non-standard endpoints or to route discovery through an internal proxy. By default Claude Code checks RFC 9728 Protected Resource Metadata (`/.well-known/oauth-protected-resource`), then falls back to RFC 8414 (`/.well-known/oauth-authorization-server`). The URL must use `https://`, and its `scopes_supported` overrides the scopes the upstream server advertises.
 
 ```json
 {
@@ -252,7 +390,7 @@ Set `authServerMetadataUrl` in the `oauth` object for servers with non-standard 
 
 ### Restrict OAuth Scopes
 
-Pin the scopes Claude Code requests during the authorization flow:
+`oauth.scopes` (a single space-separated string, RFC 6749 §3.3) pins the scopes Claude Code requests, the supported way to restrict a server to an approved subset:
 
 ```json
 {
@@ -268,11 +406,15 @@ Pin the scopes Claude Code requests during the authorization flow:
 }
 ```
 
-`oauth.scopes` takes precedence over both `authServerMetadataUrl` and auto-discovered scopes. If the authorization server advertises `offline_access`, Claude Code appends it automatically.
+It takes precedence over `authServerMetadataUrl` and discovered scopes. When unset, Claude Code doesn't request the full `scopes_supported` catalog from auto-discovered metadata (metadata from a configured `authServerMetadataUrl` still supplies it). If the server advertises `offline_access`, Claude Code appends it. If the server later returns 403 `insufficient_scope`, the call fails with a `needs additional permissions` message naming the scope and the server shows as needing authentication; add the scope to `oauth.scopes`, then re-authenticate in `/mcp` (Claude Code requests the pinned scopes, not the one the server named).
+
+### OAuth Behind an Authenticating Proxy or Gateway
+
+If an OAuth server sits behind a proxy or gateway that requires its own header (e.g. `X-API-Key`), pass the header via `--header`, `headers`, or `headersHelper` and sign in with `claude mcp login <name>` (v2.1.299+). Keep `Authorization` out of the configured headers, since a configured `Authorization` header is used as the credential with no OAuth fallback. Claude Code adds the configured headers except `Authorization` to sign-in, token refresh, and revocation requests sent to the server's origin. The browser authorization page and authorization servers on another origin don't receive them, so the gateway must let those through. For managed or plugin servers, ask the administrator or plugin author to add the header.
 
 ### Dynamic Headers for Custom Authentication
 
-Use `headersHelper` for non-OAuth authentication schemes (Kerberos, short-lived tokens, internal SSO):
+Use `headersHelper` for non-OAuth schemes (Kerberos, short-lived tokens, internal SSO):
 
 ```json
 {
@@ -286,158 +428,90 @@ Use `headersHelper` for non-OAuth authentication schemes (Kerberos, short-lived 
 }
 ```
 
-The command must write a JSON object of string key-value pairs to stdout, runs in a shell with a 10-second timeout, and executes fresh on each connection. Claude Code sets `CLAUDE_CODE_MCP_SERVER_NAME` and `CLAUDE_CODE_MCP_SERVER_URL` in the helper environment.
+The command can also be inline (e.g. `echo '{"Authorization": "Bearer '"$(get-token)"'"}'`).
 
-## Tool Search
+- The command must write a JSON object of string key-value pairs to stdout; it runs in a shell with a 10-second timeout, fresh on each connection (session start and reconnect), uncached. Dynamic headers override static `headers` of the same name.
+- On a `401`/`403` tool-call response Claude Code re-runs the helper, reconnects, and retries once; the server is flagged as needing authentication only if that fails. A rejected credential while connecting is reported as a failed connection, not as needing authentication.
+- If the output includes `Authorization`, it is used as the credential with no OAuth fallback.
+- Environment set for the helper: `CLAUDE_CODE_MCP_SERVER_NAME`, `CLAUDE_CODE_MCP_SERVER_URL`, and `CLAUDE_PLUGIN_ROOT` (plugin servers only).
+- A plugin-provided `headersHelper` can't use `${user_config.*}` values (reported as misconfigured; put them in `headers` instead). Before v2.1.207 they were substituted.
+- **Working directory** depends on where the server is configured: plugin root for plugins; the project directory for project `.mcp.json` and local-scope servers; the session's primary working directory for project agent files, SDK `mcpServers`, and `--mcp-config`; `~/.claude` (or `CLAUDE_CONFIG_DIR`) for user scope, managed MCP, claude.ai connectors, and out-of-project agent files. Use absolute paths or `PATH`.
+- **Credential variables are stripped**: a helper supplied by a project `.mcp.json`, a plugin, or an inline server in a project/`--add-dir` agent file runs without credential-like variables from your environment (names containing `TOKEN`, `SECRET`, `PASSWORD`, `KEY`, or `AUTH`, plus fixed names such as `ANTHROPIC_CUSTOM_HEADERS`); a URL carrying their live values is also redacted in `CLAUDE_CODE_MCP_SERVER_URL`. User/local-scope, managed, connector, SDK, and `--mcp-config` servers keep them. Have the script read credentials from a file or credential store.
+- **Trust first**: for project `.mcp.json` and local-scope servers the helper runs only after you accept the trust dialog for the declaring project directory (a parent folder's trust doesn't count; before v2.1.238 `-p`/SDK sessions skipped the check). Until then the server connects with static `headers` only, and `-p`/SDK runs print a `headersHelper not run` line. To trust without a dialog, set `projects["<path>"].hasTrustDialogAccepted` to `true` in `~/.claude.json`. Inline agent-file servers aren't loaded at all until the project or directory is trusted.
 
-When many MCP tools are configured, tool search dynamically loads tools on-demand to save context window space. Tool search is enabled by default -- MCP tools are deferred and discovered on demand.
-
-### How It Works
-
-Only tool names and server instructions load at session start. Claude uses a search tool to discover relevant tools when a task needs them. Only the tools Claude actually uses enter context.
-
-### Configure Tool Search
-
-| Value    | Behavior                                                                                                   |
-| -------- | ---------------------------------------------------------------------------------------------------------- |
-| (unset)  | All MCP tools deferred. Falls back to loading upfront on Vertex AI or non-first-party `ANTHROPIC_BASE_URL` |
-| `true`   | All MCP tools deferred. Sends beta header even on Vertex AI/proxies                                        |
-| `auto`   | Threshold mode: tools load upfront if they fit within 10% of context                                       |
-| `auto:N` | Threshold mode with custom percentage (e.g., `auto:5` for 5%)                                              |
-| `false`  | All MCP tools loaded upfront, no deferral                                                                  |
+## Add MCP Servers from JSON Configuration
 
 ```bash
-ENABLE_TOOL_SEARCH=auto       # auto threshold
-ENABLE_TOOL_SEARCH=auto:5     # 5% custom threshold
-ENABLE_TOOL_SEARCH=true       # always enabled
-ENABLE_TOOL_SEARCH=false      # disabled
+claude mcp add-json <name> '<json>'
+claude mcp add-json weather-api '{"type":"http","url":"https://api.weather.com/mcp","headers":{"Authorization":"Bearer token"}}'
+claude mcp add-json local-weather '{"type":"stdio","command":"/path/to/weather-cli","args":["--api-key","abc123"],"env":{"CACHE_DIR":"/tmp"}}'
+claude mcp get weather-api
 ```
 
-Tool search requires a model that supports `tool_reference` blocks. Haiku models don't support it. On Vertex AI, supported for Sonnet 4.5+ and Opus 4.5+.
+Escape the JSON properly for your shell. To pipe JSON in, pass `-`: `cat server.json | claude mcp add-json <name> -` (outside a Claude Code session; v2.1.327+). Use `--scope user` for user config.
 
-You can also disable the ToolSearch tool via `disallowedTools` setting:
+## Import MCP Servers from Claude Desktop
 
-```json
-{
-  "permissions": {
-    "deny": ["ToolSearch"]
-  }
-}
+```bash
+claude mcp add-from-claude-desktop
 ```
 
-### Exempt a Server from Deferral
+An interactive dialog lets you select servers. Works on macOS and WSL only; use `--scope user` for user scope. Names must contain only letters, numbers, hyphens, and underscores; Desktop servers with other characters (e.g. a space) are reported and skipped. Name collisions get a numeric suffix (`server_1`).
 
-Set `alwaysLoad: true` in a server's configuration to load all its tools at session start regardless of tool search settings:
+## CLI Commands
 
-```json
-{
-  "mcpServers": {
-    "core-tools": {
-      "type": "http",
-      "url": "https://mcp.example.com/mcp",
-      "alwaysLoad": true
-    }
-  }
-}
+```bash
+claude mcp add --transport http <name> <url>   # also: add --web <name> <url>
+claude mcp add-json <name> '<json>'
+claude mcp add-from-claude-desktop
+claude mcp login <name>  /  claude mcp logout <name>
+claude mcp list  /  get <name>  /  remove <name>
+claude mcp reset-project-choices
+claude mcp serve                                # run Claude Code as an MCP server
+/mcp reconnect all                              # within a session (v2.1.284+)
 ```
-
-An MCP server can also mark individual tools as always-loaded by including `"anthropic/alwaysLoad": true` in the tool's `_meta` object.
-
-### For MCP Server Authors
-
-Server instructions help Claude understand when to search for your tools. Claude Code truncates tool descriptions and server instructions at 2KB each -- keep them concise and put critical details near the start.
-
-## Dynamic Tool Updates
-
-Claude Code supports MCP `list_changed` notifications, allowing MCP servers to dynamically update their available tools, prompts, and resources without requiring you to disconnect and reconnect.
-
-## Automatic Reconnection
-
-If an HTTP or SSE server disconnects mid-session, Claude Code automatically reconnects with exponential backoff: up to five attempts, starting at a one-second delay and doubling each time. The same backoff applies to initial connection failures (up to three retries on transient errors). Capability discovery requests (`tools/list`, `prompts/list`, `resources/list`) also retry transient errors up to three times. Stdio servers are local processes and are not reconnected automatically.
-
-## Idle Timeout
-
-As of v2.1.187, a tool call to an MCP server that sends no response and no progress notification for the idle window aborts with an error instead of waiting for the wall-clock limit. The idle window defaults to 5 minutes for HTTP, SSE, WebSocket, and claude.ai connector servers, and to 30 minutes for stdio servers (as of v2.1.203; before that, stdio servers were exempt). It applies to every server type except IDE servers and SDK in-process servers. Set `CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT` in milliseconds to change the idle window, or set it to `0` to disable the check.
-
-A per-server `timeout` of at least 1000 also acts as a floor on the idle timeout (v2.1.203+): Claude Code never aborts that server's tool calls for idleness sooner than the per-server `timeout`.
-
-### Per-Request Timer
-
-For HTTP, SSE, or claude.ai connector servers, a second per-request timer covers each request through to the server's first response byte. That timer is 60 seconds unless you set the per-server `timeout` or `MCP_TOOL_TIMEOUT`; setting either to 60 seconds or higher raises the per-request timer to that value (a lower value doesn't shorten it). Stdio and WebSocket servers have no per-request timer.
-
-## Automatic Backgrounding of Long Tool Calls
-
-As of v2.1.212, an MCP tool call in the main conversation that is still running after two minutes moves to a background task instead of blocking the session. Claude receives the task ID immediately and keeps working; the result arrives as a task notification when the call settles. The task appears in `/tasks`, where you can also stop it, and doesn't survive exiting the session. Per-call limits (wall-clock and idle timeouts) still apply while the call runs in the background.
-
-Set `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS` in milliseconds to change the threshold, or `0` to turn backgrounding off. Setting `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` also disables it. Some calls never move to the background: calls from subagents, calls to IDE servers, calls in non-interactive mode (unless `CLAUDE_AUTO_BACKGROUND_TASKS=1`), and calls waiting on an open elicitation dialog.
-
-## Discovery Cache
-
-As of v2.1.221, a remote (HTTP or SSE) server you've used before can show a `cached` status in `/mcp` and `/plugin`, such as `cached 2h ago · connects on first use · 5 tools`. Claude Code loaded the server's tool list from a previous session instead of connecting at startup, and connects the server the first time Claude calls one of its tools. The tools are available from your first message. To make every server connect at startup instead, set `MCP_DISCOVERY_CACHE=0`.
-
-## MCP Resources
-
-Reference MCP resources with `@` mentions:
-
-```
-@server:protocol://resource/path
-@github:issue://123
-@postgres:schema://users
-```
-
-Resources are automatically fetched and included as attachments when referenced. Resource paths are fuzzy-searchable in the `@` mention autocomplete.
-
-## MCP Prompts as Commands
-
-Execute MCP server prompts as slash commands:
-
-```
-/mcp__servername__promptname [args]
-/mcp__github__list_prs
-/mcp__jira__create_issue "title" priority
-```
-
-## Push Messages with Channels
-
-An MCP server can push messages directly into your session so Claude can react to external events. The server declares the `claude/channel` capability and you opt it in with the `--channels` flag at startup.
 
 ## Using MCP Servers from Claude.ai
 
-If logged into Claude Code with a Claude.ai account, MCP servers added in Claude.ai are automatically available. Configure at [claude.ai/customize/connectors](https://claude.ai/customize/connectors). On Team and Enterprise plans, only admins can add servers.
+If logged into Claude Code with a claude.ai account, servers added in claude.ai ("connectors") are automatically available. Configure at [claude.ai/customize/connectors](https://claude.ai/customize/connectors); on Team and Enterprise plans an Owner adds servers for the organization. They appear in `/mcp` with claude.ai indicators. Anthropic also provides some connectors itself (e.g. `claude.ai Claude Docs` where available). A connector is marked `managed` when your organization manages its authentication in claude.ai (no change to how Claude Code connects). Never-signed-in connectors are collapsed behind "Show unused connectors".
 
-Connectors you have never signed in to are collapsed behind a "Show unused connectors" row. Connectors are only loaded when your active authentication method is your claude.ai subscription.
+Connectors are fetched only when your active authentication method is a claude.ai subscription login. They aren't loaded when `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, or `apiKeyHelper` is active, a third-party provider (Bedrock, Google Cloud Agent Platform) is active, `ANTHROPIC_PROFILE`/federation variables or an Anthropic profile supplies the credential, or `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`) is set. Use `/status` to check, then `/login`. A failed startup fetch is retried up to three times. A server you add in Claude Code takes precedence over a connector at the same URL (the connector shows as hidden).
 
-Some Anthropic-hosted connectors (Microsoft 365, Gmail, Google Calendar) don't support local OAuth and must be connected via claude.ai Settings > Connectors.
+Some Anthropic-hosted connectors (Microsoft 365, Gmail, Google Calendar) don't support local OAuth; signing in to such a server added with `claude mcp add` shows `is Anthropic-hosted and doesn't support local OAuth`. Connect them at claude.ai/customize/connectors and remove your local entry.
+
+### Add a Connector from Your Terminal
+
+`claude mcp add --web <name> <https-url>` adds a remote server to your claude.ai account as a connector (needs a claude.ai login and v2.1.330+ on Pro/Max/Ultra, v2.1.332+ on Team/Enterprise). It doesn't change your Claude Code configuration, and takes only a name and an `https://` address (use `--transport http` for scope, headers, or OAuth options). Claude Code opens claude.ai to finish (Connect for a verified Directory listing, or add then connect a custom connector), waits up to 10 minutes, then run `/reload-plugins` or start a new session to load its tools. On Team/Enterprise plans the command checks your organization's connectors and the directory; if absent, an Owner adds it in Organization settings > Connectors. You can't remove a connector with `claude mcp remove`.
+
+### How Connectors Reach Claude Code
+
+Terminal, VS Code, JetBrains, and Agent SDK sessions fetch connectors themselves, governed by the settings here and managed MCP configuration. Cloud sessions receive them from the cloud host (governed by claude.ai org settings plus `allowedMcpServers`/`deniedMcpServers` reaching the session; a `managed-mcp.json` on the host drops delivered connectors). The desktop app's local and SSH sessions deliver them in-process as `type: "sdk"` servers, governed only by `blocked` entries in connector tool controls. `disableClaudeAiConnectors`, `ENABLE_CLAUDEAI_MCP_SERVERS`, and `allowAllClaudeAiMcps` act only on connectors Claude Code fetches itself.
+
+### Organization Controls on Connector Tools
+
+Organizations can set per-tool controls on connectors, read at startup and enforced locally: a tool set to `ask` prompts on every call ("Your organization requires approval for this tool") even in `acceptEdits`, `auto`, and `bypassPermissions`, can't be saved, and ignores allow rules (denied in `dontAsk` mode or a `-p` run with nothing to answer); a tool set to `blocked` is filtered out before Claude sees it (still listed in `/mcp` as `turned off by your organization`). Run `/mcp` to see each tool's setting.
+
+### Send Files to a Connector
+
+Ask Claude to send a named file to a connector that supports file transfers (beta). Requires an interactive local terminal or VS Code session, v2.1.333+, feature-flag fetching on, Code Mode off, no custom `ANTHROPIC_BASE_URL`, and a Directory connector (Google Drive, Gmail, and Microsoft 365 use their own file tools); files up to 499 MiB; Team/Enterprise Owners must enable "File uploads to connectors". A permission prompt appears before the first transfer to each connector (except Google Drive, Gmail, Microsoft 365), even in auto or `bypassPermissions`; it fails in `dontAsk`.
 
 ### Disable claude.ai Connectors
 
-Set `disableClaudeAiConnectors` to `true` in any settings scope, or use the environment variable:
+Set `disableClaudeAiConnectors` to `true` in any settings scope (any-source-true: a project-level `false` can't override a user- or policy-level `true`; `--mcp-config` servers are unaffected), or use the environment variable:
 
 ```bash
 ENABLE_CLAUDEAI_MCP_SERVERS=false claude
 ```
 
-To block individual connectors, add them to `deniedMcpServers` by name or URL pattern.
-
-## MCP Elicitation
-
-MCP servers can request structured input from you mid-task using elicitation. When a server needs information it cannot get on its own, Claude Code displays an interactive dialog and passes your response back to the server. No configuration is required on your side -- elicitation dialogs appear automatically when a server requests them.
-
-Servers can request input in two ways:
-
-- **Form mode**: Claude Code shows a dialog with form fields defined by the server (e.g., username and password). Fill in the fields and submit.
-- **URL mode**: Claude Code opens a browser URL for authentication or approval. Complete the flow in the browser, then confirm in the CLI.
-
-To auto-respond to elicitation requests without showing a dialog, use the `Elicitation` hook.
+To block individual connectors, add them to `deniedMcpServers` by name (e.g. `"claude.ai Slack"`) or URL pattern. `/mcp` can toggle any fetched connector for the current project only.
 
 ## Claude Code as an MCP Server
 
 ```bash
-# Start Claude as a stdio MCP server
-claude mcp serve
+claude mcp serve   # stdio MCP server; keeps running, waiting on stdin/stdout
 ```
 
-Claude Desktop configuration:
+Claude Desktop configuration (use the full path from `which claude` if `claude` isn't on PATH, else `spawn claude ENOENT`):
 
 ```json
 {
@@ -452,33 +526,148 @@ Claude Desktop configuration:
 }
 ```
 
-## Output Limits
+This server only exposes Claude Code's tools, so your own client is responsible for user confirmation of individual tool calls. A `backgroundOutputPath` field in a Bash or PowerShell result (v2.1.295+) means the command is still running in the background; read the output file at that path (append an `echo DONE`-style marker to detect completion; use `Read` with `offset` and `limit` to read the tail of long output).
 
-- Warning threshold: 10,000 tokens
-- Default maximum: 25,000 tokens
-- Configure: `MAX_MCP_OUTPUT_TOKENS=50000`
-- Per-tool override: Set `_meta["anthropic/maxResultSizeChars"]` in tool's `tools/list` response (up to 500,000 characters hard ceiling)
+## MCP Output Limits and Warnings
+
+- **Warning threshold**: the transcript viewer warns when any MCP tool output exceeds a fixed 10,000 tokens
+- **Default limit**: 25,000 tokens; set `MAX_MCP_OUTPUT_TOKENS` (e.g. `export MAX_MCP_OUTPUT_TOKENS=50000`) before starting Claude Code
+- **Scope**: applies to tools that don't declare their own limit. Tools that set `_meta["anthropic/maxResultSizeChars"]` use that value for text content regardless of the variable; image data is still subject to `MAX_MCP_OUTPUT_TOKENS`
+- **Over the limit**: a successful result with no image content is saved to a file in the session's `tool-results` directory under `~/.claude/projects/`, and the conversation gets the file path
+- **Character limit**: for tools without `maxResultSizeChars`, a successful non-image result longer than 50,000 characters is saved to a file regardless of token count
+- **Error results** (`isError: true`): text longer than about 11,000 characters keeps only its first and last 5,000 characters with a marker between
+- **Response size**: an HTTP or SSE response (one JSON body or one event, after decompression) over 16 MiB stops the read and fails the request; a WebSocket message over 16 MiB closes the connection. Paginate
+- **Per-tool override**: set `_meta["anthropic/maxResultSizeChars"]` in the tool's `tools/list` entry (hard ceiling 500,000 characters)
+
+**Images:** PNG, JPEG, GIF, and WebP results appear inline (possibly scaled); the original bytes are saved to a `tool-results` file and the path given to Claude (v2.1.283+; none written with `--no-session-persistence` or `CLAUDE_CODE_SKIP_PROMPT_HISTORY`).
+
+**Tool schemas:** root-level `anyOf`/`oneOf`/`allOf` in an input schema is flattened into one object (properties merged, a sentence prepended to the description), so keep validating server-side. Tools whose top-level property names aren't 1-64 characters of ASCII letters, digits, `_`, `.`, `-`, or whose schema is invalid against JSON Schema draft 2020-12 (when no other `$schema` is declared), are excluded and logged; Claude Code tells Claude which and why. If the API refuses a schema, Claude Code resends the request with the tool declared without parameters (v2.1.300+). Tools whose full name (`mcp__<server>__<tool>`) exceeds 128 characters are left out.
+
+**Server author annotations in `tools/list`:**
+
+- `_meta["anthropic/requiresUserInteraction"]: true` -- permission prompt on every call, even in `acceptEdits`, `auto`, and `bypassPermissions`; no "don't ask again"; allow rules don't skip it; denied in `dontAsk`/`-p` with nothing to answer. Via `--permission-prompt-tool` an `allow` is converted to deny; the Agent SDK `canUseTool` callback can approve. One-tap approval surfaces show the full prompt instead.
+- `annotations.idempotentHint: true` (safe to call twice) or `readOnlyHint: true` (changes nothing; also runs in parallel with other read-only calls) -- lets Claude Code repeat a call pending when a connection closed, once, on a new connection (HTTP and connector servers). Otherwise it can fail with `connection closed before the tool call was answered`.
+- `_meta["anthropic/alwaysLoad"]` -- see tool search below.
+
+## MCP Elicitation
+
+MCP servers can request structured input mid-task. No configuration is needed: dialogs appear automatically.
+
+- **Form mode**: a dialog with form fields defined by the server.
+- **URL mode**: Claude Code asks whether to open a link in your browser (for flows that finish outside the terminal, such as sign-in). The URL is passed as a command-line argument to the system URL handler with a length cap; an escaped URL over the cap can only be declined (each character needing escaping, like `%` or `&`, counts four times; about 8,000 plain characters, about 4,000 for a heavily percent-escaped URL).
+
+To auto-respond without a dialog, use the `Elicitation` hook. In cloud sessions, requests appear as a card at claude.ai/code or in the Desktop Code tab (Submit / Open link / Decline).
+
+Claude Code declares `elicitation: {form: {}, url: {}}` on protocol revision 2026-07-28 connections and, on v2.1.287+, on earlier-revision connections to stdio, `sse`, `http`, and `ws` servers in your config; other connections (e.g. claude.ai connectors on earlier revisions) declare bare `elicitation: {}` (form only). A server on Java MCP SDK 0.17.0 or earlier can reject the `form`+`url` declaration.
+
+## MCP Resources
+
+Reference resources with `@` mentions (they are fetched and attached; resource paths are fuzzy-searchable in autocomplete; with `claude -p` a mention stays plain text):
+
+```
+@server:protocol://resource/path
+@github:issue://123
+@postgres:schema://users
+```
+
+Claude Code also provides tools to list and read MCP resources. MCP Apps UI resources (`ui://` URI or `text/html;profile=mcp-app` media type) don't appear in `@` suggestions or the resource list tool's results, though reading one by URI still works.
+
+## Skills from MCP Servers
+
+A server can provide skills alongside its tools (the Skills extension to MCP), from claude.ai connectors, servers you add, and plugin servers. Public beta; requires v2.1.331+. Skills are named `<server>:<skill>` (e.g. `/docs:pdf report.pdf`); connectors and plugins add a prefix (`claude_ai_Docs:pdf`, `plugin_my-plugin_docs:pdf`). Find them by typing `/` or running `/skills`.
+
+- **Approvals**: in auto mode a classifier decides without a prompt; in Manual or `acceptEdits` you see a prompt (**Allow this version** until the server changes the files). An `ask` rule or a connector set to **Restrict to Ask** requires approval every time, even in auto and `bypassPermissions`. Typing a skill's command needs no approval.
+- **Rules**: `Skill(mcp__docs__*)` in `deny` blocks a server's skills (including typed commands), `Skill(docs:pdf)` blocks one skill, `mcp__docs` blocks its skills and tools, `ask` prompts each time, `allow` (user or managed settings only; not for connectors, `.mcp.json`, or plugin servers) approves all versions. Deny `ReadMcpResourceTool` to stop all resource reads.
+- **Security**: Anthropic scans skills from third-party Directory connectors you add on claude.ai (and custom connectors while an Enterprise org's scanning setting is on); it doesn't scan other servers, including Directory servers added with `claude mcp add`. Skills can direct Claude to run code and servers can change them at any time; add only trusted servers.
+- **Availability**: on with `/login` on Pro/Max/Ultra; off for Team/Enterprise until the organization turns on **Skills over MCP** (connectors) or sets `disableDirectMcpSkills` to `false` in managed settings (other servers). Long-lived tokens: on; API key/Console login: rolling out (connectors don't load). Supported in terminal (incl. JetBrains) and local Desktop sessions; rolling out in VS Code. Needs a Fable model, Opus 4.8, Sonnet 5, Haiku 5.5, or later, a direct Anthropic connection, and feature-flag fetching. Not supported in cloud sessions, `claude -p`, `claude remote-control` server mode, GitHub Actions, the Agent SDK, Desktop connectors/extensions/`claude_desktop_config.json` servers, cloud providers, custom `ANTHROPIC_BASE_URL`, `apiKeyHelper`, `ANTHROPIC_AUTH_TOKEN`, and HIPAA/ZDR organizations.
+- **Limits**: up to 100 skills per server; scanned skills 100 KB per text file and 400 KB per skill; archives and some binary files don't load.
+- **Organization control**: restrict a connector's skills with **Default restriction for unconfigured tools** (Restrict to Ask or Blocked); on managed devices set `disableDirectMcpSkills` and/or `disableClaudeAiConnectors` to `true`. Per-tool connector controls don't apply to skills; normal resource reads stay allowed.
+
+## Scale with MCP Tool Search
+
+Tool search defers tool definitions until Claude needs them: only tool names and server instructions load at session start, so more servers have minimal context impact. Claude Code imposes no fixed per-server tool cap. Tool search isn't supported on Microsoft Foundry deployments hosted on Azure; Claude Code detects the rejection and loads tools upfront (`ENABLE_TOOL_SEARCH` can't override).
+
+### For MCP Server Authors
+
+Server instructions help Claude decide when to search for your tools: say what task category your tools handle, when to search, and key capabilities. Limits (text beyond them is cut): **server instructions and descriptions of tools that load upfront: 4,096 characters; descriptions of tools loaded through tool search: 16,384 characters** (before v2.1.296 the shorter limit was 2,048, and before v2.1.295 it applied to every description). Tool search matches queries only against the part within the shorter limit, so put key words first. Change both limits with `CLAUDE_CODE_MAX_MCP_DESCRIPTION_LENGTH` (v2.1.280+; some Anthropic-hosted servers at `api.anthropic.com` are never cut).
+
+Set `_meta["anthropic/alwaysLoad"]` on a tool: `true` loads it upfront (without making startup wait for your server); `false` keeps it deferred when the user's config sets `"alwaysLoad": true` for servers passed with `--mcp-config`, supplied by an Agent SDK app, or provided by a plugin (v2.1.285+). The user's server-level setting can override yours.
+
+### Configure Tool Search
+
+Tool search is on by default. `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` keeps it off and `ENABLE_TOOL_SEARCH` can't override that (on v2.1.227+ an organization can keep it on through managed settings; in a HIPAA configuration it is off and can't be turned on). It applies on Opus 4, Sonnet 4, Haiku 4.5, and later models (Opus 4.5, Sonnet 4.5, Haiku 4.5, and later on Google Cloud's Agent Platform); on earlier models all MCP tools load upfront and `ENABLE_TOOL_SEARCH=true` doesn't override this.
+
+| Value    | Behavior                                                                                                                                                               |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| (unset)  | All MCP tools deferred. Loaded upfront on earlier models, earlier Agent Platform models, and Azure-hosted Foundry deployments                                          |
+| `true`   | MCP tools deferred, with the same fallbacks as unset                                                                                                                   |
+| `auto`   | Threshold mode: tools load upfront while their definitions total under 10% of the context window; at 10% or more tool search turns on (and may stay deferred below it) |
+| `auto:N` | Threshold mode with a custom percentage 0-100 (e.g. `auto:5`)                                                                                                          |
+| `false`  | All MCP tools loaded upfront, no deferral                                                                                                                              |
+
+```bash
+ENABLE_TOOL_SEARCH=auto:5 claude     # or set in settings.json `env`
+ENABLE_TOOL_SEARCH=false claude
+```
+
+You can also deny the tool: `{"permissions": {"deny": ["ToolSearch"]}}` (or leave it out of `--tools`); MCP tools then load upfront, though a placeholder `defer_loading` entry may still be sent.
+
+**Behind an LLM gateway** (`ANTHROPIC_BASE_URL`): Claude Code expects the gateway to forward `defer_loading` fields and `tool_reference` blocks with the `anthropic-beta` header. Tool search is on by default behind a gateway (before v2.1.304 it needed `ENABLE_TOOL_SEARCH` of `true`, `auto`, or `auto:N`). On v2.1.305+ Claude Code can retry a request without tool search after a `400`/`422`, loading tools upfront.
+
+### Exempt a Server from Deferral
+
+Set `alwaysLoad: true` in a server's configuration (any server type) to load all its tools at session start regardless of tool search settings; use for a few tools needed every turn:
+
+```json
+{
+  "mcpServers": {
+    "core-tools": {
+      "type": "http",
+      "url": "https://mcp.example.com/mcp",
+      "alwaysLoad": true
+    }
+  }
+}
+```
+
+This makes startup wait for the server's tools, capped at the standard 5-second connect timeout (a remote server with a valid `cached` entry doesn't hold startup). Other servers connect in the background by default; set `MCP_CONNECTION_NONBLOCKING=0` to make startup wait for them too. Conversely, `"alwaysLoad": false` keeps all of a server's tools deferred, including tools its author marked to load upfront (v2.1.287+).
+
+## MCP Prompts as Commands
+
+Servers expose prompts as commands, listed as `/servername:promptname (MCP)`; `/mcp__servername__promptname [args]` also runs one (characters in the server name outside `A-Z a-z 0-9 _ -` become `_`). Arguments are space-separated tokens (split on whitespace). Prompts from a server named `anthropic-skills` don't appear (reserved for synced skills); rename the server.
+
+```
+/mcp__github__list_prs
+/mcp__github__pr_review 456
+/mcp__jira__create_issue login-bug high
+```
 
 ## Environment Variables
 
-| Variable                             | Description                                                                |
-| ------------------------------------ | -------------------------------------------------------------------------- |
-| `MCP_TIMEOUT`                        | Server startup timeout in ms (default: 10000)                              |
-| `MCP_TOOL_TIMEOUT`                   | Per-tool execution timeout                                                 |
-| `MAX_MCP_OUTPUT_TOKENS`              | Output token limit (default: 25000)                                        |
-| `ENABLE_TOOL_SEARCH`                 | Tool search behavior (`auto`, `true`, `false`)                             |
-| `ENABLE_CLAUDEAI_MCP_SERVERS`        | Enable/disable Claude.ai MCP servers                                       |
-| `CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT`  | Idle timeout in ms (default: 5 min remote / 30 min stdio)                  |
-| `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS` | Threshold (ms) before long calls background (default: 2 min); `0` disables |
-| `MCP_DISCOVERY_CACHE`                | Set to `0` to connect every server at startup (disable cached discovery)   |
-
-Per-server `timeout` field in `.mcp.json` overrides `MCP_TOOL_TIMEOUT` for that server only. Values below 1000 are ignored.
+| Variable                                  | Description                                                                                          |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `MCP_TIMEOUT`                             | Server startup timeout in ms; also a floor on the per-request timer for remote servers               |
+| `MCP_TOOL_TIMEOUT`                        | Per-tool wall-clock timeout in ms (default about 28 hours)                                           |
+| `MAX_MCP_OUTPUT_TOKENS`                   | Output token limit (default 25000)                                                                   |
+| `ENABLE_TOOL_SEARCH`                      | Tool search behavior (`auto`, `auto:N`, `true`, `false`)                                             |
+| `ENABLE_CLAUDEAI_MCP_SERVERS`             | Set `false` to disable claude.ai connectors                                                          |
+| `CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT`       | Idle timeout in ms (default 5 min remote / 30 min stdio); `0` disables                               |
+| `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS`      | Threshold (ms) before long calls background (default 2 min); `0` disables and Claude waits for tasks |
+| `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND` | `1` makes Claude wait for MCP task results                                                           |
+| `CLAUDE_CODE_MAX_MCP_DESCRIPTION_LENGTH`  | Override the 4,096 / 16,384 character description limits (v2.1.280+)                                 |
+| `MCP_DISCOVERY_CACHE`                     | `1` turns on cached discovery, `0` keeps it off                                                      |
+| `MCP_CONNECTION_NONBLOCKING`              | `0` makes startup wait for all servers to connect                                                    |
+| `MCP_SDK_GENERATION`                      | `v1` or `v2` to pick the MCP client runtime                                                          |
+| `MCP_PROTOCOL_NEGOTIATION`                | `auto` or `legacy` to control asking servers about the newer protocol revision                       |
+| `MCP_CLIENT_SECRET`                       | OAuth client secret for non-interactive `claude mcp add --client-secret`                             |
 
 ## Managed MCP Configuration
 
-### Option 1: Exclusive Control (`managed-mcp.json`)
+For centralized control over which MCP servers users can connect to, see [Managed MCP configuration](https://code.claude.com/docs/en/managed-mcp). It covers deploying a fixed server set with `managed-mcp.json`, providing servers to every user with the `managedMcpServers` setting (ranks above every other scope), restricting servers with `allowedMcpServers` and `deniedMcpServers`, and what users see when a server is blocked. The details below are retained from the earlier local copy; the live page now only links to the managed MCP page, so they were not re-verified.
 
-System-wide file that takes exclusive control. Users cannot add, modify, or use any MCP servers other than those defined in this file.
+### Exclusive Control (`managed-mcp.json`)
+
+System-wide file that takes exclusive control; users can't add, modify, or use other servers.
 
 | Platform  | Location                                                   |
 | --------- | ---------------------------------------------------------- |
@@ -486,25 +675,9 @@ System-wide file that takes exclusive control. Users cannot add, modify, or use 
 | Linux/WSL | `/etc/claude-code/managed-mcp.json`                        |
 | Windows   | `C:\Program Files\ClaudeCode\managed-mcp.json`             |
 
-```json
-{
-  "mcpServers": {
-    "github": {
-      "type": "http",
-      "url": "https://api.githubcopilot.com/mcp/"
-    },
-    "company-internal": {
-      "type": "stdio",
-      "command": "/usr/local/bin/company-mcp-server",
-      "args": ["--config", "/etc/company/mcp-config.json"]
-    }
-  }
-}
-```
+### Policy Control (Allowlist/Denylist)
 
-### Option 2: Policy Control (Allowlist/Denylist)
-
-Allow users to add their own servers, but restrict which ones are permitted. Each entry must have exactly one of `serverName`, `serverCommand`, or `serverUrl`.
+Each entry must have exactly one of `serverName`, `serverCommand`, or `serverUrl`:
 
 ```json
 {
@@ -517,60 +690,10 @@ Allow users to add their own servers, but restrict which ones are permitted. Eac
 }
 ```
 
-Key behaviors:
-
 - Denylist takes absolute precedence over allowlist
-- `allowedMcpServers: undefined` (default) = no restrictions
-- `allowedMcpServers: []` = complete lockdown
-- Command arrays must match exactly (command and all arguments in correct order)
-- URL patterns support wildcards (`*`) for matching
-
-## Plugin MCP Servers
-
-Plugins can bundle MCP servers in `.mcp.json` or inline in `plugin.json`:
-
-```json
-{
-  "mcpServers": {
-    "database": {
-      "command": "${CLAUDE_PLUGIN_ROOT}/servers/db-server",
-      "args": ["--config", "${CLAUDE_PLUGIN_ROOT}/config.json"],
-      "env": { "DB_URL": "${DB_URL}" }
-    }
-  }
-}
-```
-
-Plugin MCP servers start automatically when the plugin is enabled. Plugin tool names follow the format `mcp__plugin_<plugin-name>_<server-name>__<tool-name>`.
-
-Features:
-
-- **Automatic lifecycle**: servers connect at startup; run `/reload-plugins` to connect/disconnect on plugin state changes
-- **Environment variables**: `${CLAUDE_PLUGIN_ROOT}` for bundled files, `${CLAUDE_PLUGIN_DATA}` for persistent state, `${CLAUDE_PROJECT_DIR}` for project root
-- **Multiple transport types**: stdio, SSE, HTTP, and WebSocket
-
-## Practical Examples
-
-### Monitor Errors with Sentry
-
-```bash
-claude mcp add --transport http sentry https://mcp.sentry.dev/mcp
-# Use /mcp to authenticate, then ask about errors
-```
-
-### Connect to GitHub
-
-```bash
-claude mcp add --transport http github https://api.githubcopilot.com/mcp/ \
-  --header "Authorization: Bearer YOUR_GITHUB_PAT"
-```
-
-### Query PostgreSQL
-
-```bash
-claude mcp add --transport stdio db -- npx -y @bytebase/dbhub \
-  --dsn "postgresql://readonly:pass@prod.db.com:5432/analytics"
-```
+- `allowedMcpServers: undefined` (default) = no restrictions; `[]` = complete lockdown
+- Command arrays must match exactly (command and all arguments in order)
+- URL patterns support wildcards (`*`)
 
 ## Sources
 

@@ -1,23 +1,23 @@
 ---
 title: "Architecture Overview"
-generated_at: "2026-10-25T13:14:14.031Z"
+generated_at: "2026-12-07T21:32:34.751Z"
 generator: "scripts/generate-architecture.js"
 ---
 
 # Anthropic Docs Local - Architecture
 
-> Auto-generated from manifest.json on 2026-10-25
+> Auto-generated from manifest.json on 2026-12-07
 
 ## Overview
 
 | Metric | Value |
 |--------|-------|
-| Total Sources | 201 |
+| Total Sources | 205 |
 | Research Papers | 14 |
 | Categories | 12 |
 | Schema Version | 1.0.0 |
-| Last Full Update | 2026-10-25T00:00:00Z |
-| Last Discovery Run | 2026-10-25T00:00:00Z |
+| Last Full Update | 2026-12-07T00:00:00Z |
+| Last Discovery Run | 2026-12-07T00:00:00Z |
 
 ## Source Types Distribution
 
@@ -25,7 +25,7 @@ generator: "scripts/generate-architecture.js"
 |------|-------|-------------|
 | github-raw | 8 | Direct fetch from GitHub raw URLs |
 | github-api | 1 | GitHub API endpoint parsing |
-| web-extracted | 181 | WebFetch with content extraction |
+| web-extracted | 185 | WebFetch with content extraction |
 | manual | 9 | Agent-synthesized from internal docs |
 | arxiv-pdfs | 2 | Downloaded PDF papers |
 
@@ -33,7 +33,7 @@ generator: "scripts/generate-architecture.js"
 
 | Status | Count | Description |
 |--------|-------|-------------|
-| auto | 171 | High-confidence sources, auto-trusted |
+| auto | 175 | High-confidence sources, auto-trusted |
 | needs-review | 0 | Should be periodically human-verified |
 | human-verified | 0 | Recently verified by human |
 
@@ -67,6 +67,7 @@ generator: "scripts/generate-architecture.js"
 | [Effort Parameter (Fast Mode)](../api/effort-parameter.md) | web-extracted | 0.9 |
 | [Memory Tool](../api/memory-tool.md) | web-extracted | 0.9 |
 | [Web Search Tool](../api/web-search-tool.md) | web-extracted | 0.9 |
+| [Prompt Engineering Overview](../api/prompt-engineering-overview.md) | web-extracted | 0.9 |
 
 ### claude-code
 
@@ -89,6 +90,8 @@ generator: "scripts/generate-architecture.js"
 | [How Anthropic Teams Use Claude Code](../claude-code/how-anthropic-teams-use-claude-code.md) | web-extracted | 0.9 |
 | [How Anthropic Teams Use Claude Code (PDF)](../claude-code/how-anthropic-teams-use-claude-code.pdf) | web-extracted | 1 |
 | [The Making of Claude Code](../claude-code/making-of-claude-code.md) | web-extracted | 0.8 |
+| [Claude Code Plugin Evals](../claude-code/plugin-evals.md) | web-extracted | 0.9 |
+| [Claude Code What's New (Weekly Digest)](../claude-code/whats-new.md) | web-extracted | 0.9 |
 
 ### cookbooks
 
@@ -299,6 +302,7 @@ generator: "scripts/generate-architecture.js"
 | [Skills Catalog](../skills/catalog.md) | web-extracted | 0.85 |
 | [The Complete Guide to Building Skills for Claude](../skills/building-skills-guide.md) | web-extracted | 0.95 |
 | [Building Skills Guide (PDF)](../skills/building-skills-guide.pdf) | web-extracted | 1 |
+| [Claude Code Skills Documentation](../skills/claude-code-skills.md) | web-extracted | 0.9 |
 
 ## Directory Structure
 
@@ -334,7 +338,8 @@ anthropic-docs-local/
 │   ├── extended-thinking.md
 │   ├── effort-parameter.md
 │   ├── memory-tool.md
-│   └── web-search-tool.md
+│   ├── web-search-tool.md
+│   └── prompt-engineering-overview.md
 ├── claude-code/
 │   ├── README.md
 │   ├── CHANGELOG.md
@@ -352,7 +357,9 @@ anthropic-docs-local/
 │   ├── context-engineering.md
 │   ├── how-anthropic-teams-use-claude-code.md
 │   ├── how-anthropic-teams-use-claude-code.pdf
-│   └── making-of-claude-code.md
+│   ├── making-of-claude-code.md
+│   ├── plugin-evals.md
+│   └── whats-new.md
 ├── cookbooks/
 │   └── index.md
 ├── engineering/
@@ -526,7 +533,8 @@ anthropic-docs-local/
 │   ├── README.md
 │   ├── catalog.md
 │   ├── building-skills-guide.md
-│   └── building-skills-guide.pdf
+│   ├── building-skills-guide.pdf
+│   └── claude-code-skills.md
 ```
 
 ## Validation

@@ -2,7 +2,7 @@
 title: "Help Center Release Notes"
 source_url: "https://support.claude.com/en/articles/12138966-release-notes"
 source_type: "web-extracted"
-fetched_at: "2026-10-25T00:00:00Z"
+fetched_at: "2026-12-07T00:00:00Z"
 category: "release-notes"
 ---
 
@@ -11,6 +11,101 @@ category: "release-notes"
 Updates to Claude consumer and business applications.
 
 > For developer platform release notes, see [Platform Release Notes](platform.md).
+
+---
+
+> Note: the live Help Center page is now a changelog list. Entries from November 10 to December 5, 2026 below come from its first page and the changelog RSS feed (titles only where no summary was available); entries between October 22 and November 9, 2026 were not retrievable from the first page or feed.
+
+## December 2026
+
+### December 4, 2026
+
+- Inference hooks can now check uploaded files: File checks, now in beta for Inference hooks, let your organization's endpoint deny covered file uploads in claude.ai before Claude stores them.
+
+### December 3, 2026
+
+- Manage the Claude Platform with Terraform: The Anthropic Terraform provider is now available in beta, so you can manage Claude Platform resources as code.
+
+### December 2, 2026
+
+- Enterprise Frontier Safeguards (EFS) is now in public beta
+- Earlier Claude Security version retires
+- Claude for iOS gets a new look
+- Control mobile app access for your organization: Owners on Team and Enterprise plans can restrict or block access to their organization from the Claude mobile apps.
+- Block files and email by sensitivity label, now generally available: Sensitivity label blocking is now generally available, so Claude won't read content with the Microsoft Purview labels your organization blocks in the Microsoft 365 connector or Claude for Word, Excel, PowerPoint, and Outlook, on a best-effort basis.
+- Access to Claude Science is moving into Claude: Access to Claude Science (beta) is rolling out inside Claude, on the web and in the Claude desktop app. Access via the standalone Claude Science app will close.
+
+### December 1, 2026
+
+- Claude Managed Agents for Amazon Bedrock is now available in beta: Amazon Bedrock customers in supported regions can now run Claude Managed Agents, in beta.
+- Claude is now available on Apple Watch: Talk with Claude from your wrist. Claude for Apple Watch is available on all plans.
+- Claude auto-connect is now generally available: Once an admin turns on auto-connect, members with a matching account connect to supported apps on first use, with no sign-in screen.
+
+---
+
+## November 2026
+
+### November 30, 2026
+
+- Plugins page starts rolling out to Team plans: The Plugins page, one place to find, add, and manage what you add to Claude, is now rolling out to Team plans, with Enterprise plans to follow.
+- Claude Sonnet 4.5 is now retired: Requests to Claude Sonnet 4.5 on the Claude API now return an error. Move any app that still calls it to Claude Sonnet 5.5.
+- Projects is now in beta on Team and Enterprise: The new Projects, where Claude runs related work as parallel threads, is now in beta on Team and Enterprise plans.
+
+### November 28, 2026
+
+- Block files and email from Claude by sensitivity label
+- Claude Enterprise Analytics API changes session counting
+- Claude Opus 4.5 is now deprecated
+- Claude Ship is now available in beta
+
+### November 24, 2026
+
+- Claude Security plugin triages findings: The Claude Security plugin for Claude Code now triages findings you already have, analyzes a repository's attack surface, and reviews pull requests in GitHub Actions, in beta.
+- Claude Sonnet 4.6 leaves the model selector December 8: Claude Sonnet 4.6 leaves the model selector on Free, Pro, Max, and Ultra plans on December 8. Switch your chats to Claude Sonnet 5.5 before then.
+- Install Claude artifacts as apps: Install a Claude artifact as a desktop app on Mac or Windows, with its own icon and window, now in beta.
+- Quiz, translation, and link cards on mobile: The Claude apps for iPhone and Android can now answer with quiz, translation, and link cards, like those on claude.ai.
+- MCP servers now deliver skills: In beta, an MCP server can now bring its own skills. For Team and Enterprise members who sign in with /login, Skills over MCP is off until an admin turns it on.
+- MCP tools start background tasks: With a connector that supports tasks, an MCP tool call can now start a background task in new chats in the unified Claude experience and in Claude Code on the web, and Claude picks up the result when it's ready.
+- MCP elicitation is now generally available: MCP servers can pause a call to ask you for input with a form or a link, now generally available on Pro, Max, and Ultra plans.
+- Monthly recap is now available on mobile: Your monthly recap of how you work with Claude is now generally available, including in the iPhone and Android apps.
+
+### November 21, 2026
+
+- Enterprise Admin Console adds Claude Code and Claude for Excel, PowerPoint, Word, and Outlook
+- Computer use in beta for Team and Enterprise
+- Latest release channel in Claude Desktop
+
+### November 20, 2026
+
+- Design and Slides in beta on Claude Desktop with a third-party provider
+- Plugins, skills, and connectors move to one Plugins page
+
+### November 18, 2026
+
+- Claude API adds ramp limits
+- Unified Claude default-on for Enterprise
+- Claude Meetings is now available in beta
+- Artifacts for organizations with Claude Code Zero Data Retention
+- Claude Code settings by group
+- Unified Claude is now available on Team plans
+- Theme Claude Code on desktop
+- Claude Console gets new navigation
+- Work with your Gmail attachments in Claude
+- Unified Claude on by default on third-party clouds
+- Claude for Manufacturing is now available
+- Claude for Outlook is now generally available
+- Code Mode trims tool output
+- Linked billing is now available in beta
+
+### November 13, 2026
+
+- Share project threads by link
+
+### November 10, 2026
+
+- Fast mode in Claude Code is now supported on Google Cloud
+- Interactive connectors can now open the whole tool in Claude
+- Claude Dashboards is now generally available as Claude Data
 
 ---
 

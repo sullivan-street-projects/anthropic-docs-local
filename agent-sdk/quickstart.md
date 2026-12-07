@@ -2,15 +2,13 @@
 title: "Agent SDK Quickstart"
 source_url: "https://platform.claude.com/docs/en/agent-sdk/quickstart"
 source_type: "manual"
-fetched_at: "2026-09-20T00:00:00Z"
+fetched_at: "2026-12-07T00:00:00Z"
 category: "agent-sdk"
 ---
 
 # Claude Agent SDK Quickstart
 
-Get started with the Python or TypeScript Agent SDK to build AI agents that work autonomously. This quickstart walks you through building an agent that reads your code, finds bugs, and fixes them without manual intervention.
-
-> **Last updated:** August 16, 2026
+Get started with the Python or TypeScript Agent SDK to build AI agents that work autonomously. Use the Agent SDK to build an agent that reads your code, finds bugs, and fixes them, all without manual intervention.
 
 **What you'll do:**
 
@@ -20,7 +18,7 @@ Get started with the Python or TypeScript Agent SDK to build AI agents that work
 
 ## Prerequisites
 
-- **Node.js 18+** or **Python 3.10+**
+- **Node.js 18.14+** or **Python 3.10+**
 - An **Anthropic account** ([sign up here](https://platform.claude.com/))
 
 ## Setup
@@ -44,7 +42,7 @@ npm install @anthropic-ai/claude-agent-sdk
 npm install --save-dev tsx
 ```
 
-Setting `"type": "module"` in `package.json` lets your agent script use top-level `await`, and [tsx](https://tsx.is) runs TypeScript files directly.
+Setting `"type": "module"` in `package.json` lets your agent script use top-level `await`, and [tsx](https://tsx.hirok.io) runs TypeScript files directly. npm prints `added N packages` when the install succeeds.
 
 #### TypeScript (existing project)
 
@@ -53,7 +51,7 @@ npm install @anthropic-ai/claude-agent-sdk
 npm install --save-dev tsx
 ```
 
-[tsx](https://tsx.is) runs TypeScript files directly. If your project uses CommonJS, name your agent script `agent.mts` instead of `agent.ts`. The `.mts` extension makes tsx treat the file as an ES module, so top-level `await` works without converting your whole project to ES modules. Use `agent.mts` in place of `agent.ts` in the create and run steps later in this quickstart.
+[tsx](https://tsx.hirok.io) runs TypeScript files directly. If your project uses CommonJS, name your agent script `agent.mts` instead of `agent.ts`. The `.mts` extension makes tsx treat the file as an ES module, so top-level `await` works without converting your whole project to ES modules. Use `agent.mts` in place of `agent.ts` in the create and run steps later in this quickstart.
 
 #### Python (uv -- recommended)
 
@@ -84,11 +82,14 @@ pip install claude-agent-sdk
 
 If PowerShell blocks `Activate.ps1` with an execution policy error, run `Set-ExecutionPolicy -Scope Process RemoteSigned` first.
 
-> **Note:** Both the TypeScript and Python SDKs now bundle a native Claude Code binary for your platform, so you don't need to install Claude Code separately.
+> **Note:** Both the TypeScript and Python SDKs bundle a native Claude Code binary, so most installs need no separate Claude Code install. Some installs have no bundled binary:
+>
+> - If pip installs the Python SDK's source distribution instead of a platform wheel (for example on ARM64 Windows), no binary is bundled. [Install Claude Code natively](https://code.claude.com/docs/en/setup#install-claude-code); the Python SDK finds it on your `PATH`.
+> - The TypeScript SDK installs its binary through npm optional dependencies, so an install that skips them (for example `npm ci --omit=optional`) gets no binary even on a supported platform. Reinstall without skipping optional dependencies, or [install Claude Code natively](https://code.claude.com/docs/en/setup#install-claude-code) and set `pathToClaudeCodeExecutable` to its path.
 
 ### 3. Set Your API Key
 
-Set your API key as an environment variable in the shell where you'll run your agent:
+Get an API key from the [Claude Console](https://platform.claude.com/), then set it as an environment variable in the shell where you'll run your agent:
 
 **macOS / Linux:**
 
@@ -117,7 +118,7 @@ See the setup guides for [Bedrock](https://code.claude.com/docs/en/amazon-bedroc
 
 ## Create a Buggy File
 
-Create `utils.py` in the `my-agent` directory with intentional bugs for the agent to fix:
+This quickstart walks you through building an agent that can find and fix bugs in code. First, you need a file with some intentional bugs for the agent to fix. Create `utils.py` in the `my-agent` directory and paste the following code:
 
 ```python
 def calculate_average(numbers):
@@ -150,7 +151,7 @@ async def main():
     async for message in query(
         prompt="Review utils.py for bugs that would cause crashes. Fix any issues you find.",
         options=ClaudeAgentOptions(
-            allowed_tools=["Read", "Edit", "Glob"],  # Auto-approve these tools
+            allowed_tools=["Read", "Glob"],  # Auto-approve these tools
             permission_mode="acceptEdits",  # Auto-approve file edits
         ),
     ):
@@ -178,7 +179,7 @@ for await (const message of query({
   prompt:
     "Review utils.py for bugs that would cause crashes. Fix any issues you find.",
   options: {
-    allowedTools: ["Read", "Edit", "Glob"], // Auto-approve these tools
+    allowedTools: ["Read", "Glob"], // Auto-approve these tools
     permissionMode: "acceptEdits", // Auto-approve file edits
   },
 })) {
@@ -199,15 +200,17 @@ for await (const message of query({
 
 ### How It Works
 
-1. **`query`**: the main entry point that creates the agentic loop. Returns an async iterator that streams messages as Claude works. See the full API in the [Python](https://code.claude.com/docs/en/agent-sdk/python#query) or [TypeScript](https://code.claude.com/docs/en/agent-sdk/typescript#query) SDK reference.
+1. **`query`**: the main entry point that creates the agentic loop. It returns an async iterator, so you use `async for` to stream messages as Claude works. See the full API in the [Python](https://code.claude.com/docs/en/agent-sdk/python#query) or [TypeScript](https://code.claude.com/docs/en/agent-sdk/typescript#query) SDK reference.
 
 2. **`prompt`**: what you want Claude to do. Claude figures out which tools to use based on the task.
 
-3. **`options`**: configuration for the agent. `allowedTools` pre-approves specific tools, and `permissionMode: "acceptEdits"` auto-approves file changes. Other options include `systemPrompt`, `mcpServers`, and more. See all options for [Python](https://code.claude.com/docs/en/agent-sdk/python#claudeagentoptions) or [TypeScript](https://code.claude.com/docs/en/agent-sdk/typescript#options).
+3. **`options`**: configuration for the agent. This example uses `allowedTools` to pre-approve `Read` and `Glob`, and `permissionMode: "acceptEdits"` auto-approves file changes. Other options include `systemPrompt`, `mcpServers`, and more. See all options for [Python](https://code.claude.com/docs/en/agent-sdk/python#claudeagentoptions) or [TypeScript](https://code.claude.com/docs/en/agent-sdk/typescript#options).
 
-The `async for` loop keeps running as Claude thinks, calls tools, observes results, and decides what to do next. Each iteration yields a message: Claude's reasoning, a tool call, a tool result, or the final outcome. The SDK handles orchestration (tool execution, context management, retries) so you just consume the stream. The loop ends when Claude finishes the task or hits an error.
+The `async for` loop keeps running as Claude thinks, calls tools, observes results, and decides what to do next. Each iteration yields a message: Claude's reasoning, a tool call, a tool result, or the final outcome. The SDK handles the orchestration, tool execution, context management, and retries, so you consume the stream. The loop ends when Claude finishes the task or hits an error.
 
 The message handling inside the loop filters for human-readable output. Without filtering, you'd see raw message objects including system initialization and internal state, which is useful for debugging but noisy otherwise.
+
+> **Note:** This example prints Claude's text and tool calls as the loop receives them. If you don't need live output, collect the messages in the loop and read them after the loop ends. To choose between a single-shot `query()` and streaming input, see [Choose single-shot or streaming input](https://code.claude.com/docs/en/agent-sdk/streaming-vs-single-mode#choose-single-shot-or-streaming-input).
 
 ### Run Your Agent
 
@@ -233,13 +236,15 @@ With your virtual environment still activated:
 python agent.py
 ```
 
-After running, check `utils.py`. You'll see defensive code handling empty lists and null users. Your agent autonomously:
+As it works, the agent prints its reasoning and each tool it calls, ending with `Done: success`. After running, check `utils.py`. You'll see defensive code handling empty lists and null users. Your agent autonomously:
 
 1. **Read** `utils.py` to understand the code
 2. **Analyzed** the logic and identified edge cases that would crash
 3. **Edited** the file to add proper error handling
 
-> **Tip:** If you see "API key not found", make sure you've set the `ANTHROPIC_API_KEY` environment variable in the shell where you run your agent. The SDK doesn't load `.env` files automatically. See the [full troubleshooting guide](https://code.claude.com/docs/en/troubleshooting) for more help.
+This is what makes the Agent SDK different: Claude executes tools directly instead of asking you to implement them.
+
+> **Note:** If you see an authentication error such as `Not logged in` or `Invalid API key`, make sure you've set the `ANTHROPIC_API_KEY` environment variable in the shell where you run your agent. The SDK doesn't load `.env` files automatically. For the causes and fixes behind these and other authentication errors, see [Authentication errors](https://code.claude.com/docs/en/errors#authentication-errors) in the Error reference.
 
 ## Try Other Prompts
 
@@ -253,7 +258,7 @@ After running, check `utils.py`. You'll see defensive code handling empty lists 
 
 ```python
 options = ClaudeAgentOptions(
-    allowed_tools=["Read", "Edit", "Glob", "WebSearch"],
+    allowed_tools=["Read", "Glob", "WebSearch"],
     permission_mode="acceptEdits"
 )
 ```
@@ -262,7 +267,7 @@ options = ClaudeAgentOptions(
 
 ```python
 options = ClaudeAgentOptions(
-    allowed_tools=["Read", "Edit", "Glob"],
+    allowed_tools=["Read", "Glob"],
     permission_mode="acceptEdits",
     system_prompt="You are a senior Python developer. Always follow PEP 8 style guidelines.",
 )
@@ -272,12 +277,14 @@ options = ClaudeAgentOptions(
 
 ```python
 options = ClaudeAgentOptions(
-    allowed_tools=["Read", "Edit", "Glob", "Bash"],
+    allowed_tools=["Read", "Glob", "Bash"],
     permission_mode="acceptEdits"
 )
 ```
 
 With `Bash` enabled, try: `"Write unit tests for utils.py, run them, and fix any failures"`
+
+Each of these snippets sets fields on the same options object. For more information, see [Configure your agent](https://code.claude.com/docs/en/agent-sdk/configuration).
 
 ## Key Concepts
 
@@ -291,30 +298,19 @@ Tools control what your agent can do:
 | `Read`, `Edit`, `Glob`                 | Analyze and modify code |
 | `Read`, `Edit`, `Bash`, `Glob`, `Grep` | Full automation         |
 
+To limit the agent's built-in tools to one of these sets, pass it as `tools`. If you list a set in `allowedTools` instead, you [pre-approve those tools](https://code.claude.com/docs/en/agent-sdk/custom-tools#configure-allowed-tools), and the agent can still call the others, subject to your permission mode.
+
 ### Permission Modes
 
-Permission modes control how much human oversight you want:
-
-| Mode                | Behavior                                                                                      | Use case                                  |
-| ------------------- | --------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| `acceptEdits`       | Auto-approves file edits and common filesystem commands, asks for other actions               | Trusted development workflows             |
-| `plan`              | Runs read-only tools; file edits are never auto-approved and reach your `canUseTool` callback | Scoping a task before approving execution |
-| `auto`              | A model classifier approves or denies each tool call                                          | Autonomous agents with safety guardrails  |
-| `dontAsk`           | Denies anything not in `allowedTools`                                                         | Locked-down headless agents               |
-| `bypassPermissions` | Runs every tool without prompting, unless an explicit `ask` rule matches                      | Sandboxed CI, fully trusted environments  |
-| `default`           | Requires a `canUseTool` callback to handle approval                                           | Custom approval flows                     |
-
-The quickstart uses `acceptEdits` mode, which auto-approves file operations so the agent can run without interactive prompts. If you want to prompt users for approval, use `default` mode and provide a [`canUseTool` callback](https://code.claude.com/docs/en/agent-sdk/user-input) that collects user input. For more control, see [Permissions](https://code.claude.com/docs/en/agent-sdk/permissions).
-
-## Streaming vs Single-Turn Mode
-
-The quickstart uses streaming to show progress in real-time. If you don't need live output (e.g., for background jobs or CI pipelines), you can collect all messages at once. See [Streaming vs. single-turn mode](https://code.claude.com/docs/en/agent-sdk/streaming-vs-single-mode) for details.
+Permission modes control how much human oversight you want. The SDK evaluates the active mode together with your allow and deny rules in a fixed order, described in [How permissions are evaluated](https://code.claude.com/docs/en/agent-sdk/permissions#how-permissions-are-evaluated). For the full list of modes (`acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions`, `default`), their behavior, and when to use each, see [Permission mode in How the agent loop works](https://code.claude.com/docs/en/agent-sdk/agent-loop#permission-mode). The quickstart uses `acceptEdits`, which auto-approves file edits so the agent can run without interactive prompts.
 
 ## Next Steps
 
+- [Configure your agent](https://code.claude.com/docs/en/agent-sdk/configuration) -- compose the options object and find the page that covers each setting
 - [Permissions](https://code.claude.com/docs/en/agent-sdk/permissions) -- control what your agent can do and when it needs approval
 - [Hooks](https://code.claude.com/docs/en/agent-sdk/hooks) -- run custom code before or after tool calls
 - [Sessions](https://code.claude.com/docs/en/agent-sdk/sessions) -- build multi-turn agents that maintain context
 - [MCP servers](https://code.claude.com/docs/en/agent-sdk/mcp) -- connect to databases, browsers, APIs, and other external systems
 - [Hosting](https://code.claude.com/docs/en/agent-sdk/hosting) -- deploy agents to Docker, cloud, and CI/CD
 - [Example agents](https://github.com/anthropics/claude-agent-sdk-demos) -- see complete examples: email assistant, research agent, and more
+- [Troubleshooting](https://code.claude.com/docs/en/agent-sdk/troubleshooting) -- fix errors when the CLI fails to start or exits, or a result arrives without structured output

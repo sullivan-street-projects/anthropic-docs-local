@@ -2,7 +2,7 @@
 title: "Memory Tool"
 source_url: "https://platform.claude.com/docs/en/docs/agents-and-tools/tool-use/memory-tool"
 source_type: "web-extracted"
-fetched_at: "2026-07-12T00:00:00Z"
+fetched_at: "2026-12-07T00:00:00Z"
 category: "api"
 ---
 
@@ -14,7 +14,9 @@ Memory supports just-in-time context retrieval. Rather than loading all relevant
 
 The memory tool operates client-side: Claude requests file operations, and your application executes them. You control where and how the data is stored through your own infrastructure.
 
-This feature is eligible for Zero Data Retention (ZDR). When your organization has a ZDR arrangement, data sent through this feature is not stored after the API response is returned.
+This feature is eligible for Zero Data Retention (ZDR; excludes Covered Models, see the API and data retention page) and for HIPAA readiness. When your organization has a ZDR arrangement, data sent through this feature is not stored after the API response is returned. Memory storage is client-side, so you control data retention.
+
+The memory tool is generally available on every model (Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 and earlier supported models) on the Claude API, Amazon Bedrock, Claude Platform on AWS, Claude Models on Google Cloud, and Microsoft Foundry.
 
 ## Use Cases
 
@@ -98,7 +100,7 @@ Claude calls the memory tool:
 "Based on your customer service guidelines, I can help you craft a response. Please share the ticket details..."
 ```
 
-The memory tool is available on all Claude 4 and later models. For the full list of Anthropic-provided tools, see the Tool reference.
+The memory tool is available on all Claude 4 and later models (the live page lists support for every current model). For the full list of Anthropic-provided tools, see the Tool reference.
 
 ## Getting Started
 
@@ -114,10 +116,10 @@ The memory tool is generally available on the Messages API: no beta header is re
 ```bash
 curl https://api.anthropic.com/v1/messages \
   -H "x-api-key: $ANTHROPIC_API_KEY" \
-  -H "anthropic-version: 2023-06-01" \
+  -H anthropic-version: 2026-10-21 \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-4-8",
+    "model": "claude-opus-5-5",
     "max_tokens": 2048,
     "messages": [
       {
@@ -138,7 +140,7 @@ curl https://api.anthropic.com/v1/messages \
 client = anthropic.Anthropic()
 
 message = client.messages.create(
-    model="claude-opus-4-8",
+    model="claude-opus-5-5",
     max_tokens=2048,
     messages=[
         {
@@ -158,7 +160,7 @@ print(message)
 const anthropic = new Anthropic();
 
 const message = await anthropic.messages.create({
-  model: "claude-opus-4-8",
+  model: "claude-opus-5-5",
   max_tokens: 2048,
   messages: [
     {
@@ -176,7 +178,7 @@ console.log(message);
 
 Claude's reply to a request ends with a `tool_use` block that requests a memory operation, such as `view /memories`. Your application executes the operation and returns the result in a `tool_result` block, then sends the conversation back so Claude can continue: the standard tool-use loop.
 
-Four SDKs provide memory tool helpers that handle the tool interface and the loop. Subclass `BetaAbstractMemoryTool` (Python and C#), use `betaMemoryTool` (TypeScript), or implement `BetaMemoryToolHandler` (Java) to back memory with your own storage, such as files on disk, a database, cloud storage, or encrypted files. Python and TypeScript also ship a ready-made local-filesystem implementation, `BetaLocalFilesystemMemoryTool`. The helper and tool-runner surfaces live in each SDK's beta namespace even though the memory tool itself is generally available. The Go and Ruby SDKs have no memory helper, so those examples run the tool-use loop themselves, and PHP wraps your handler closure in its generic `BetaRunnableTool`.
+Four SDKs provide memory tool helpers that handle the tool interface and the loop. Subclass `BetaAbstractMemoryTool` (Python and C#), use `betaMemoryTool` (TypeScript), or implement `BetaMemoryToolHandler` (Java) to back memory with your own storage, such as files on disk, a database, cloud storage, or encrypted files. Python and TypeScript also ship a ready-made local-filesystem implementation, `BetaLocalFilesystemMemoryTool`. The helper and tool-runner surfaces live in your SDK's beta namespace even though the memory tool itself doesn't require a beta header. The Go and Ruby SDKs have no memory helper, so those examples run the tool-use loop themselves, and PHP wraps your handler closure in its generic `BetaRunnableTool`. All three use an in-memory store that you replace with your own storage.
 
 **Python:**
 
@@ -188,7 +190,7 @@ client = anthropic.Anthropic()
 memory = BetaLocalFilesystemMemoryTool(base_path="./memory")
 
 runner = client.beta.messages.tool_runner(
-    model="claude-opus-4-8",
+    model="claude-opus-5-5",
     max_tokens=1024,
     messages=[
         {
@@ -216,7 +218,7 @@ const backend = await BetaLocalFilesystemMemoryTool.init("./memory");
 const memory = betaMemoryTool(backend);
 
 const runner = client.beta.messages.toolRunner({
-  model: "claude-opus-4-8",
+  model: "claude-opus-5-5",
   max_tokens: 1024,
   messages: [
     {
@@ -241,7 +243,7 @@ For the SDKs' complete examples, see:
 
 ## Tool Commands
 
-Your client-side implementation must handle the following commands. These specifications describe the recommended behaviors and return strings.
+Your client-side implementation must handle the following commands. These specifications describe the recommended behaviors and return strings: Claude reads whatever text your tool result contains, so you can return different strings if your application needs to.
 
 ### view
 
@@ -257,9 +259,17 @@ Shows directory contents or file contents with optional line ranges:
 
 `view_range` is optional and applies to text-file views: `[start_line, end_line]` returns those lines, and `[start_line, -1]` returns everything from `start_line` to the end of the file.
 
-**For directories:** Return a listing that shows files and directories with their sizes up to 2 levels deep, excluding hidden items and `node_modules`. Use a tab character between the size and the path.
+**For directories:** Return a list that shows files and directories with their sizes:
 
-**For files:** Return file contents with a header and line numbers. Line numbers should be 6 characters wide, right-aligned with space padding, tab-separated from content, 1-indexed. Files with more than 999,999 lines should return an error.
+```text
+Here're the files and directories up to 2 levels deep in {path}, excluding hidden items and node_modules:
+{size}\t{path}
+{size}\t{path}/{filename1}
+```
+
+Use human-readable sizes (for example `5.5K`, `1.2M`), exclude hidden items (files starting with `.`) and `node_modules`, and use a tab between the size and the path.
+
+**For files:** Return file contents with a header and line numbers. Line numbers should be 6 characters wide, right-aligned with space padding, tab-separated from content, 1-indexed. Files with more than 999,999 lines should return an error: `"File {path} exceeds maximum line limit of 999,999 lines."`. The header is `Here's the content of {path} with line numbers:`.
 
 The first `view` of `/memories` on an empty store is not an error. The SDKs' local-filesystem memory tools create the memory root before Claude's first call and return the listing header followed by a single size-and-path line for the empty directory itself.
 
@@ -281,7 +291,7 @@ Creates a new file:
 }
 ```
 
-Returns success message or error if file already exists. Claude's tool description says `create` "creates or overwrites" a file, so expect `create` calls on paths that already exist. Returning the error is the reference behavior, and overwriting instead is a valid implementation choice.
+Success returns `"File created successfully at: {path}"`; if the file already exists, return `"Error: File {path} already exists"`. Claude's tool description says `create` "creates or overwrites" a file, so expect `create` calls on paths that already exist. Returning the error is the reference behavior, and overwriting instead is a valid implementation choice.
 
 ### str_replace
 
@@ -301,8 +311,10 @@ Replaces text in a file:
 **Error handling:**
 
 - File does not exist: `"Error: The path {path} does not exist. Please provide a valid path."`
-- Text not found: `"No replacement was performed, old_str '{old_str}' did not appear verbatim in {path}."`
-- Duplicate text: When `old_str` appears multiple times, return: `"No replacement was performed. Multiple occurrences of old_str '{old_str}' in lines: {line_numbers}. Please ensure it is unique"`
+- Text not found: ``"No replacement was performed, old_str `{old_str}` did not appear verbatim in {path}."``
+- Duplicate text: When `old_str` appears multiple times, return: ``"No replacement was performed. Multiple occurrences of old_str `{old_str}` in lines: {line_numbers}. Please ensure it is unique"``
+
+Success returns `"The memory file has been edited."` followed by a snippet of the edited file with line numbers. If the path is a directory, return a "file does not exist" error.
 
 ### insert
 
@@ -322,7 +334,9 @@ Inserts text at a specific line:
 **Error handling:**
 
 - File does not exist: `"Error: The path {path} does not exist"`
-- Invalid line number: `"Error: Invalid 'insert_line' parameter: {insert_line}. It should be within the range of lines of the file: [0, {n_lines}]"`
+- Invalid line number: ``"Error: Invalid `insert_line` parameter: {insert_line}. It should be within the range of lines of the file: [0, {n_lines}]"``
+
+Success returns `"The file {path} has been edited."`. If the path is a directory, return a "file does not exist" error.
 
 ### delete
 
@@ -335,7 +349,7 @@ Deletes a file or directory:
 }
 ```
 
-Deletes directories recursively. The tool description tells Claude it cannot delete the `/memories` directory itself, so reject a `delete` whose path is the memory root.
+Success returns `"Successfully deleted {path}"`. Deletes directories recursively. The tool description tells Claude it cannot delete the `/memories` directory itself, so reject a `delete` whose path is the memory root.
 
 **Error handling:**
 
@@ -353,7 +367,7 @@ Renames or moves a file or directory:
 }
 ```
 
-Does not overwrite existing destination. Cannot rename the `/memories` root directory.
+Success returns `"Successfully renamed {old_path} to {new_path}"`. Does not overwrite an existing destination. Can rename a directory, but the tool description tells Claude it cannot rename the `/memories` root, so reject a `rename` whose `old_path` is the memory root.
 
 **Error handling:**
 
@@ -362,7 +376,16 @@ Does not overwrite existing destination. Cannot rename the `/memories` root dire
 
 ## Prompting Guidance
 
-When the memory tool is present in your request's `tools`, the API automatically adds an instruction to the system prompt telling Claude to always view its memory directory before doing anything else. You don't need to send it yourself.
+When the memory tool is present in your request's `tools`, the API automatically adds this instruction to the system prompt. You don't need to send it yourself:
+
+```
+IMPORTANT: ALWAYS VIEW YOUR MEMORY DIRECTORY BEFORE DOING ANYTHING ELSE.
+MEMORY PROTOCOL:
+1. Use the `view` command of your `memory` tool to check for earlier progress.
+2. ... (work on the task) ...
+   - As you make progress, record status / progress / thoughts etc in your memory.
+ASSUME INTERRUPTION: Your context window might be reset at any moment, so you risk losing any progress that is not recorded in your memory directory.
+```
 
 Claude's tool description already tells it to keep the memory directory organized, so you don't need to repeat that instruction. If Claude still creates cluttered memory files, you can reinforce it in your prompt:
 

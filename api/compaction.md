@@ -2,7 +2,7 @@
 title: "Server-Side Context Compaction"
 source_url: "https://platform.claude.com/docs/en/docs/build-with-claude/compaction"
 source_type: "web-extracted"
-fetched_at: "2026-07-12T00:00:00Z"
+fetched_at: "2026-12-07T00:00:00Z"
 category: "api"
 ---
 
@@ -16,6 +16,25 @@ This is ideal for:
 
 - Chat-based, multi-turn conversations where you want users to use one chat for a long period of time
 - Task-oriented prompts that require a lot of follow-up work (often tool use) that may exceed the context window
+
+## Compaction Overview (live page restructured)
+
+The live Compaction page is now an overview of two kinds of compaction (plus your own summarizer), each documented on its own page. Use on-demand compaction wherever it is available; it covers more common use cases. Both are in beta. The detailed sections below describe **compaction at a token threshold** (the original `compact_20260112` strategy); the on-demand pages were not part of this extraction.
+
+|                                                           | Compaction on demand                                                                                                             | Compaction at a token threshold                                                                                | Your own summarizer                                                 |
+| :-------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------ |
+| Who decides when                                          | You, by sending a request                                                                                                        | The API, when input tokens reach the trigger you set                                                           | You                                                                 |
+| Code you write                                            | A compaction loop that requests the summary and swaps it in                                                                      | One parameter on your ordinary requests                                                                        | The summarization call, its prompt, and the history rewrite         |
+| What you send back                                        | The returned block first in `messages`, in place of the messages it summarizes                                                   | The response, appended as usual; the API drops what came before the block                                      | Your summary, as a message of your own                              |
+| Recent turns stay word for word                           | Yes (compaction that keeps recent turns)                                                                                         | Yes, by pausing after compaction and reinserting them                                                          | Yes                                                                 |
+| Runs in the background                                    | Yes (compaction in the background)                                                                                               | No: it runs inside the request that reaches the threshold                                                      | Yes, in your own code                                               |
+| Kept turns keep thinking (models with preserved thinking) | Yes, under the conditions in "Compaction and preserved thinking"                                                                 | No: strip thinking from reinserted turns, or let the API drop it with `prefix_mismatch_behavior: "drop_block"` | No: that thinking fails the prefix check                            |
+| Beta header and parameter                                 | `compact-2026-09-04` and the top-level `compaction` parameter                                                                    | See the threshold section below                                                                                | None                                                                |
+| Choose it when                                            | You need to control when compaction occurs, can't pause while a summary is written, or must keep recent turns and their thinking | You want the API to manage context inside ordinary requests                                                    | You already run your own summarizer that replaces the whole history |
+
+On-demand compaction options (separate live pages): compaction that keeps recent turns; compaction in the background; compaction and preserved thinking (relevant if you send thinking blocks back on a model with preserved thinking and keep recent turns or compact in the background); writing your own summarization prompt; and compacting again when a conversation that already starts with a compaction block grows long. Compaction on demand is not available with message threads; threshold compaction supports them. To clear old tool results or thinking blocks by rule instead of summarizing, see Context editing.
+
+## Compaction at a Token Threshold
 
 ## Beta Status
 
@@ -355,5 +374,5 @@ The token counting endpoint (`/v1/messages/count_tokens`) applies existing `comp
 ## Related Features
 
 - **Context editing:** For more specialized needs, context editing offers tool result clearing and thinking block clearing
-- **1M token context window:** Available for Claude Fable 5, Claude Mythos 5, Claude Opus 4.8, Claude Opus 4.7, Opus 4.6, Sonnet 5, and Sonnet 4.6
-- **Context awareness:** Sonnet 4.6, Sonnet 4.5, and Haiku 4.5 track their remaining context window throughout a conversation
+- **1M token context window:** Available for the Fable 5.x, Mythos 5.x, Opus 4.6 and later, Sonnet 4.6 and later, and Haiku 5.5 models (see Context windows)
+- **Context awareness:** Sonnet 4.5 and Haiku 4.5 track their remaining context window throughout a conversation
