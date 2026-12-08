@@ -239,6 +239,13 @@ function validateSchema(manifest) {
       );
     }
 
+    if (
+      source.upstream_sha256 !== undefined &&
+      !/^[a-f0-9]{64}$/.test(source.upstream_sha256)
+    ) {
+      error(`${prefix} (${label}) upstream_sha256 must be a 64-char hex digest`);
+    }
+
     // Validate papers array for arxiv-pdfs type
     if (source.source_type === "arxiv-pdfs" && source.papers) {
       source.papers.forEach((paper, j) => {

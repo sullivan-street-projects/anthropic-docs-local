@@ -281,3 +281,10 @@ Track new sources found per discovery run. Prevents re-discovering or missing so
 - **Removed**: agent-sdk-typescript-v2 (dead, owner-confirmed).
 - **Not adopted**: the two extra entries on `claude/zealous-heisenberg-f4aq5b` duplicate URLs already covered here.
 - **Also adopted (same day)**: 14 sources found only on older unmerged cloud-run branches: 12 from `claude/zealous-heisenberg-w5xc1v` (2026-09-21: claude-design-anthropic-labs, claude-science-ai-workbench, claude-for-creative-work, glasswing, expanding-project-glasswing, glasswing-initial-update, off-switch-dual-use, exploit, enterprise-ai-services-company, AI-enabled-cyber-threats-mitre-attack, reflect-with-claude, healthcare-life-sciences), ebola-response from `-nvccgw` (2026-10-12), research-econ-scenarios from `-1xnbfp` (2026-10-19). Every other unmerged branch was checked source-by-source and holds nothing the manifest lacks.
+
+### 2026-12-08 - Discovery Run (Phase 2.5, weekly refresh)
+
+- **Added (2)**: research-social-science-rct (https://www.anthropic.com/research/social-science-rct, Dec 7, "Can coding agents accelerate social science?"), research-new-dwarf-planet-hidden-in-public-data (https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data, Dec 8). Both 200; HTML converted with pandoc.
+- **Not new**: `/news/distillation-defenses` is the same post as the tracked `/research/distillation-defenses`.
+- **arXiv**: API search for "Anthropic" returned no paper verifiably by Anthropic authors; research/papers/index.md left at its real date.
+- **Not checked**: github-api (org API 403 in this scoped session).

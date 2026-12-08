@@ -254,7 +254,8 @@
       "last_fetched": "2026-12-08T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "d55daa07cffc0be5a990d6cd701d89646310972e56e967c2f8ad87ee07405200"
+      "sha256": "d55daa07cffc0be5a990d6cd701d89646310972e56e967c2f8ad87ee07405200",
+      "upstream_sha256": "da87c0c4435fe33de9f44bf2c2250789e3ac05c7b04c6edf61a998109340055d"
     },
     {
       "id": "release-notes-api",
@@ -266,7 +267,8 @@
       "last_fetched": "2026-12-08T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "cd95fde7b4fe5b5e404aaa52cb712ef4f850d3e3b93877e40808ffbdbc521a49"
+      "sha256": "cd95fde7b4fe5b5e404aaa52cb712ef4f850d3e3b93877e40808ffbdbc521a49",
+      "upstream_sha256": "da87c0c4435fe33de9f44bf2c2250789e3ac05c7b04c6edf61a998109340055d"
     },
     {
       "id": "release-notes-help-center",
@@ -362,7 +364,8 @@
       "last_fetched": "2026-12-07T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "74622e886153c621770b2445b59c4257aad4d9ebdfdc1feab61fed6e9a76cb94"
+      "sha256": "74622e886153c621770b2445b59c4257aad4d9ebdfdc1feab61fed6e9a76cb94",
+      "upstream_sha256": "214e827531dd39ad805f1bc77f1134c6c60d83e887006bb38838d9edae00f60c"
     },
     {
       "id": "model-opus-4-6",
@@ -422,7 +425,8 @@
       "last_fetched": "2026-12-07T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "9cf9cab8f14e059f0842523d02fd500356664c149822a5c14f7ff41edde1226e"
+      "sha256": "9cf9cab8f14e059f0842523d02fd500356664c149822a5c14f7ff41edde1226e",
+      "upstream_sha256": "6f644717bf644782c7b3cfee8666723e75545ee8ca65587e42d2c3cbf47051ce"
     },
     {
       "id": "agent-sdk-readme",
@@ -989,7 +993,8 @@
       "last_fetched": "2026-12-08T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "9abdae283cf947af7819272a7e2217532d19b0c18b16f3d66d03ff670dd53f3d"
+      "sha256": "9abdae283cf947af7819272a7e2217532d19b0c18b16f3d66d03ff670dd53f3d",
+      "upstream_sha256": "04b19887b34c1c15900b74e960999f623d8dbf58800e093511639f99003503d5"
     },
     {
       "id": "claude-code-context-engineering",
@@ -2490,7 +2495,8 @@
       "last_fetched": "2026-12-07T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.9,
-      "sha256": "35570beed5f87d7a6029d5d0235323e8d0eefa2ff5773317578721553bf7b174"
+      "sha256": "35570beed5f87d7a6029d5d0235323e8d0eefa2ff5773317578721553bf7b174",
+      "upstream_sha256": "7429dc117038da85c37b4ee522509f26773899d40e6b76c0c6ef95cf67441858"
     },
     {
       "id": "claude-code-skills-docs",
@@ -2502,7 +2508,8 @@
       "last_fetched": "2026-12-07T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.9,
-      "sha256": "9e4960e258865dc042e05082a90ea4bfe043eeae31282481f98cfa60dd11ba67"
+      "sha256": "9e4960e258865dc042e05082a90ea4bfe043eeae31282481f98cfa60dd11ba67",
+      "upstream_sha256": "15cf2d8b402e19aa7511f219ad0c518e65fadba99312d074a3e890e744bb7722"
     },
     {
       "id": "claude-code-whats-new",
@@ -2514,7 +2521,8 @@
       "last_fetched": "2026-12-07T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.9,
-      "sha256": "60d5b7c0d3596f6d4c37786fc0adca9f2a89e1de69070f9b59edff6009b2f234"
+      "sha256": "60d5b7c0d3596f6d4c37786fc0adca9f2a89e1de69070f9b59edff6009b2f234",
+      "upstream_sha256": "c9a7ac4b03057026133f1639739fc5c4b9eacb19abbea030d70baefb7626a94e"
     },
     {
       "id": "api-prompt-engineering-overview",
@@ -2526,7 +2534,8 @@
       "last_fetched": "2026-12-07T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.9,
-      "sha256": "d12e016b984ecec4bc7304e7219663c3495b0d7fbc101197fbc9551ff30170e0"
+      "sha256": "d12e016b984ecec4bc7304e7219663c3495b0d7fbc101197fbc9551ff30170e0",
+      "upstream_sha256": "02ecbe2ebe6d089527f2aaac0872aab71bddaf5d692050e4ccd64483c2a41b73"
     },
     {
       "id": "model-fable-5-2-mythos-5-2",

@@ -109,6 +109,11 @@
           "pattern": "^[a-f0-9]{64}$",
           "description": "SHA-256 checksum for integrity verification"
         },
+        "upstream_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 of the live raw .md page (Documentation Index header removed) when the local file was last verified against it; see scripts/upstream-check.js"
+        },
         "notes": {
           "type": "string",
           "description": "Human-readable notes or annotations"
