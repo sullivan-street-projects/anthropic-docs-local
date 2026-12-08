@@ -1889,10 +1889,10 @@
       "local_path": "news/threat-intelligence-report-september-2026.md",
       "source_url": "https://www.anthropic.com/threat-intelligence-report-september-2026",
       "source_type": "web-extracted",
-      "last_fetched": "2026-09-13T00:00:00Z",
+      "last_fetched": "2026-12-08T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "ff88ce2b582aaac01b69800e882a0f2114b1d24095c46507d4520914b0da6df6"
+      "sha256": "805e1c667ef92c2d6595edce2916dace0e1cae4266fa7a576e9df88bc0cd49ea"
     },
     {
       "id": "research-alignment-assessment-cybersecurity-incidents",
