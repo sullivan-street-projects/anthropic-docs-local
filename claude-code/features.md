@@ -2,7 +2,7 @@
 title: "Claude Code Features"
 source_url: "https://code.claude.com/docs/en/features-overview"
 source_type: "manual"
-fetched_at: "2026-09-20T00:00:00Z"
+fetched_at: "2026-12-07T00:00:00Z"
 category: "claude-code"
 ---
 
@@ -16,19 +16,19 @@ Comprehensive overview of Claude Code's features and capabilities. Claude Code i
 
 Claude Code combines a model that reasons about your code with built-in tools for file operations, search, execution, and web access. Beyond the built-in tools, Claude Code provides an extension layer for customization:
 
-| Feature                     | What It Does                                                                          | When to Use                                                                   | Example                                                                         |
-| --------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| **CLAUDE.md**               | Persistent context loaded every conversation                                          | Project conventions, "always do X" rules                                      | "Use pnpm, not npm. Run tests before committing."                               |
-| **Skills**                  | Instructions, knowledge, and workflows Claude can use                                 | Reusable content, reference docs, repeatable tasks                            | `/deploy` runs your deployment checklist; API docs skill with endpoint patterns |
-| **Subagents**               | Isolated execution context that returns summarized results                            | Context isolation, parallel tasks, specialized workers                        | Research task that reads many files but returns only key findings               |
-| **Dynamic Workflows**       | Script Claude writes that runs many subagents in the background, returning one result | Work that outgrows a handful of subagents, or findings you want cross-checked | Audit a whole codebase, with a second set of agents verifying each finding      |
-| **Cross-Session Messaging** | Claude delivers a message from one of your sessions to another                        | Sessions you run yourself that need each other's findings mid-task            | One session warns another that a change it made breaks what the other builds on |
-| **Agent Teams**             | Coordinate multiple independent Claude Code sessions                                  | Parallel research, feature development, debugging with competing hypotheses   | Spawn reviewers to check security, performance, and tests simultaneously        |
-| **Code Intelligence**       | Language-server navigation and diagnostics                                            | Typed languages, large codebases where grep is slow or imprecise              | Jump to a symbol's definition instead of reading the whole file                 |
-| **MCP**                     | Connect to external services                                                          | External data or actions                                                      | Query your database, post to Slack, control a browser                           |
-| **Hooks**                   | Script, HTTP request, prompt, or subagent triggered by events                         | Automation that must run on every matching event                              | Run ESLint after every file edit                                                |
-| **Artifacts**               | Publish session output as a private, interactive web page                             | Output you want to see or share visually rather than as terminal text         | An incident timeline that updates as Claude investigates                        |
-| **Plugins**                 | Package and distribute feature sets                                                   | Reuse across repos, share with teams via marketplaces                         | Namespaced skills like `/my-plugin:review`                                      |
+| Feature                     | What It Does                                                                          | When to Use                                                                                                          | Example                                                                                                           |
+| --------------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| **CLAUDE.md**               | Persistent context loaded every conversation                                          | Project conventions, "always do X" rules                                                                             | "Use pnpm, not npm. Run tests before committing."                                                                 |
+| **Output Style**            | Instructions that set Claude's role, tone, and response format for a whole session    | A voice, length, or format you want in every response, or Claude working as something other than a software engineer | The built-in Concise style for shorter responses; a custom style that answers every question with a diagram first |
+| **Skills**                  | Instructions, knowledge, and workflows Claude can use                                 | Reusable content, reference docs, repeatable tasks                                                                   | `/deploy` runs your deployment checklist; API docs skill with endpoint patterns                                   |
+| **Subagents**               | Isolated execution context that returns summarized results                            | Context isolation, parallel tasks, specialized workers                                                               | Research task that reads many files but returns only key findings                                                 |
+| **Dynamic Workflows**       | Script Claude writes that runs many subagents in the background, returning one result | Work that outgrows a handful of subagents, or findings you want cross-checked                                        | Audit a whole codebase, with a second set of agents verifying each finding                                        |
+| **Cross-Session Messaging** | Claude delivers a message from one of your sessions to another                        | Sessions you run yourself that need each other's findings mid-task                                                   | One session warns another that a change it made breaks what the other is building on                              |
+| **Code Intelligence**       | Language-server navigation and diagnostics                                            | Typed languages, large codebases where grep is slow or imprecise                                                     | Jump to a symbol's definition instead of reading the whole file                                                   |
+| **MCP**                     | Connect to external services                                                          | External data or actions                                                                                             | Query your database, post to Slack, control a browser                                                             |
+| **Hooks**                   | Script, HTTP request, MCP tool call, prompt, or subagent triggered by events          | Automation that must run on every matching event                                                                     | Run ESLint after every file edit                                                                                  |
+| **Artifacts**               | Publish session output as a private, interactive web page                             | Output you want to see or share visually rather than as terminal text                                                | An incident timeline that updates as Claude investigates                                                          |
+| **Plugins**                 | Package and distribute feature sets (skills, hooks, subagents, MCP servers)           | Reuse across repos, share with teams via marketplaces                                                                | Namespaced skills like `/my-plugin:review`                                                                        |
 
 ## Built-in Tools
 
@@ -66,16 +66,17 @@ Research preview feature for Opus 4.6 that provides ~2.5x faster output at the s
 
 You don't need to configure everything up front. Each feature has a recognizable trigger:
 
-| Trigger                                                                    | Add                                                  |
-| -------------------------------------------------------------------------- | ---------------------------------------------------- |
-| Claude gets a convention or command wrong twice                            | Add it to CLAUDE.md                                  |
-| You keep typing the same prompt to start a task                            | Save it as a user-invocable skill                    |
-| You paste the same playbook into chat for the third time                   | Capture it as a skill                                |
-| You keep copying data from a browser tab Claude can't see                  | Connect that system as an MCP server                 |
-| Claude reads many files to find where a symbol is defined or used          | Install a code intelligence plugin for your language |
-| A side task floods your conversation with output you won't reference again | Route it through a subagent                          |
-| You want something to happen every time without asking                     | Write a hook                                         |
-| A second repository needs the same setup                                   | Package it as a plugin                               |
+| Trigger                                                                          | Add                                                  |
+| -------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| Claude gets a convention or command wrong twice                                  | Add it to CLAUDE.md                                  |
+| You keep asking Claude to be shorter, explain more, or answer in the same format | Set an output style                                  |
+| You keep typing the same prompt to start a task                                  | Save it as a user-invocable skill                    |
+| You paste the same playbook or multi-step procedure into chat for the third time | Capture it as a skill                                |
+| You keep copying data from a browser tab Claude can't see                        | Connect that system as an MCP server                 |
+| Claude reads many files to find where a symbol is defined or used                | Install a code intelligence plugin for your language |
+| A side task floods your conversation with output you won't reference again       | Route it through a subagent                          |
+| You want something to happen every time without asking                           | Write a hook                                         |
+| A second repository needs the same setup                                         | Package it as a plugin                               |
 
 ## Session Management
 
@@ -125,20 +126,23 @@ You don't need to configure everything up front. Each feature has a recognizable
 - Network restrictions derived from permission rules
 - Configurable via settings or SDK
 
+The same triggers tell you when to update what you already have. A repeated mistake or a recurring review comment is a CLAUDE.md edit, not a one-off correction in chat. A workflow you keep tweaking by hand is a skill that needs another revision.
+
 ## Context Loading by Feature
 
-Each extension has different context costs:
+Every feature you add consumes context; too much can also add noise that makes Claude less effective (skills may not trigger correctly, conventions get lost). Each extension has different context costs:
 
-| Feature               | When It Loads                  | What Loads                                          | Context Cost                                 |
-| --------------------- | ------------------------------ | --------------------------------------------------- | -------------------------------------------- |
-| **CLAUDE.md**         | Session start                  | Full content                                        | Every request                                |
-| **Skills**            | Session start + when used      | Descriptions at start, full content when used       | Low (descriptions every request)*            |
-| **MCP servers**       | Session start                  | Tool names; full schemas on demand                  | Low until a tool is used                     |
-| **Code intelligence** | After file edits and on demand | Diagnostics after edits; symbol locations on lookup | Low; reduces file reads elsewhere            |
-| **Subagents**         | When spawned                   | Fresh context with specified skills                 | Isolated from main session                   |
-| **Hooks**             | On trigger                     | Nothing (runs externally)                           | Zero, unless hook returns additional context |
+| Feature               | When It Loads                                   | What Loads                                                                                | Context Cost                                 |
+| --------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------- | -------------------------------------------- |
+| **CLAUDE.md**         | Session start                                   | Full content                                                                              | Every request                                |
+| **Output styles**     | Session start, and again when you switch styles | The active style's full instructions; nothing for the Default style                       | Every request                                |
+| **Skills**            | Session start + when used                       | Descriptions at start, full content when used                                             | Low (descriptions every request)*            |
+| **MCP servers**       | Session start                                   | Tool names and server instructions; full schemas on demand (tool search is on by default) | Low until a tool is used                     |
+| **Code intelligence** | After file edits and on demand                  | Diagnostics after edits; symbol locations on lookup                                       | Low; reduces file reads elsewhere            |
+| **Subagents**         | When spawned                                    | Fresh context with specified skills, or the parent conversation for a fork                | Isolated from main session                   |
+| **Hooks**             | On trigger                                      | Nothing (runs externally)                                                                 | Zero, unless hook returns additional context |
 
-*By default, skill descriptions load at session start so Claude can decide when to use them. Set `disable-model-invocation: true` in a skill's frontmatter to hide it from Claude entirely until you invoke it manually. This reduces context cost to zero for skills you only trigger yourself. For skills you didn't write, set `skillOverrides` in settings to do the same without editing the file.
+*By default, skill descriptions load at session start so Claude can decide when to use them. Set `disable-model-invocation: true` in a skill's frontmatter to keep its description out of Claude's context until you invoke it manually. This reduces context cost to zero for skills you only trigger yourself. For skills you didn't write, set `skillOverrides` in settings to do the same without editing the file.
 
 ## Comparing Similar Features
 
@@ -168,12 +172,19 @@ Each extension has different context costs:
 - They combine: MCP gives ability, skills give knowledge and workflow patterns
 - Example: MCP connects to your database, a skill documents your schema and query patterns
 
-### Subagent vs Agent Team
+### CLAUDE.md vs Output Style
 
-- **Subagents** run inside your session and report results back to main context
-- **Agent teams** are independent Claude Code sessions that communicate with each other
-- Use subagents for focused tasks; use agent teams when teammates need to share findings and coordinate
-- Transition point: if running parallel subagents but hitting context limits, or if subagents need to communicate, agent teams are the natural next step
+- **CLAUDE.md** carries what Claude should know (facts and rules about your project); an **output style** sets how Claude responds (role, tone, response format)
+- CLAUDE.md is always loaded; one output style is active at a time and you can switch whenever you want
+- Use an output style for response length, format, how much Claude explains, or a non-engineering role; keep project facts in CLAUDE.md
+- They combine, but Claude follows both as instructions, so neither is enforced; use a hook for anything that must happen every time
+
+### Subagent vs Dynamic Workflow
+
+- **Subagents** are workers Claude spawns, each returning a summary to the conversation that spawned it; Claude decides turn by turn what runs next
+- **Dynamic workflows** are scripts Claude writes that run many subagents in the background and return one result; the script decides
+- Use a subagent for a quick, focused worker (research a question, verify a claim, review a file); use a workflow when a job outgrows a handful of subagents or you want findings cross-checked (codebase-wide audit, large migration, plan drafted from several angles)
+- To pass a finding from one of your sessions to another, ask the first session's Claude to send it (cross-session messaging). The "Run agents in parallel" page (https://code.claude.com/docs/en/agents.md) compares the other ways to run more than one Claude at once, including sessions you hand off and check back on later
 
 ### Hook vs Skill
 
@@ -181,6 +192,7 @@ Each extension has different context costs:
 - **Skills** are instructions Claude reads and follows; outcome can vary
 - Put guardrails in hooks: an instruction like "never edit `.env`" in CLAUDE.md is a request, not a guarantee. A `PreToolUse` hook that blocks the edit is enforcement
 - Hook output lands in context; a `PostToolUse` hook that runs your linter feeds results back as text Claude reads
+- Hooks can run a shell command, HTTP request, MCP tool call, LLM prompt, or subagent; pair a hook with a skill (e.g. a `/fix-lint` skill holding your rules for fixing the errors the hook reports)
 
 ## Combining Features
 
@@ -204,7 +216,8 @@ Persistent instructions loaded every session:
 | `.claude/CLAUDE.md`   | Nested subdirectories    |
 
 - Supports `@path` imports for splitting large configs
-- Best kept under 200 lines; move reference material to skills
+- Best kept under 200 lines; move reference material to skills (run `/doctor` for trim proposals for a checked-in CLAUDE.md)
+- A nested CLAUDE.md over its per-file size limit is truncated: Claude receives only the start of the file
 - `.claude/rules/` files can be scoped to specific file paths
 
 ## Skills
@@ -217,6 +230,7 @@ Reusable knowledge and invocable workflows:
 - Can run in current context or isolated via subagents (`context: fork`)
 - Set `disable-model-invocation: true` to hide from Claude until manually invoked
 - Bundled skills include `/code-review`, `/batch`, `/debug`
+- `skillOverrides` in settings hides a skill you didn't write without editing its file
 
 ## Subagents
 
@@ -226,7 +240,9 @@ Isolated execution contexts:
 - Can preload specific skills via `skills:` field
 - Do not inherit conversation history from main session
 - Useful when context window is getting full
-- Built-in Explore and Plan agents omit CLAUDE.md and git status for speed
+- Built-in Explore and Plan agents omit CLAUDE.md and git status for speed; an agent whose definition sets `omitClaudeMd` starts without the user, project, and local CLAUDE.md files
+- A fork loads the parent's conversation so far, system prompt, and tools instead of fresh context
+- Subagents that Claude named when spawning them can message each other
 
 ## Dynamic Workflows
 
@@ -245,6 +261,8 @@ Claude can pass a message from one of your sessions to another, so sessions you 
 - Subagents that Claude named when spawning them can also message each other
 
 ## Agent Teams (Experimental)
+
+> Note: the live Extend Claude Code page no longer lists Agent Teams in its feature table; it points to the "Run agents in parallel" page instead. This section is retained from earlier versions.
 
 Coordinate multiple independent Claude sessions working on related tasks:
 
@@ -382,6 +400,8 @@ claude -p 'parse logs' --output-format stream-json
 - [Dynamic Workflows](https://code.claude.com/docs/en/workflows)
 - [Cross-Session Messaging](https://code.claude.com/docs/en/cross-session-messaging)
 - [Agent Teams](https://code.claude.com/docs/en/agent-teams)
+- [Run agents in parallel](https://code.claude.com/docs/en/agents.md)
+- [Output Styles](https://code.claude.com/docs/en/output-styles.md)
 - [CLI Reference](https://code.claude.com/docs/en/cli-usage)
 - [Remote Control](https://code.claude.com/docs/en/remote-control)
 - [Chrome Integration](https://code.claude.com/docs/en/chrome)

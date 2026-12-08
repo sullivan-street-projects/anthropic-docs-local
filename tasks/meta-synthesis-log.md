@@ -29,15 +29,89 @@ Improvements deferred: N
 
 ## Trends (auto-generated)
 
-Total cycles logged: 13
-Total improvements applied: 10 (1 code change this cycle — a github-repos/index.md total-vs-rows self-consistency check in validate.js, the same dual-source-of-truth guard class as the metadata and lineup checks)
-Total improvements deferred: 8 (reinforced #18 source-lifecycle tracking again; added a new MEDIUM item — a committed `scripts/generate-repos-index.js` so the github-api refresh stops being ad-hoc per-run scripting)
-Most-improved infrastructure: scripts/validate.js (truncation detection → PDF-integrity coverage → model-lineup consistency → metadata timestamp consistency → github-repos index self-consistency) / tasks/lessons.md (agent-stall recovery, model-launch cascade, metadata single-source-of-truth)
-Most-informative category: sdks this cycle (new API version `2026-10-21`, Python 2.0.0 / TS 1.0.0 major bump, message threads, Claude Tag endpoints, MIT→Apache 2.0); claude-code (Monitor tool; hook concurrency cap + skill-hook per-source limits now live); research (UK AISI alignment assessment — "biased reasoning" + "momentum" re-validate verify-from-disk)
-Staleness alerts: agent-sdk-typescript-v2 (github.com/anthropics/agent-sdk) — confirmed 404 again (~14th cycle, 203 days stale); removal still escalated to a user task chip. threat-intelligence-report-september-2026.md still flagged truncated (from 09-13).
-Last cycle: 2026-10-25 — 1 code improvement applied (github-repos index self-consistency check), 6 sources auto-added (4 news + 2 research), NO model launch (lineup unchanged), 0 agents stalled (all fetches inline), 0 validation errors, 201/201 hashes verified
+Total cycles logged: 14
+Total improvements applied: 11 (this cycle: raw `.md` fetch tip added to `references/source-types.md` + 4 lessons)
+Total improvements deferred: 9 (new MEDIUM item #26: committed `.md` fetch/diff helper; #18 source-lifecycle and #25 repos-index generator still open)
+Most-improved infrastructure: scripts/validate.js (truncation detection -> PDF-integrity coverage -> model-lineup consistency -> metadata timestamp consistency -> github-repos index self-consistency) / tasks/lessons.md (agent-stall recovery, model-launch cascade, fetch methods)
+Most-informative category: api + models (Fable 5.2 / Mythos 5.2, API version 2026-10-21, thinking/compaction pages split, 128 MB request limit); claude-code (hooks 34 events, MCP skills/tasks, plugin docs split, plugin evals)
+Staleness alerts: agent-sdk-typescript-v2 (github.com/anthropics/agent-sdk) confirmed 404 again (~15th cycle, 246 days stale); threat-intelligence-report-september-2026.md still flagged truncated
+Last cycle: 2026-12-07 - 43-day catch-up, model cascade applied, 4 watched pages added, 28 docs pages refreshed via raw .md, 0 validation errors, 205/205 hashes verified
 
 ## Entries
+
+### 2026-12-07 - Update: all
+
+Content changes analyzed: ~40 modified + 4 added
+Improvements identified: 2
+Improvements applied: 1 (docs/lessons)
+Improvements deferred: 1
+
+**Applied:**
+
+- [claude-code/plugin-evals.md, docs-site `.md` endpoints] -> raw `.md` fetch method + large-vs-condensed comparison rule documented -> `.claude/commands/references/source-types.md`, `tasks/lessons.md`
+
+**Deferred:**
+
+- [docs-site `.md` endpoints] -> committed `scripts/fetch-docs-md.js` fetch + heading-diff helper -> MEDIUM effort -> added as item #26 in `docs/plans/meta-analysis-optimizations.md`
+
+**Already aligned:**
+
+- `claude plugin eval` (plugin-evals.md): graders (regex / tool_used / llm / baseline) and a no-plugin baseline mirror optimizations item #24 (self-eval harness), still deferred
+- hooks `onFailure` (fail-closed) matches our "never trust an agent report, verify from disk" reconcile; no infra change
+- Model lineup consistency guard in validate.js caught nothing this cycle (cascade done in one pass)
+Total cycles logged: 15
+Total improvements applied: 13 (this cycle: a model-lifecycle retirement-date staleness check in validate.js)
+Total improvements deferred: 9 (reinforced #18 and #25)
+Most-improved infrastructure: scripts/validate.js (truncation detection → PDF integrity → model-lineup consistency → metadata timestamp consistency → github-repos index self-consistency → relocated-URL lint → model-lifecycle retirement-date staleness) / tasks/lessons.md
+Most-informative category: models this cycle (Fable 5.2/Mythos 5.2 already in the 11-16 base; the live signal was two lifecycle TRANSITIONS — Sonnet 4.5 retired, Opus 4.5 deprecated); release-notes (IPO priced/closed, Terraform provider, Managed Agents on Bedrock, EFS, linked billing, Opus 4.8 fast-mode removal); engineering (Messages API → Rust: shadow-traffic verification mirrors verify-from-disk)
+Staleness alerts: agent-sdk-typescript-v2 (github.com/anthropics/agent-sdk) — not re-fetched (known dead); still escalated for removal (#18). threat-intelligence-report-september-2026.md still flagged truncated. NOTE: the org GitHub API WAS reachable this session (120 repos fetched) — g5tvs2's 11-16 "scoped session 403" did not apply here.
+Last cycle: 2026-12-06 — catch-up after a 6-week scheduler gap; adopted the stranded 11-16 branch as base; 1 code improvement (lifecycle-staleness check), 12 sources auto-added + 3 harvested, 2 model-lifecycle transitions reconciled against live, github-repos regenerated (120), 228/228 hashes verified, 0 errors
+
+## Entries
+
+### 2026-12-06 — Update: all (6-week catch-up)
+
+Content changes analyzed: 14 modified + 15 added (12 discovery + 3 harvested); base was the stranded 2026-11-16 branch
+Improvements identified: 1 applied (code), 2 already-aligned, 1 reinforced-deferred
+
+**Applied (LOW effort, code):**
+
+- The model cascade recurred this cycle not through a new-model edit but through **lifecycle status transitions** that the existing lineup-consistency check cannot see: `claude-sonnet-4-5-20250929` Deprecated → Retired (Nov 30) and `claude-opus-4-5-20251101` Active → Deprecated (Nov 23). The lineup check only asserts *Active* IDs appear in the overviews, so a status gone stale because a retirement date rolled past would ship silently (and so would "retires Nov 30" prose after Nov 30). → Added a **Layer-4 model-lifecycle staleness check** in `validate.js`: it parses the deprecations Model Status table and warns when a row's concrete "Tentative Retirement Date" (ignoring "Not sooner than…", "To be announced", "N/A") is now in the past while the state is not Retired ("No model-deprecation rows past their retirement date"). Verified positive (clean) and negative (flags an injected stale Deprecated Sonnet 4.5 row).
+
+**Already aligned (content independently validates our infra):**
+
+- `engineering/migrating-api-to-rust.md` (new): the Python→Rust Messages API rewrite was verified by **shadowing production traffic against the new service and using production as the oracle** (input match 98% → 99.6%), and an audit found 100+ *weakened* test assertions among ~700 tests. This is exactly our verify-from-disk / recompute-sha256 / validate-as-independent-oracle posture, plus a caution that a passing test suite can be hollow — the same reason we recompute hashes from disk rather than trusting an agent's report. No change needed.
+- `research/measuring-capabilities-pacing-frontier.md` (new, Jared Kaplan): argues a single metric (pretraining loss) "can be gamed" and misses RL gains, so capability pacing should **track several measures together with embedded evaluators** — the same multi-layer, no-single-point-of-truth design as our 5-layer `validate.js`. Aligned.
+
+**Reinforced-deferred:**
+
+- `agent-sdk-typescript-v2` (`github.com/anthropics/agent-sdk`) — still the standing dead source (#18 lifecycle_status). Not re-fetched, not auto-deleted (Phase 4e); removal still escalated to the user.
+
+**Process note (honest):** the dominant event this cycle was operational, not doctrinal — a **6-week scheduler gap** left five full updates stranded on unmerged branches. Recovery (adopt newest ff-able branch + bring volatiles live) is recorded as a lessons.md workflow pattern. The scheduler failure itself is surfaced to the user as the top action item.
+
+### 2026-11-16 — Update: all
+
+Content changes analyzed: ~35 modified + 12 added (3-week gap: the 11-01 and 11-08 runs did not happen)
+Improvements identified: 2 applied, 1 deferred, 3 already-aligned
+
+**Applied (LOW effort):**
+
+- Discovery found that anthropic.com moved its engineering blog: `/engineering/<slug>` now 308-redirects to `/research/<slug>`. 27 manifest entries pointed at old paths. Per Phase 4e ("relocated → update source_url") → updated `source_url` in manifest.json AND each file's frontmatter (re-verified with curl; content untouched).
+- Added a **relocated-URL lint** to `scripts/validate.js` Layer 4 (warns on any `anthropic.com/engineering/` source_url), so future discovery URL-diffing compares against canonical URLs and a hand-added old-path URL is caught.
+
+**Already aligned:**
+
+- The model-lineup consistency check (added 10-11) caught a real cascade slip this cycle: rewriting the Fable section dropped the only mention of `claude-mythos-5` from both lineup files. Validate warned, fix took one edit. The guard works as designed.
+- `research/agents-judgment-calls.md` (new): analysts adopted a hidden agent preference 86% of the time, usually without noticing — the same "don't trust the self-report, check ground truth" principle behind verify-from-disk/recompute-sha256. Aligned.
+- `engineering/building-strong-safety-evaluations.md` and `engineering/components-of-agent-memory.md` (new): match our structured, file-based memory (`tasks/*.md`) and validate-before-commit design. No change needed.
+
+**Deferred:**
+
+- **New (MEDIUM):** the `github-api` source (`github-repos/index.md`) cannot refresh from a cloud session whose GitHub access is scoped to this repo. `api.github.com/orgs/anthropics/repos` returns 403 ("sessions are bound to their configured repositories"). Options: run that refresh from a local session, or use a non-API path. Logged in update-failures; index left at 10-25 (honest, not bumped).
+- **Reinforced #18 / #25:** agent-sdk-typescript-v2 is still unresolved; the generate-repos-index script would also need a fetch path that works under scoped sessions.
+
+**Model launch this cycle:** "add claude-fable-5-2 and claude-mythos-5-2" in Python SDK 2.7.0 / TS SDK 1.7.0 fired the cascade, which was applied across models/overview.md, api/models-overview.md, models/deprecations.md, release-notes/{platform,api,help-center}.md, plus a new models/claude-fable-5-2-mythos-5-2.md. Lineup check: 17 active IDs consistent.
+
 
 ### 2026-10-25 — Update: all
 

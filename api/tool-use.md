@@ -2,7 +2,7 @@
 title: "Tool Use Guide"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
 source_type: "web-extracted"
-fetched_at: "2026-08-16T00:00:00Z"
+fetched_at: "2026-12-07T00:00:00Z"
 category: "api"
 ---
 
@@ -21,7 +21,7 @@ Tools that execute on your infrastructure. You define them, handle invocations, 
 **Sub-types:**
 
 - **User-defined tools**: Custom tools you create with names, descriptions, and JSON schemas.
-- **Anthropic-schema client tools**: Tools like computer use, text editor, bash, and memory that have Anthropic-specified schemas but run on your side.
+- **Anthropic-schema client tools**: Tools like computer use, browser use, text editor, bash, and memory that have Anthropic-specified schemas but run on your side.
 
 **4-step workflow:**
 
@@ -39,6 +39,8 @@ Tools that execute on Anthropic's infrastructure. No client-side implementation 
 - **Code Execution** (`code_execution_20260120`): Runs Python and bash code in a sandboxed container.
 - **Advisor**: Lets a faster executor model consult a higher-intelligence advisor model mid-generation.
 - **Tool Search**: Work with thousands of tools by discovering and loading them on demand.
+
+Server tools (such as `web_search`, `web_fetch`, `code_execution`, and `tool_search`) show you their results directly without you handling execution, unless Claude calls the tool in the same group of parallel tool calls as one of your client tools (see the Stop reasons and fallback page, `build-with-claude/handling-stop-reasons#tool-use`).
 
 **Server tool workflow:**
 
@@ -58,9 +60,11 @@ To require a tool call rather than rely on prompting, set `tool_choice`.
 
 ### Missing Information Handling
 
-- **Claude Opus** models are more likely to ask clarifying questions when required parameters are missing.
-- **Claude Sonnet** models may attempt to infer values from context.
+- **Claude Opus** models are much more likely to recognize a missing required parameter and ask for it.
+- **Claude Sonnet** models might ask, especially when prompted to think before outputting a tool request, but may also infer a reasonable value (for example guessing a `location` for "What's the weather?"). This is not guaranteed, especially for ambiguous prompts and less capable models.
 - Use chain-of-thought prompting to improve parameter assessment accuracy.
+
+Related pages on the live docs site: Define tools, Handle tool calls, Parallel tool use, Strict tool use, Tool runner (the SDK runs your tools and sends results back automatically), How tool use works, Tool reference (type strings, versions, beta headers), and the tutorial "Build a tool-using agent". The Messages API requests on the live page use the `anthropic-version: 2026-10-21` header.
 
 ## Tool Definition
 
@@ -141,7 +145,7 @@ tools = [
 
 # Step 1: Send the initial request
 response = client.messages.create(
-    model="claude-opus-4-8",
+    model="claude-opus-5-5",
     max_tokens=1024,
     tools=tools,
     messages=[{"role": "user", "content": "What's the weather in San Francisco?"}]
@@ -156,7 +160,7 @@ if response.stop_reason == "tool_use":
 
     # Step 4: Send tool result back to Claude
     final_response = client.messages.create(
-        model="claude-opus-4-8",
+        model="claude-opus-5-5",
         max_tokens=1024,
         tools=tools,
         messages=[
@@ -203,7 +207,7 @@ const tools: Anthropic.Tool[] = [
 
 // Step 1: Send the initial request
 const response = await client.messages.create({
-  model: "claude-opus-4-8",
+  model: "claude-opus-5-5",
   max_tokens: 1024,
   tools,
   messages: [{ role: "user", content: "What's the weather in San Francisco?" }],
@@ -218,7 +222,7 @@ if (response.stop_reason === "tool_use") {
 
   // Step 4: Send tool result back
   const finalResponse = await client.messages.create({
-    model: "claude-opus-4-8",
+    model: "claude-opus-5-5",
     max_tokens: 1024,
     tools,
     messages: [
@@ -326,6 +330,7 @@ Anthropic publishes the schema and trains Claude on it. Your application still e
 - **Bash tool** (`bash_20250124`): Run shell commands in a persistent session that maintains state.
 - **Text Editor tool** (`text_editor_20250728`): View and modify text files to debug, fix, and improve code.
 - **Computer Use tool**: Take screenshots and control the mouse and keyboard in a desktop environment.
+- **Browser Use tool**: Navigate, read, and interact with webpages in your own browser environment.
 
 ### Server Tools
 
@@ -356,18 +361,24 @@ The additional tokens from tool use come from:
 
 When you use `tools`, the API automatically includes a special system prompt that enables tool use. The number of tool use tokens required for each model are listed below (assumes at least 1 tool is provided):
 
-| Model             | auto / none | any / tool |
-| :---------------- | :---------- | :--------- |
-| Claude Opus 5     | 286 tokens  | 406 tokens |
-| Claude Opus 4.8   | 290 tokens  | 410 tokens |
-| Claude Opus 4.7   | 675 tokens  | 804 tokens |
-| Claude Opus 4.6   | 497 tokens  | 589 tokens |
-| Claude Opus 4.5   | 496 tokens  | 588 tokens |
-| Claude Sonnet 5   | 354 tokens  | 474 tokens |
-| Claude Sonnet 4.6 | 497 tokens  | 589 tokens |
-| Claude Sonnet 4.5 | 496 tokens  | 588 tokens |
-| Claude Haiku 4.5  | 496 tokens  | 588 tokens |
-| Claude Haiku 3.5  | 264 tokens  | 355 tokens |
+| Model                                                             | auto / none | any / tool   |
+| :---------------------------------------------------------------- | :---------- | :----------- |
+| Claude Opus 5.5                                                   | 286 tokens  | (not listed) |
+| Claude Opus 5                                                     | 286 tokens  | 406 tokens   |
+| Claude Opus 4.8                                                   | 290 tokens  | 410 tokens   |
+| Claude Opus 4.7                                                   | 675 tokens  | 804 tokens   |
+| Claude Opus 4.6                                                   | 497 tokens  | 589 tokens   |
+| Claude Opus 4.5                                                   | 496 tokens  | 588 tokens   |
+| Claude Opus 4.1 / Opus 4 (retired except on some cloud platforms) | 313 tokens  | 315 tokens   |
+| Claude Sonnet 5.5                                                 | 286 tokens  | (not listed) |
+| Claude Sonnet 5                                                   | 354 tokens  | 474 tokens   |
+| Claude Sonnet 4.6                                                 | 497 tokens  | 589 tokens   |
+| Claude Sonnet 4.5                                                 | 496 tokens  | 588 tokens   |
+| Claude Sonnet 4 (retired except on Google Cloud)                  | 313 tokens  | 315 tokens   |
+| Claude Haiku 5.5                                                  | 286 tokens  | 406 tokens   |
+| Claude Haiku 4.5                                                  | 496 tokens  | 588 tokens   |
+
+If you provide no `tools`, a tool choice of `none` uses 0 additional system prompt tokens. Client-side tools are priced like any other Claude API request.
 
 ### Server Tool Pricing
 

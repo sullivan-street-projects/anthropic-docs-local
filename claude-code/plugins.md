@@ -2,7 +2,7 @@
 title: "Claude Code Plugins"
 source_url: "https://code.claude.com/docs/en/plugins"
 source_type: "manual"
-fetched_at: "2026-09-20T00:00:00Z"
+fetched_at: "2026-12-07T00:00:00Z"
 category: "claude-code"
 ---
 
@@ -10,7 +10,69 @@ category: "claude-code"
 
 Plugins are reusable, distributable packages of Claude Code extensions. They bundle skills, agents, hooks, MCP servers, LSP servers, background monitors, and default settings into a single installable unit.
 
-> **Last updated:** September 13, 2026
+> **Last updated:** December 7, 2026
+
+> **Note on the live page:** `https://code.claude.com/docs/en/plugins` is now a short "Plugins overview" (what a plugin is, whether you need one, marketplaces, scopes). The creation, install, manifest, component, loading, security, org-policy, publishing, measuring and troubleshooting detail has moved to separate pages under `/docs/en/plugins/` (see "Where the detail lives now" below). The sections after the overview below are retained from the earlier combined page and were not re-verified against those pages.
+
+## Plugins Overview
+
+A Claude Code plugin is a directory of skills, agents, hooks, MCP servers, or other components that Claude Code installs and loads as one unit. Most plugins come from a marketplace, a catalog that lists plugins and where to fetch each one. You can also load a plugin from a folder someone gives you, or build your own.
+
+Related cases covered elsewhere: claude.ai chat or Cowork plugins (see claude.com/docs/plugins/overview); publishing an MCP server to Anthropic's directory (claude.com/docs/directory/publish); Claude Code inside VS Code or JetBrains is an IDE extension/plugin, not a Claude Code plugin.
+
+To try a plugin now, run `/plugin` in a terminal session and install one from the **Discover** tab.
+
+### What a plugin is
+
+A plugin is a directory of components, usually with a manifest (`.claude-plugin/plugin.json`) that gives it a name and can add a version, description, and other metadata. Components include:
+
+- **Skills**: `SKILL.md` instructions Claude loads when relevant, also runnable as a command
+- **Agents**: subagent definitions Claude can delegate to
+- **Hooks**: commands Claude Code runs at lifecycle points, such as after every edit
+- **A hooks module**: hooks written as JavaScript functions, which can also draw panes and add commands. A plugin that has one is called a **mod**; some mods are built into Claude Code
+- **MCP servers**: tool servers Claude Code connects to while the plugin is enabled
+
+### Decide whether you need a plugin
+
+Skills, subagents, hooks, and MCP servers all work on their own without a plugin (e.g. a skill in `~/.claude/skills/` is available in every project). Use a plugin when you want several of them packaged as one unit: install one to get a setup someone else built, with one command and updates from its marketplace; make one to share your setup, install it in many projects, or publish versioned releases.
+
+### What an enabled plugin adds to your sessions
+
+An enabled plugin is part of every session, not only the ones where you use it:
+
+- **Context and usage**: for each skill, agent, and command Claude can invoke on its own, the name and description sit in Claude's context on every turn, counting toward usage and leaving less room in the context window even when nothing from the plugin runs. Full text loads only when used. MCP servers follow MCP tool search.
+- **Processes**: the plugin's MCP servers run alongside each session where it's enabled, and its hooks fire at their events.
+- **Permissions**: what the plugin runs, it runs as you.
+
+To check footprint: before installing, open the plugin from the **Marketplaces** tab in `/plugin` (official-marketplace plugins show a **Context cost** estimate); after installing, the **Installed** tab's **Not used recently** group lists plugins you could turn off; to stop one without uninstalling, disable it with `/plugin` or `claude plugin disable`.
+
+### Get plugins from a marketplace
+
+A marketplace is a repository or directory with a `.claude-plugin/marketplace.json` listing plugins and where to fetch each; it's a catalog, not a hosted store. Add a marketplace once, then install by name (e.g. `commit-commands@claude-plugins-official`). A plugin marketplace is not Claude Marketplace (the claude.com/marketplace website); you can't add that with `/plugin marketplace add`.
+
+Claude Code adds Anthropic's official marketplace the first time you start an interactive terminal session, unless a managed policy blocks it. It does not add the community marketplace on its own.
+
+A plugin is available in a session only when it is present at each layer: **Settings** (marketplaces added and plugins enabled), **Disk** (`~/.claude/plugins/` holds what was fetched and installed), and **Session** (plugins load at startup or on reload).
+
+### Marketplace tiers
+
+- **Official**: Anthropic's official marketplace names, including `claude-plugins-official` and `claude-code-plugins`
+- **Community**: Anthropic's community names, such as `claude-community`
+- **Third-party**: every other marketplace, including ones your coworkers or organization publish
+
+Claude Code accepts the official and community names for marketplaces sourced from `github.com/anthropics/` repositories. Whatever the tier, an installed plugin can run code with your user privileges. Through managed settings, an organization can allowlist or block marketplaces, force-install plugins, and turn off session-only loading.
+
+### Install scopes
+
+- **User scope**: enabled for you in every project on this computer
+- **Project scope**: enabled for everyone in the repository via the committed `.claude/settings.json`; each collaborator still installs it on their own machine
+- **Local scope**: enabled for you in this repository only
+
+A plugin installed at user scope in the terminal, desktop app local sessions, or VS Code extension is available in the other two (same settings files). Cloud sessions (including claude.ai/code) don't load plugins from your local settings. The same plugin format also installs on claude.ai and in Cowork, with a different set of components.
+
+### Where the detail lives now
+
+Pages under `https://code.claude.com/docs/en/plugins/`: `install`, `create`, `manifest-reference`, `components` (with a plugin explorer), `mods/overview`, `loading`, `security`, `org`, `anthropic-marketplaces`, `publish` (including submitting to Anthropic's directory), `measure`, `create-marketplace`, `host-marketplace`, `troubleshooting`; plus `plugin-evals` and `plugins/code-intelligence`.
 
 ## Plugins vs Standalone Configuration
 
@@ -467,7 +529,11 @@ The [claude-plugins-official](https://github.com/anthropics/claude-plugins-offic
 
 ## Sources
 
-- [Create Plugins](https://code.claude.com/docs/en/plugins)
+- [Plugins overview](https://code.claude.com/docs/en/plugins)
+- [Install and manage plugins](https://code.claude.com/docs/en/plugins/install.md)
+- [Create a plugin](https://code.claude.com/docs/en/plugins/create.md)
+- [Plugin security and trust](https://code.claude.com/docs/en/plugins/security.md)
+- [Manage plugins for your organization](https://code.claude.com/docs/en/plugins/org.md)
 - [Discover and Install Plugins](https://code.claude.com/docs/en/discover-plugins)
 - [Plugins Reference](https://code.claude.com/docs/en/plugins-reference)
 - [Plugin Marketplaces](https://code.claude.com/docs/en/plugin-marketplaces)

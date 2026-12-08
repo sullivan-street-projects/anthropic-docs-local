@@ -292,6 +292,14 @@ Phase 0: Plan (always runs)
 
 **Fix (MEDIUM effort):** Add `scripts/generate-repos-index.js` that fetches both pages, sorts by stars desc, and writes the exact table format (comma-separated stars, `updated_at` date column, description truncated at ~113 chars, "No description" fallback) plus the `Total public repositories: **N**` header. Run it in Phase 2/3 for the github-api source. Pairs with the new validate.js total-vs-rows check (item backstop) and the generate-architecture.js precedent.
 
+### 26. Pipeline fetch helper for `.md` doc endpoints (from the 2026-12-07 refresh)
+
+**Lesson:** `code.claude.com/docs/en/<page>.md` and `platform.claude.com/docs/en/<path>.md` serve the page's raw markdown (HTTP 200, `text/markdown`), so a plain `curl -sL` replaces WebFetch's lossy summarisation for docs-site sources. The raw pages are 2-8x larger than the repo's condensed copies (hooks 300 KB vs 55 KB; the Messages reference 1.3 MB), so the update step is "diff headings/facts against the condensed local file, then targeted edits", not "overwrite".
+
+**Current state:** Procedure and `references/source-types.md` only describe WebFetch; each run re-discovers the `.md` trick and hand-writes the comparison.
+
+**Fix (MEDIUM effort):** Add `scripts/fetch-docs-md.js` that, for every docs-site source, curls the `.md` URL to a scratch dir and prints a per-source size ratio and heading diff versus the local file, so agents only open pages that actually changed.
+
 ---
 
 ## Implementation Plan

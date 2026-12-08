@@ -2,7 +2,7 @@
 title: "Best Practices: /loop Command & Scheduling in Claude Code"
 source_url: "https://code.claude.com/docs/en/cli-usage"
 source_type: "manual"
-fetched_at: "2026-09-20T00:00:00Z"
+fetched_at: "2026-12-07T00:00:00Z"
 category: "claude-code"
 ---
 
@@ -161,44 +161,47 @@ Even if technically possible, sub-minute intervals create excessive context usag
 
 Key CLI flags for non-interactive cron usage (verified from [CLI Reference](https://code.claude.com/docs/en/cli-usage)):
 
-| Flag                                       | Purpose                                                                                                                                  |
-| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `-p "prompt"`                              | Non-interactive / print mode -- runs prompt and exits                                                                                    |
-| `--output-format json`                     | Machine-readable output for logging/parsing (options: `text`, `json`, `stream-json`)                                                     |
-| `--max-turns N`                            | Limit agent turns to prevent runaway execution                                                                                           |
-| `--permission-mode`                        | Control what the agent can do without human approval (options: `default`, `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions`) |
-| `--dangerously-skip-permissions`           | Equivalent to `--permission-mode bypassPermissions` -- **use with extreme caution**                                                      |
-| `--allowedTools "Tool(args)"`              | Restrict which tools the agent may use; supports pattern matching                                                                        |
-| `--disallowedTools "Tool(args)"`           | Deny rules; a bare tool name removes tools from context, a scoped rule denies only matching calls                                        |
-| `--tools "Bash,Edit,Read"`                 | Restrict which built-in tools Claude can use (use `""` to disable all, `"default"` for all)                                              |
-| `--max-budget-usd N`                       | Maximum dollar amount to spend on API calls before stopping                                                                              |
-| `--fallback-model <model>`                 | Enable automatic fallback model(s) when default is overloaded; accepts comma-separated list                                              |
-| `--effort <level>`                         | Set effort level: `low`, `medium`, `high`, `xhigh`, `max` (available levels depend on model)                                             |
-| `--bare`                                   | Minimal mode: skip hooks, skills, plugins, MCP, auto memory, CLAUDE.md for faster startup                                                |
-| `--safe-mode`                              | Start with all customizations disabled (hooks, skills, plugins, MCP, CLAUDE.md, themes, etc.) for troubleshooting                        |
-| `--no-session-persistence`                 | Disable session saving to disk (print mode only)                                                                                         |
-| `--json-schema`                            | Get validated JSON output matching a schema (print mode only)                                                                            |
-| `--model <model>`                          | Set the model with an alias (`sonnet`, `opus`, `haiku`, `fable`) or full model name                                                      |
-| `--system-prompt "text"`                   | Replace entire system prompt with custom text                                                                                            |
-| `--append-system-prompt "text"`            | Append custom text to end of default system prompt                                                                                       |
-| `--system-prompt-file <path>`              | Load system prompt from a file                                                                                                           |
-| `--append-system-prompt-file <path>`       | Append file contents to default prompt                                                                                                   |
-| `--mcp-config <path>`                      | Load MCP servers from JSON files or strings                                                                                              |
-| `--strict-mcp-config`                      | Only use MCP servers from `--mcp-config`, ignoring all other MCP configurations                                                          |
-| `--setting-sources <list>`                 | Comma-separated list of setting sources to load (`user`, `project`, `local`)                                                             |
-| `--settings <path>`                        | Path to a settings JSON file or inline JSON string                                                                                       |
-| `--add-dir <path>`                         | Add additional working directories for file access                                                                                       |
-| `--bg` / `--background`                    | Start session as a background agent and return immediately                                                                               |
-| `--agent <name>`                           | Specify an agent for the current session                                                                                                 |
-| `--agents <json>`                          | Define custom subagents dynamically via JSON                                                                                             |
-| `--advisor <model>`                        | Enable server-side advisor tool with a model alias                                                                                       |
-| `--verbose`                                | Enable verbose logging; shows full turn-by-turn output                                                                                   |
-| `--debug`                                  | Enable debug mode with optional category filtering                                                                                       |
-| `--init`                                   | Run Setup hooks with the `init` matcher before the session (print mode only)                                                             |
-| `--init-only`                              | Run Setup and SessionStart hooks, then exit without starting a conversation                                                              |
-| `--exclude-dynamic-system-prompt-sections` | Move per-machine sections from system prompt into first user message for better cache reuse                                              |
-| `--input-format`                           | Specify input format for print mode (`text`, `stream-json`)                                                                              |
-| `--include-hook-events`                    | Include hook lifecycle events in output stream (requires `--output-format stream-json`)                                                  |
+| Flag                                       | Purpose                                                                                                                                                                                                                       |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `-p "prompt"`                              | Non-interactive / print mode -- runs prompt and exits                                                                                                                                                                         |
+| `--output-format json`                     | Machine-readable output for logging/parsing (options: `text`, `json`, `stream-json`)                                                                                                                                          |
+| `--max-turns N`                            | Limit agent turns to prevent runaway execution                                                                                                                                                                                |
+| `--permission-mode`                        | Control what the agent can do without human approval (options: `default`, `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions`; `manual` is an alias for `default`, v2.1.200+)                                       |
+| `--dangerously-skip-permissions`           | Equivalent to `--permission-mode bypassPermissions` -- **use with extreme caution**                                                                                                                                           |
+| `--allowedTools "Tool(args)"`              | Restrict which tools the agent may use; supports pattern matching                                                                                                                                                             |
+| `--disallowedTools "Tool(args)"`           | Deny rules; a bare tool name removes tools from context, a scoped rule denies only matching calls                                                                                                                             |
+| `--tools "Bash,Edit,Read"`                 | Restrict which built-in tools Claude can use (use `""` to disable all, `"default"` for all)                                                                                                                                   |
+| `--max-budget-usd N`                       | Stop once estimated API spend reaches this amount (print mode only; client-side estimate, subagent spend counts, spend can pass the cap so leave headroom; v2.1.217+ blocks new subagents at the cap)                         |
+| `--fallback-model <model>`                 | Enable automatic fallback model(s) when the primary is overloaded or unavailable (e.g. a retired model); accepts comma-separated list tried in order                                                                          |
+| `--effort <level>`                         | Set effort level: `low`, `medium`, `high`, `xhigh`, `max`, or `ultracode` (v2.1.203+; requests `xhigh` with ultracode on); available levels depend on model                                                                   |
+| `--bare`                                   | Minimal mode: skip auto-discovery of hooks, skills, commands, subagents, MCP, auto memory, CLAUDE.md for faster startup (Bash, file read and edit tools stay available; `--add-dir` skills still load)                        |
+| `--safe-mode`                              | Start with customizations disabled to troubleshoot a broken configuration; auth, model selection, built-in tools and permissions work normally (unlike `--bare`), and some managed configuration stays on                     |
+| `--restricted`                             | Evaluation-harness mode (v2.1.248+): removes WebFetch and built-in tools that run commands or code, confines file tools to the working directories, loads only managed settings and `--settings`, refuses `bypassPermissions` |
+| `--no-session-persistence`                 | Disable session saving to disk (print mode only)                                                                                                                                                                              |
+| `--json-schema`                            | Get validated JSON output matching a schema (print mode only)                                                                                                                                                                 |
+| `--model <model>`                          | Set the model with an alias (`sonnet`, `opus`, `haiku`, `fable`) or full model name                                                                                                                                           |
+| `--system-prompt "text"`                   | Replace entire system prompt with custom text                                                                                                                                                                                 |
+| `--append-system-prompt "text"`            | Append custom text to end of default system prompt                                                                                                                                                                            |
+| `--system-prompt-file <path>`              | Load system prompt from a file                                                                                                                                                                                                |
+| `--append-system-prompt-file <path>`       | Append file contents to default prompt                                                                                                                                                                                        |
+| `--mcp-config <path>`                      | Load MCP servers from JSON files or strings                                                                                                                                                                                   |
+| `--strict-mcp-config`                      | Only use MCP servers from `--mcp-config`, ignoring all other MCP configurations                                                                                                                                               |
+| `--setting-sources <list>`                 | Comma-separated list of setting sources to load (`user`, `project`, `local`)                                                                                                                                                  |
+| `--settings <path>`                        | Path to a settings JSON file or inline JSON string                                                                                                                                                                            |
+| `--add-dir <path>`                         | Add additional working directories for file access                                                                                                                                                                            |
+| `--bg` / `--background`                    | Start session as a background agent and return immediately; checks workspace trust first; can't be combined with `-p`/`--print`; combine with `--exec` or `--agent`                                                           |
+| `--worktree`, `-w`                         | Start in an isolated git worktree at `<repo>/.claude/worktrees/<name>` (accepts `#<number>` or a PR/MR URL to branch from it)                                                                                                 |
+| `--name`, `-n`                             | Set a display name for the session; resume it later with `claude --resume <name>`                                                                                                                                             |
+| `--agent <name>`                           | Specify an agent for the current session                                                                                                                                                                                      |
+| `--agents <json>`                          | Define custom subagents dynamically via JSON                                                                                                                                                                                  |
+| `--advisor <model>`                        | Enable the server-side advisor tool with a model alias (`fable`, `opus`, `sonnet`) or full model ID; `fable` requires Fable access                                                                                            |
+| `--verbose`                                | Enable verbose logging; shows full turn-by-turn output                                                                                                                                                                        |
+| `--debug`                                  | Enable debug mode with optional category filtering                                                                                                                                                                            |
+| `--init`                                   | Run Setup hooks with the `init` matcher before the session (print mode only)                                                                                                                                                  |
+| `--init-only`                              | Run Setup and SessionStart hooks, then exit without starting a conversation                                                                                                                                                   |
+| `--exclude-dynamic-system-prompt-sections` | Move per-machine sections from system prompt into first user message for better cache reuse                                                                                                                                   |
+| `--input-format`                           | Specify input format for print mode (`text`, `stream-json`)                                                                                                                                                                   |
+| `--include-hook-events`                    | Include hook lifecycle events in output stream (requires `--output-format stream-json`)                                                                                                                                       |
 
 ### Tier 3: GitHub Actions Example
 
@@ -220,6 +223,8 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 ```
+
+For CI and scripts that authenticate with a Claude subscription instead of an API key, `claude setup-token` generates a long-lived OAuth token (printed, not saved; requires a Claude subscription).
 
 ---
 
@@ -247,7 +252,7 @@ claude stop 7c5dcf5d
 claude --bg --exec 'pytest -x'
 ```
 
-Background agents run as separate processes managed by a supervisor daemon. Unlike `/loop`, they persist independently of your interactive session. Use `claude daemon status` for diagnostics and `claude daemon stop --any` to recover from an unresponsive supervisor.
+Background agents run as separate processes managed by a supervisor daemon. Unlike `/loop`, they persist independently of your interactive session. Use `claude agents --json` (add `--all` to include completed sessions) for scripting, `claude respawn <id>` (or `--all`) to restart a session with its conversation intact, and `claude rm <id>` to remove one from the list. Use `claude daemon status` for diagnostics, `claude daemon logs` to follow the supervisor log, and `claude daemon stop --any` (optionally `--keep-workers`) to recover from an unresponsive supervisor. Passing part of a session name instead of the ID for `attach`/`logs` requires v2.1.290+.
 
 ---
 
@@ -267,6 +272,8 @@ When using `/loop` or any scheduled Claude Code task, choose the appropriate per
 | `bypassPermissions` | No permission prompts (unless explicit `ask` rule matches)   | **Only** in trusted CI with `--allowedTools` |
 
 **Source:** [CLI Reference](https://code.claude.com/docs/en/cli-usage) -- `--permission-mode` flag documentation.
+
+Without `--permission-mode` or `--dangerously-skip-permissions`, a new session starts in the mode described in [which permission mode a session starts in](https://code.claude.com/docs/en/permission-modes#which-mode-a-session-starts-in), which also covers what a `-p` run starts in.
 
 ### Never Store Secrets in Loop Prompts
 
@@ -320,7 +327,7 @@ claude --bg --exec 'npm test'
 | `--bg` background agents                          | [CLI Reference](https://code.claude.com/docs/en/cli-usage) | High       |
 | `claude agents` / `claude attach` / `claude logs` | [CLI Reference](https://code.claude.com/docs/en/cli-usage) | High       |
 | `--effort` levels (low/medium/high/xhigh/max)     | [CLI Reference](https://code.claude.com/docs/en/cli-usage) | High       |
-| `--bare` / `--safe-mode` flags                    | [CLI Reference](https://code.claude.com/docs/en/cli-usage) | High       |
+| `--bare` / `--safe-mode` / `--restricted` flags   | [CLI Reference](https://code.claude.com/docs/en/cli-usage) | High       |
 | `--tools` flag for restricting built-in tools     | [CLI Reference](https://code.claude.com/docs/en/cli-usage) | High       |
 | `--disallowedTools` deny rules                    | [CLI Reference](https://code.claude.com/docs/en/cli-usage) | High       |
 | `--fallback-model` comma-separated chains         | [CLI Reference](https://code.claude.com/docs/en/cli-usage) | High       |

@@ -2,13 +2,15 @@
 title: "Adaptive Thinking"
 source_url: "https://platform.claude.com/docs/en/docs/build-with-claude/adaptive-thinking"
 source_type: "web-extracted"
-fetched_at: "2026-07-12T00:00:00Z"
+fetched_at: "2026-12-07T00:00:00Z"
 category: "api"
 ---
 
 # Adaptive Thinking
 
-Adaptive thinking is the recommended way to use extended thinking with Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5, and Claude Sonnet 4.6, and the only thinking mode on Claude Fable 5 and Claude Mythos 5. Instead of manually setting a thinking token budget, adaptive thinking lets Claude dynamically determine when and how much to use extended thinking based on the complexity of each request. Per-model defaults and restrictions are listed under [Supported models](#supported-models).
+> **Live page note:** the live docs now split this topic: the "Thinking" overview page covers turning thinking on, reading thinking output, per-model support, `display`, streaming and encryption, while the "Steering thinking" page (formerly Adaptive thinking) covers how Claude decides when to think, effort levels, prompt-based steering, caching, cost and pricing. Sections here on models, display and encryption are retained from the earlier combined page; steering and mechanics sections were updated from the live Steering thinking page.
+
+Claude's thinking is adaptive: the model evaluates each request and determines whether to think and how much. Adaptive thinking is the recommended way to use extended thinking on current models (Claude Fable 5.x, Mythos 5.x, Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 5.5, Sonnet 5, Sonnet 4.6, and Haiku 5.5), and the only thinking mode on Claude Fable 5.x and Claude Mythos 5.x. Instead of manually setting a thinking token budget, adaptive thinking lets Claude dynamically determine when and how much to use extended thinking based on the complexity of each request. Per-model defaults and restrictions are listed under [Supported models](#supported-models).
 
 > **Tip:** Adaptive thinking can drive better performance than extended thinking with a fixed `budget_tokens` for many workloads, especially bimodal tasks and long-horizon agentic workflows. No beta header is required.
 >
@@ -16,9 +18,9 @@ Adaptive thinking is the recommended way to use extended thinking with Claude Op
 
 ## Supported Models
 
-Adaptive thinking is supported on the following models:
+Adaptive thinking is supported on the following models. Models numbered 4.7 and higher (for example Opus 5.5, Sonnet 5.5, Fable 5.2 and Fable 5.1, and Haiku 5.5) reject manual `thinking: {type: "enabled"}` with a 400 error; Claude Opus 5.5 and Claude Haiku 5.5 default to `medium` effort (other models default to `high`). The per-model list below was written before the 5.1/5.2/5.5 releases and was not re-extracted for them (see the live Thinking page's per-model table).
 
-- Claude Fable 5 (`claude-fable-5`) and Claude Mythos 5 (`claude-mythos-5`), adaptive thinking is always on; `thinking: {type: "disabled"}` is not supported. Neither model is available under [zero data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements).
+- Claude Fable 5.2 (`claude-fable-5-2`), Claude Fable 5.1, Claude Fable 5 (`claude-fable-5`), Claude Mythos 5.x and Claude Mythos 5 (`claude-mythos-5`), adaptive thinking is always on; `thinking: {type: "disabled"}` is not supported. Neither model is available under [zero data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements).
 - Claude Mythos Preview (`claude-mythos-preview`), adaptive thinking is the default; `thinking: {type: "disabled"}` is not supported, and manual `{type: "enabled", budget_tokens: N}` is still accepted.
 - Claude Opus 4.8 (`claude-opus-4-8`), adaptive thinking is the only supported thinking mode. Thinking is off unless you explicitly set `thinking: {type: "adaptive"}`; manual `thinking: {type: "enabled"}` is rejected with a 400 error.
 - Claude Opus 4.7 (`claude-opus-4-7`), adaptive thinking is the only supported thinking mode. Thinking is off unless you explicitly set `thinking: {type: "adaptive"}`; manual `thinking: {type: "enabled"}` is rejected with a 400 error.
@@ -92,15 +94,17 @@ for (const block of response.content) {
 
 ## Effort Parameter
 
-Combine adaptive thinking with the effort parameter to guide how much thinking Claude does:
+Effort is the primary steering lever for thinking. The primary control over whether Claude thinks is the `effort` parameter, which acts as soft guidance for how often and how deeply Claude uses thinking. If you want Claude to think less often, lower the effort level before reaching for prompt-based steering. Each level sets a different default:
 
-| Effort level     | Thinking behavior                                                                                                                                           |
-| :--------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `max`            | Claude always thinks with no constraints on thinking depth. Available on all models that support adaptive thinking.                                         |
-| `xhigh`          | Claude always thinks deeply with extended exploration. Available on Claude Fable 5, Claude Mythos 5, Claude Opus 4.8, Claude Opus 4.7, and Claude Sonnet 5. |
-| `high` (default) | Claude almost always thinks. Provides deep reasoning on complex tasks.                                                                                      |
-| `medium`         | Claude uses moderate thinking. May skip thinking for very simple queries.                                                                                   |
-| `low`            | Claude minimizes thinking. Skips thinking for simple tasks where speed matters most.                                                                        |
+| Effort level                                               | Thinking behavior                                                                                |
+| :--------------------------------------------------------- | :----------------------------------------------------------------------------------------------- |
+| `max`                                                      | Claude thinks the most readily and at the greatest depth, with no constraint on thinking length. |
+| `xhigh`                                                    | Claude thinks more readily and at greater depth than at `high`, suited to extended exploration.  |
+| `high` (default on most models)                            | Claude thinks on most requests that benefit from it. Provides deep reasoning on complex tasks.   |
+| `medium` (default on Claude Opus 5.5 and Claude Haiku 5.5) | Claude uses moderate thinking. Might skip thinking for simple queries.                           |
+| `low`                                                      | Claude minimizes thinking. Skips thinking for simple tasks where speed matters most.             |
+
+At every level, Claude determines for each request whether to think. In a tool-use loop, the first request after new user input typically carries most of the reasoning, and follow-up requests that only process tool results can skip thinking, including at `xhigh` and `max`. Thinking per request also tends to decrease as a conversation grows longer. No level guarantees a thinking block on every request. Effort is set at `output_config.effort`, not inside the `thinking` object, and level availability varies by model (the effort page is the authority).
 
 ```python
 response = client.messages.create(
@@ -215,47 +219,62 @@ On Claude Fable 5, a request that attempts to elicit the model's internal reason
 
 ## Important Considerations
 
-### Validation Changes
+### Validation Changes (Turn Validation)
 
-When using adaptive thinking, previous assistant turns don't need to start with thinking blocks. This is more flexible than manual mode, where the API enforces that thinking-enabled turns begin with a thinking block.
+Assistant turns don't need to start with a thinking block. Models using a legacy manual thinking budget enforce that the final assistant turn of a thinking-enabled request starts with one. In multi-turn applications you can pass back assistant turns that Claude produced without thinking, resume a conversation that used a different thinking configuration without rewriting its history, and use history assembled from mixed sources. When you do have thinking blocks, pass them back unmodified, particularly during tool use. A turn where Claude skips thinking contains no thinking block, so don't build application logic that assumes every assistant turn starts with one.
 
 ### Prompt Caching
 
-Consecutive requests using `adaptive` thinking preserve prompt cache breakpoints. However, switching between `adaptive` and `enabled`/`disabled` thinking modes breaks cache breakpoints for messages. System prompts and tool definitions remain cached regardless of mode changes.
+Consecutive requests that keep the same thinking configuration and effort level preserve prompt caching. The resolved effort value is rendered into the prompt, so changing it between requests can invalidate cache breakpoints (for example, changing effort from `medium` to `low` on Claude Opus 5.5 turns a full cache read into a cache creation with zero reads). So can switching between `adaptive` and `enabled`/`disabled` thinking modes, or changing the legacy `budget_tokens`. Setting `effort` explicitly to the model's default is equivalent to omitting it and does not break the cache.
+
+Practical consequence: pick a thinking configuration and a top-level effort level for each conversation and keep them. If some turns need more or less thinking, use a per-message effort change (beta, on models that support it) or per-message prompt steering; both leave earlier cache breakpoints intact.
 
 ### Tuning Thinking Behavior
 
-Adaptive thinking's triggering behavior is promptable. If Claude is thinking more or less often than you'd like, you can add guidance to your system prompt:
+Whether Claude thinks on a given turn is promptable. Effort sets the overall posture; use the two levers in this order: (1) set the effort level that matches your workload's default balance of quality and latency, then (2) add prompt guidance only if triggering still doesn't match your needs.
+
+> **Note:** To get less thinking on Claude Sonnet 5.5, Claude Haiku 5.5, and Claude Fable 5.2, lower the effort level. In Anthropic's testing, asking Sonnet 5.5 in the system prompt to think less didn't reliably reduce its thinking, telling Haiku 5.5 to answer directly didn't stop it from thinking, and an instruction to answer directly didn't stop Fable 5.2 from thinking at `medium` effort and above.
+
+**System prompt guidance** shifts Claude's thinking threshold for every request in the conversation:
 
 ```
 Extended thinking adds latency and should only be used when it
-will meaningfully improve answer quality — typically for problems
-that require multi-step reasoning. When in doubt, respond directly.
+will meaningfully improve answer quality, typically for problems
+that require multistep reasoning. When in doubt, respond directly.
 ```
 
 To encourage thinking instead:
 
 ```
-This task involves multi-step reasoning. Think carefully before responding.
+This task involves multistep reasoning. Think carefully before responding.
 ```
 
-You can also steer thinking on a per-message basis from the user turn. Appending `"Please think hard before responding."` to a user message encourages Claude to think on that turn; `"Answer directly without deliberating."` suppresses it.
+Steering effectiveness can be sensitive to exact wording; if one phrasing doesn't work, try a more direct variant.
+
+**Per-message steering:** appending `"Please think hard before responding."` to a user message encourages Claude to think on that turn; `"Answer directly without deliberating."` discourages it. This is useful when only some requests warrant extended reasoning (for example, an agent harness can append the encouraging phrase on planning steps without touching the system prompt). On Claude Haiku 5.5 and Claude Fable 5.2 the discouraging phrase doesn't reliably reduce thinking; where your platform supports it, use a per-message effort change (beta) instead, which also keeps the prompt cache.
+
+**Verify steering on your workload:** treat prompt-based steering like any prompt change. Compare how often thinking triggers, output token usage, latency, and answer quality with and without the guidance. Steering Claude to think less often might reduce quality on tasks that benefit from reasoning; lowering effort is usually the better first lever because it is a calibrated control.
 
 ### Cost Control
 
-Use `max_tokens` as a hard limit on total output (thinking + response text). The `effort` parameter provides additional soft guidance on how much thinking Claude allocates.
+You don't set a thinking token budget. Two controls bound cost:
 
-At `high` and `max` effort levels, Claude may think more extensively and can be more likely to exhaust the `max_tokens` budget. If you observe `stop_reason: "max_tokens"` in responses, consider increasing `max_tokens` or lowering the effort level.
+- `max_tokens` is a hard cap on total output for the request, thinking and response text combined. In a tool-use loop, each request in the turn has its own `max_tokens`, so it doesn't bound the whole turn's spend.
+- `effort` is soft guidance on how much of that output Claude allocates to thinking; it doesn't guarantee a token count.
+
+Because thinking counts toward `max_tokens`, set it high enough to leave room for both reasoning and the answer. At `high` effort and above, Claude is more likely to exhaust the budget. If you see `stop_reason: "max_tokens"`, either raise `max_tokens` (if the truncated responses needed the reasoning) or lower the effort level (if they were over-thought).
 
 ### Pricing
 
 The thinking process incurs charges for:
 
 - Tokens used during thinking (output tokens)
-- Thinking blocks from prior assistant turns kept in context (input tokens)
+- Thinking blocks from prior assistant turns that remain in context, per the model's preservation default: all turns on keep-all models, only the last turn elsewhere (input tokens)
 - Standard text output tokens
 
 When using summarized thinking, the billed output token count will **not** match the visible token count in the response. You are billed for the full thinking process, not the thinking content visible in the response.
+
+When thinking is active, the API automatically includes a specialized system prompt to support this feature. What you're billed for is the same regardless of the `display` setting (`"summarized"` or `"omitted"`); only what you see changes, and no charge applies for summary generation.
 
 To see how many billed output tokens were spent on internal reasoning, read `usage.output_tokens_details.thinking_tokens` in the response:
 
@@ -270,3 +289,5 @@ To see how many billed output tokens were spent on internal reasoning, read `usa
   }
 }
 ```
+
+`output_tokens` remains the inclusive, authoritative total used for billing; `output_tokens_details` is a read-only breakdown for observability, always less than or equal to `output_tokens`. When streaming, this breakdown appears only on the final `message_delta` event.

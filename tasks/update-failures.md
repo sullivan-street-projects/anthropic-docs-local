@@ -18,6 +18,61 @@ Track source-specific failures with resolutions. Review at session start to avoi
 
 ## Log
 
+### 2026-12-07 — agent-sdk-typescript-v2 (confirmed 404, ~15th cycle)
+
+- **Error**: `https://github.com/anthropics/agent-sdk` returns HTTP 404 (curl re-verified; last_fetched 2026-04-05, 246 days stale). One Layer-4 staleness warning per cycle.
+- **Resolution**: NOT re-fetched, NOT auto-deleted (Phase 4e; unattended run). Local file preserved.
+- **Prevention**: Removal or repoint to code.claude.com/docs/en/agent-sdk/* is overdue; needs the owner's confirmation. Optimizations item #18.
+
+### 2026-12-07 — release-notes-help-center (partial retrieval)
+
+- **Error**: The Help Center release-notes page is now a JS-driven changelog; the first-page HTML lists only Nov 24 - Dec 4 entries and the RSS feed (claude.com/changelog/rss.xml) only reaches Nov 10, titles only. Entries between Oct 22 and Nov 9 could not be retrieved.
+- **Resolution**: Added Nov 10 - Dec 4 entries (titles + summaries where the page had them) and an explicit gap note in the file. No guessed entries.
+- **Prevention**: lessons.md entry; next run can retry the "View more" API if one is found.
+
+### 2026-12-07 — resources.anthropic.com / www-cdn PDFs (not re-downloaded)
+
+- **Error**: Both tracked PDFs (building-skills-guide, how-anthropic-teams-use) answered HTTP 200 again (they were 404 on 2026-04-05) but a follow-up hash download returned empty, so no content comparison was possible.
+- **Resolution**: Local PDFs left untouched; timestamps not bumped.
+- **Prevention**: Re-test with a longer timeout next run; if the bytes differ, re-download and re-hash.
+
+### 2026-12-07 — no fetch failures (actively-fetched sources)
+
+- **Note**: 8 github-raw (curl, all changed), 28 docs-site pages via raw `.md` endpoints (all HTTP 200), github-repos API (3 pages), help-center HTML + RSS, 3 discovery index pages, 4 new-source pages. Content refresh done by 7 content agents reading from disk: 0 stalls; 1 harness warning on hooks.md (agent re-read verified: frontmatter and structure intact). 205/205 hashes verified.
+### 2026-12-06 — scheduler gap: 5 weekly runs stranded on unmerged branches (INFRASTRUCTURE, not a source)
+
+- **Error**: No full update reached `master` between 2026-10-25 and 2026-12-06 (6 weeks). `git branch -r --no-merged master` showed the 11-08 (`busy-taussig-e45929`), 11-15 (`funny-swanson-de3200`), and 11-16 (`zealous-heisenberg-g5tvs2`) runs had each committed a full update to their own branch but the fast-forward-to-master step never landed; the 11-01, 11-22, and 11-29 runs appear not to have run at all. master sat at 2026-10-25 the whole time.
+- **Resolution**: Reset this worktree branch to the newest stranded branch (g5tvs2, 11-16; master was still an ancestor, so ff-able), preserving all November work, then brought the volatile sources live to 2026-12-06 and reconciled the model lineup against the live pages (two lifecycle transitions had stacked up — Sonnet 4.5 retired, Opus 4.5 deprecated). Harvested 3 unique one-off posts from the 11-08 branch. One clean commit, ff-pushed to master.
+- **Prevention**: Surface the scheduler failure to the user as the top action item — a 6-week silent gap is the real defect, bigger than any single doc change. The recovery pattern is recorded in lessons.md ("A skipped-scheduler GAP strands prior work…"). Also added a validate.js model-lifecycle retirement-date staleness check so a stale status (from dates passing during a gap) is flagged automatically next time.
+
+### 2026-12-06 — agent-sdk-typescript-v2 (confirmed dead, ~15th cycle) + no actively-fetched failures
+
+- **Note**: `https://github.com/anthropics/agent-sdk` remains dead (not re-fetched; known). All actively-fetched sources succeeded this run: 3 github-raw CHANGELOGs via curl (Python 2.17.0, TS 1.17.0, Claude Code 2.1.337; READMEs + skills/cookbooks unchanged); live model-deprecations/overview/api-overview and platform/api/help-center release-notes pages (via the built-in browser); org GitHub API pages 1–2 (**reachable this session**, 120 repos — contra the 11-16 scoped-403 note); 12 new-source fetches via 3 parallel **foreground** web-fetch agents (no background agents → zero 600s-watchdog stalls). 0 sha256 mismatches after single-writer reconcile; **228/228 hashes verified**. Only "failure" was the known-dead agent-sdk source, intentionally not fetched.
+- **Prevention**: Remove the `agent-sdk-typescript-v2` manifest entry + `agent-sdk/typescript-v2-preview.md`, or repoint to code.claude.com/docs/en/agent-sdk/*. Still escalated to the user (Phase 4e; permanent deletion needs confirmation). Optimizations item #18.
+
+### 2026-11-16 — github-repos-index (github-api) not refreshed
+
+- **Error**: `https://api.github.com/orgs/anthropics/repos?per_page=100` returned HTTP 403 via curl and `gh`: "This GitHub API path is not available: sessions are bound to their configured repositories."
+- **Resolution**: Skipped. `github-repos/index.md` left at its 2026-10-25 content and timestamp (not bumped). Did not route around the session scope.
+- **Prevention**: Run the github-api refresh from a session with unscoped GitHub access, or find a non-API source. See meta-synthesis 2026-11-16 deferred item.
+
+### 2026-11-16 — agent-sdk-typescript-v2 (unverifiable, ~15th cycle)
+
+- **Error**: `https://github.com/anthropics/agent-sdk` now returns 403 from this session's proxy, not the earlier 404, so it could not be re-verified. Last confirmed 404 was 2026-10-25.
+- **Resolution**: Not fetched, not deleted (needs user confirmation).
+- **Prevention**: Remove the manifest entry and `agent-sdk/typescript-v2-preview.md`, or repoint them to code.claude.com/docs/en/agent-sdk/*. Still waiting on the user.
+
+### 2026-11-16 — research-investigating-vault-particles (write blocked)
+
+- **Error**: The discovery-added page `https://www.anthropic.com/research/investigating-vault-particles-with-claude` (Nov 4) fetched fine, but a safety check stopped the subagent's write of `research/investigating-vault-particles-with-claude.md`.
+- **Resolution**: Not retried and not added to the manifest. Deferred in discovery-log for manual review.
+- **Prevention**: None needed. A blocked write is a deliberate stop, not something to route around in unattended runs.
+
+### 2026-11-16 — no other fetch failures
+
+- **Note**: All 8 github-raw sources were fetched with curl. All 9 manual docs were checked against the live pages: 8 changed, agent-sdk/examples.md unchanged. 5 live model and release-note pages were fetched, 12 new sources added. 6 background agents ran in batches of 6 or fewer with no 600s-watchdog stalls. arXiv: no new Anthropic-authored papers (the arXiv API rate-limited the discovery agent; web search found nothing).
+
+
 ### 2026-10-25 — agent-sdk-typescript-v2 (confirmed 404, ~14th cycle)
 
 - **Error**: `https://github.com/anthropics/agent-sdk` returns HTTP 404 (re-verified via the repos API scan; not fetched). last_fetched 2026-04-05 (203 days stale). Emits one Layer-4 staleness warning per cycle.
@@ -165,3 +220,9 @@ Track source-specific failures with resolutions. Review at session start to avoi
 ### 2026-09-20 — no fetch failures (actively-fetched sources)
 
 - **Note**: All actively-fetched sources succeeded (8 github-raw via curl, 9 manual docs verified against live, github-repos API pages 1-2, 6 volatile aggregation/release-notes pages, 4 new-source fetches, 3 discovery index pages). No 404s on code.claude.com, platform.claude.com, support.claude.com, or www.anthropic.com. Zero background agents used (all fetches inline by the orchestrator), so zero 600s-watchdog stalls. 0 sha256 mismatches after single-writer reconcile; 165/165 hashes verified.
+
+### 2026-12-08 — agent-sdk-typescript-v2 removed (owner-confirmed)
+
+- **Error**: `https://github.com/anthropics/agent-sdk` returned HTTP 404 again (re-verified via curl, 2026-12-08); dead since 2026-03-22.
+- **Resolution**: Owner confirmed removal. Deleted the manifest entry and `agent-sdk/typescript-v2-preview.md`. Current Agent SDK docs remain tracked via the manual `agent-sdk` sources.
+- **Prevention**: Closed. A confirmed-404 source should be put to the owner as one yes/no question, not re-logged each cycle.
