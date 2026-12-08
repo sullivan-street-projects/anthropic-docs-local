@@ -59,6 +59,8 @@ Manual sources require special handling because they are agent-synthesized:
 
 For `code.claude.com/docs/en/<page>` and `platform.claude.com/docs/en/<path>` sources, append `.md` to the URL and `curl -sL` it: the site returns the page's raw markdown (with a "Documentation Index" blockquote and, on platform pages, a site frontmatter block that must be stripped). This is lossless, unlike WebFetch summarisation, and `https://code.claude.com/docs/llms.txt` lists every page. The raw pages are much larger than the repo's condensed copies, so compare headings and facts against the local file and apply targeted edits instead of overwriting. Redirects are followed with `-L` (platform docs have been reorganised several times; the `.md` of an old URL usually lands on the new page).
 
+**Which curated pages changed? (added 2026-12-08):** a curated file never matches the live page, so diffing them tells you nothing. Run `node scripts/upstream-check.js` first: it hashes each docs-site source's live `.md` (index header removed) and compares it with the `upstream_sha256` recorded in the manifest. Re-check only the `CHANGED` and `NO-BASELINE` sources. After verifying or updating a local file against the live page, record its new baseline with `node scripts/upstream-check.js --record <id> ...` (orchestrator only; it writes manifest.json).
+
 
 ## arxiv-pdfs Sources
 

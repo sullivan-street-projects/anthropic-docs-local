@@ -35,9 +35,25 @@ Total improvements deferred: 9 (new MEDIUM item #26: committed `.md` fetch/diff 
 Most-improved infrastructure: scripts/validate.js (truncation detection -> PDF-integrity coverage -> model-lineup consistency -> metadata timestamp consistency -> github-repos index self-consistency) / tasks/lessons.md (agent-stall recovery, model-launch cascade, fetch methods)
 Most-informative category: api + models (Fable 5.2 / Mythos 5.2, API version 2026-10-21, thinking/compaction pages split, 128 MB request limit); claude-code (hooks 34 events, MCP skills/tasks, plugin docs split, plugin evals)
 Staleness alerts: agent-sdk-typescript-v2 (github.com/anthropics/agent-sdk) confirmed 404 again (~15th cycle, 246 days stale); threat-intelligence-report-september-2026.md still flagged truncated
-Last cycle: 2026-12-07 - 43-day catch-up, model cascade applied, 4 watched pages added, 28 docs pages refreshed via raw .md, 0 validation errors, 205/205 hashes verified
+Last cycle: 2026-12-08 - one-day delta (CC 2.1.338-339, Dec 8 platform notes, 2 research posts); added scripts/upstream-check.js + upstream_sha256. Previous: 2026-12-07 - 43-day catch-up, model cascade applied, 4 watched pages added, 28 docs pages refreshed via raw .md, 0 validation errors, 205/205 hashes verified
 
 ## Entries
+
+### 2026-12-08 - Update: all (Weekly refresh)
+
+Content changes analyzed: 5 modified + 2 added
+Improvements identified: 1
+Improvements applied: 1
+Improvements deferred: 0 (item #26 partly closed)
+
+**Applied:**
+
+- [every curated docs-site file showed DIFF against its live `.md`, so the comparison could not say which pages changed since 12-07] -> `scripts/upstream-check.js` + optional `upstream_sha256` manifest field (schema + validate.js format check) + procedure note in `.claude/commands/references/source-types.md`. Baselines recorded for the 9 sources verified this run.
+
+**Already aligned:**
+
+- Claude Code 2.1.339 "auto mode's built-in safety check is ending" and the new warning about hooks that edit tool input: our unattended run already treats fetched text as data and validates from disk; no change.
+- The `.md` endpoints now prepend a "Documentation Index" blockquote; the verbatim mirrors (plugin-evals, skills, whats-new) already strip it, and upstream-check.js normalises it away before hashing.
 
 ### 2026-12-07 - Update: all
 

@@ -1,6 +1,6 @@
 ---
 title: "Architecture Overview"
-generated_at: "2026-12-08T19:46:59.813Z"
+generated_at: "2026-12-08T19:48:17.648Z"
 generator: "scripts/generate-architecture.js"
 ---
 
