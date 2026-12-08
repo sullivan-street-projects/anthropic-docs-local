@@ -535,3 +535,5 @@ After pushing, ALWAYS run:
 git fetch --all && git branch -r --no-merged master
 ```
 If any unmerged remote branches exist, report them to the user. Do NOT say "in sync" unless this check returns empty.
+
+On a full refresh pushed to a `claude/*` branch with the commit subject `Update: all - Weekly refresh (YYYY-MM-DD)`, GitHub merges the branch into master by itself (`.github/workflows/weekly-refresh.yml`); see "Unattended Weekly Refresh" in CLAUDE.md. Your own branch shows as unmerged until that workflow finishes, usually within two minutes. Never push to master directly.

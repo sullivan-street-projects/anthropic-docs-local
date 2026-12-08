@@ -1,0 +1,112 @@
+# weekly-refresh — merges an unattended weekly refresh into master without the owner.
+#
+# A scheduled run pushes its work to a `claude/**` branch. If that branch carries a commit
+# whose subject starts with "Update: all - Weekly refresh", this workflow merges it with the
+# current master, runs the validator on the result, and pushes the merge to master. Anything
+# that fails (merge conflict, validator error, push refused) files or updates one issue
+# labelled `weekly-refresh-failed`, and master is left untouched.
+#
+# The job that runs repository code (validate) has a read-only token. The job that can write
+# (merge) runs no repository code.
+name: weekly-refresh
+
+on:
+  push:
+    branches: ["claude/**"]
+
+concurrency:
+  group: weekly-refresh
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    outputs:
+      refresh: ${{ steps.detect.outputs.refresh }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+      - id: detect
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          git fetch --quiet origin "$SHA"
+          refresh=false
+          if ! git merge-base --is-ancestor "$SHA" HEAD; then
+            if git log --format=%s "HEAD..$SHA" | grep -q '^Update: all - Weekly refresh'; then
+              refresh=true
+            fi
+          fi
+          echo "refresh=$refresh" >> "$GITHUB_OUTPUT"
+          echo "weekly refresh on this branch: $refresh"
+      - if: steps.detect.outputs.refresh == 'true'
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge --no-ff --no-edit "$SHA"
+      - if: steps.detect.outputs.refresh == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - if: steps.detect.outputs.refresh == 'true'
+        run: node scripts/validate.js
+
+  merge:
+    needs: validate
+    if: needs.validate.outputs.refresh == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+      - env:
+          SHA: ${{ github.sha }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --quiet origin "$SHA"
+          git merge --no-ff -m "Merge weekly refresh from $BRANCH (validated by weekly-refresh)" "$SHA"
+          git push origin HEAD:master
+      - name: Delete older claude/ branches that are now fully in master
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git fetch --quiet --prune origin '+refs/heads/claude/*:refs/remotes/origin/claude/*'
+          git for-each-ref --format='%(refname:lstrip=3)' --merged HEAD 'refs/remotes/origin/claude/' |
+            while IFS= read -r b; do
+              [ "$b" = "$BRANCH" ] && continue
+              git push origin --delete "$b" || true
+            done
+
+  alarm:
+    needs: [validate, merge]
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      BRANCH: ${{ github.ref_name }}
+    steps:
+      - run: |
+          gh label create weekly-refresh-failed --color B60205 --description "an unattended weekly refresh did not reach master" --force
+          existing=$(gh issue list --label weekly-refresh-failed --state open --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "The weekly refresh on $BRANCH failed again: $RUN_URL"
+          else
+            body=$(printf 'The weekly refresh on branch %s was not merged into master: %s\n\nThe branch is kept. Filed automatically by weekly-refresh. Close this issue once a refresh has reached master.' "$BRANCH" "$RUN_URL")
+            gh issue create --title "Weekly refresh did not reach master" --label weekly-refresh-failed --body "$body"
+          fi
