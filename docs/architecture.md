@@ -1,6 +1,6 @@
 ---
 title: "Architecture Overview"
-generated_at: "2026-12-08T16:42:12.658Z"
+generated_at: "2026-12-08T16:43:32.785Z"
 generator: "scripts/generate-architecture.js"
 ---
 
@@ -12,7 +12,7 @@ generator: "scripts/generate-architecture.js"
 
 | Metric | Value |
 |--------|-------|
-| Total Sources | 231 |
+| Total Sources | 245 |
 | Research Papers | 14 |
 | Categories | 12 |
 | Schema Version | 1.0.0 |
@@ -25,7 +25,7 @@ generator: "scripts/generate-architecture.js"
 |------|-------|-------------|
 | github-raw | 8 | Direct fetch from GitHub raw URLs |
 | github-api | 1 | GitHub API endpoint parsing |
-| web-extracted | 211 | WebFetch with content extraction |
+| web-extracted | 225 | WebFetch with content extraction |
 | manual | 9 | Agent-synthesized from internal docs |
 | arxiv-pdfs | 2 | Downloaded PDF papers |
 
@@ -33,7 +33,7 @@ generator: "scripts/generate-architecture.js"
 
 | Status | Count | Description |
 |--------|-------|-------------|
-| auto | 202 | High-confidence sources, auto-trusted |
+| auto | 216 | High-confidence sources, auto-trusted |
 | needs-review | 0 | Should be periodically human-verified |
 | human-verified | 0 | Recently verified by human |
 
@@ -224,6 +224,16 @@ generator: "scripts/generate-architecture.js"
 | [Expanding our partnership with GSA](../news/expanding-partnership-gsa.md) | web-extracted | 0.85 |
 | [Joint statement on transition to post-quantum cryptography](../news/joint-statement-post-quantum-cryptography.md) | web-extracted | 0.85 |
 | [Joint statement from Anthropic and OpenAI on recent advances in cryptography](../news/joint-statement-cryptography.md) | web-extracted | 0.85 |
+| [Introducing Claude Design by Anthropic Labs](../news/claude-design-anthropic-labs.md) | web-extracted | 0.85 |
+| [Claude Science, an AI workbench for scientists](../news/claude-science-ai-workbench.md) | web-extracted | 0.85 |
+| [Claude for Creative Work](../news/claude-for-creative-work.md) | web-extracted | 0.85 |
+| [Project Glasswing: Securing critical software for the AI era](../news/glasswing.md) | web-extracted | 0.85 |
+| [Expanding Project Glasswing](../news/expanding-project-glasswing.md) | web-extracted | 0.85 |
+| [Building a new enterprise AI services company](../news/enterprise-ai-services-company.md) | web-extracted | 0.85 |
+| [What we learned mapping AI-enabled cyber threats](../news/AI-enabled-cyber-threats-mitre-attack.md) | web-extracted | 0.85 |
+| [Introducing a way to reflect on how you use Claude](../news/reflect-with-claude.md) | web-extracted | 0.85 |
+| [Advancing Claude in healthcare and the life sciences](../news/healthcare-life-sciences.md) | web-extracted | 0.85 |
+| [The Situation Report](../news/ebola-response.md) | web-extracted | 0.85 |
 
 ### release-notes
 
@@ -309,6 +319,10 @@ generator: "scripts/generate-architecture.js"
 | [Wellbeing and AI use: a study of 2,000 Claude users](../research/wellbeing-ai-use.md) | web-extracted | 0.85 |
 | [Working with AI](../research/working-with-ai.md) | web-extracted | 0.85 |
 | [Looking back on the 2026 midterms](../research/2026-midterms.md) | web-extracted | 0.85 |
+| [Project Glasswing: An initial update](../research/glasswing-initial-update.md) | web-extracted | 0.85 |
+| [An off switch for dual-use knowledge in AI models](../research/off-switch-dual-use.md) | web-extracted | 0.85 |
+| [Reverse engineering Claude s CVE-2026-2796 exploit](../research/exploit.md) | web-extracted | 0.85 |
+| [Scenarios for our Economic Future (Econ Scenario Explorer)](../research/econ-scenarios.md) | web-extracted | 0.85 |
 
 ### sdks
 
@@ -497,7 +511,17 @@ anthropic-docs-local/
 │   ├── ipo-close.md
 │   ├── expanding-partnership-gsa.md
 │   ├── joint-statement-post-quantum-cryptography.md
-│   └── joint-statement-cryptography.md
+│   ├── joint-statement-cryptography.md
+│   ├── claude-design-anthropic-labs.md
+│   ├── claude-science-ai-workbench.md
+│   ├── claude-for-creative-work.md
+│   ├── glasswing.md
+│   ├── expanding-project-glasswing.md
+│   ├── enterprise-ai-services-company.md
+│   ├── AI-enabled-cyber-threats-mitre-attack.md
+│   ├── reflect-with-claude.md
+│   ├── healthcare-life-sciences.md
+│   └── ebola-response.md
 ├── release-notes/
 │   ├── platform.md
 │   ├── api.md
@@ -574,7 +598,11 @@ anthropic-docs-local/
 │   ├── coordinated-vulnerability-disclosure-timelines.md
 │   ├── wellbeing-ai-use.md
 │   ├── working-with-ai.md
-│   └── 2026-midterms.md
+│   ├── 2026-midterms.md
+│   ├── glasswing-initial-update.md
+│   ├── off-switch-dual-use.md
+│   ├── exploit.md
+│   └── econ-scenarios.md
 ├── sdks/
 │   ├── README.md
 │   ├── CHANGELOG.md
