@@ -58,6 +58,18 @@ anthropic-docs-local/
 /update-anthropic-docs --discover
 ```
 
+### Unattended Weekly Refresh
+
+The refresh runs without the owner. Do not push to `master` (the git guard refuses it) and do not wait for a merge.
+
+1. A cloud scheduled task, `anthropic-docs-weekly-update`, runs Tuesdays 9:00 AM America/New_York, the morning after the weekly usage limit resets (Mondays 22:00 UTC).
+2. It starts from the latest `origin/master`, commits with the exact subject `Update: all - Weekly refresh (YYYY-MM-DD)`, and pushes to its own `claude/*` branch.
+3. `.github/workflows/weekly-refresh.yml` sees that subject on a `claude/**` branch, merges the branch with `master`, runs `node scripts/validate.js` on the result, and pushes the merge to `master`. It then deletes older `claude/*` branches that are fully merged.
+4. If the merge conflicts or the validator errors, `master` is untouched and an issue labelled `weekly-refresh-failed` is filed.
+5. A second cloud task, `anthropic-docs-weekly-review`, runs Wednesdays 9:00 AM America/New_York. It is read-only: it checks that the refresh landed, spot-checks changed files against their live sources, and files an issue labelled `weekly-review` only when it finds a problem.
+
+Only a `claude/**` branch whose new commits include that exact subject is merged automatically. Any other change still goes through a pull request that the owner merges.
+
 ### Source Types
 
 | Type | Method | Confidence |
