@@ -226,3 +226,9 @@ Track source-specific failures with resolutions. Review at session start to avoi
 - **Error**: `https://github.com/anthropics/agent-sdk` returned HTTP 404 again (re-verified via curl, 2026-12-08); dead since 2026-03-22.
 - **Resolution**: Owner confirmed removal. Deleted the manifest entry and `agent-sdk/typescript-v2-preview.md`. Current Agent SDK docs remain tracked via the manual `agent-sdk` sources.
 - **Prevention**: Closed. A confirmed-404 source should be put to the owner as one yes/no question, not re-logged each cycle.
+
+### 2026-12-08 — threat-intelligence-report-september-2026 truncation resolved
+
+- **Error**: Partial WebFetch extraction from 2026-09-13 (Surveillance Operations onward missing); flagged by the validator every cycle since.
+- **Resolution**: `curl -sL` the page HTML (1.3 MB, all seven harm areas are in the static HTML behind tabs), converted with `pandoc -f html -t gfm-raw_html --wrap=none`, stripped decorative data-URI icons and nav links. File went from 204 to 3,094 lines; sha256 recomputed from disk.
+- **Prevention**: For a long anthropic.com report, curl + pandoc gives the full text; WebFetch summarises and cuts off. See lessons.md.
