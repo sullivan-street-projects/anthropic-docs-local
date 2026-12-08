@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "last_full_update": "2026-12-07T00:00:00Z",
+  "last_full_update": "2026-12-08T00:00:00Z",
   "sources": [
     {
       "id": "claude-code-readme",
@@ -21,10 +21,10 @@
       "local_path": "claude-code/CHANGELOG.md",
       "source_url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
       "source_type": "github-raw",
-      "last_fetched": "2026-12-07T00:00:00Z",
+      "last_fetched": "2026-12-08T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.95,
-      "sha256": "80de174fd57ef5ec19937e8ea0ef5e93bc8f9a4e6b37e7bc55898427f55195a1"
+      "sha256": "803c60ef4025b13c0a13202cad6f1d57ad5e9ca589a3f342ea049b99bcc13fac"
     },
     {
       "id": "claude-code-features",
@@ -251,10 +251,10 @@
       "local_path": "release-notes/platform.md",
       "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-07T00:00:00Z",
+      "last_fetched": "2026-12-08T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "b9fba390d4c30674505514ea5b83fb2654065d50d2926a002c4bc675f19e9efa"
+      "sha256": "d55daa07cffc0be5a990d6cd701d89646310972e56e967c2f8ad87ee07405200"
     },
     {
       "id": "release-notes-api",
@@ -263,10 +263,10 @@
       "local_path": "release-notes/api.md",
       "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-07T00:00:00Z",
+      "last_fetched": "2026-12-08T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "af93945ebe4e70a45f11292cb5775be0e05862425c827764a5fd9d65bcb0d063"
+      "sha256": "cd95fde7b4fe5b5e404aaa52cb712ef4f850d3e3b93877e40808ffbdbc521a49"
     },
     {
       "id": "release-notes-help-center",
@@ -275,10 +275,10 @@
       "local_path": "release-notes/help-center.md",
       "source_url": "https://claude.com/changelog",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-07T00:00:00Z",
+      "last_fetched": "2026-12-08T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "8bc7f20125f30b5d06389c99fb52fdb1093e9c65681dae7e5fba999b0b38d798"
+      "sha256": "b26883d04ba5508411d7eb39cd001fe82949fe13fda43a81198dcb4a83c53826"
     },
     {
       "id": "api-overview",
@@ -986,10 +986,10 @@
       "local_path": "claude-code/scheduled-tasks.md",
       "source_url": "https://code.claude.com/docs/en/scheduled-tasks",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-07T00:00:00Z",
+      "last_fetched": "2026-12-08T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "2b2408f635192fc9dfc2c33a8ad0f3fbdf21765eac7a2d34f47d7c3963b8e6ff"
+      "sha256": "9abdae283cf947af7819272a7e2217532d19b0c18b16f3d66d03ff670dd53f3d"
     },
     {
       "id": "claude-code-context-engineering",
@@ -3019,11 +3019,35 @@
       "review_status": "auto",
       "confidence": 0.85,
       "sha256": "b50a187dac5df09cba6a3993124a61c52c0227276e8412658b2fa97f1316a97f"
+    },
+    {
+      "id": "research-new-dwarf-planet-hidden-in-public-data",
+      "name": "Using Claude to find a new dwarf planet candidate in public telescope data",
+      "category": "research",
+      "local_path": "research/new-dwarf-planet-hidden-in-public-data.md",
+      "source_url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+      "source_type": "web-extracted",
+      "last_fetched": "2026-12-08T00:00:00Z",
+      "review_status": "auto",
+      "confidence": 0.85,
+      "sha256": "ff78e7159f7853bbfeccd8d861259943b27aef81dc2506e891f8c6aa04cb4f76"
+    },
+    {
+      "id": "research-social-science-rct",
+      "name": "Can coding agents accelerate social science?",
+      "category": "research",
+      "local_path": "research/social-science-rct.md",
+      "source_url": "https://www.anthropic.com/research/social-science-rct",
+      "source_type": "web-extracted",
+      "last_fetched": "2026-12-08T00:00:00Z",
+      "review_status": "auto",
+      "confidence": 0.85,
+      "sha256": "77b40dd41c01f5654d34951145ed2b71707e15678528df7a2c013284ffe81713"
     }
   ],
-  "last_discovery_run": "2026-12-07T00:00:00Z",
+  "last_discovery_run": "2026-12-08T00:00:00Z",
   "metadata": {
-    "last_full_update": "2026-12-07T00:00:00Z",
-    "last_discovery_run": "2026-12-07T00:00:00Z"
+    "last_full_update": "2026-12-08T00:00:00Z",
+    "last_discovery_run": "2026-12-08T00:00:00Z"
   }
 }
