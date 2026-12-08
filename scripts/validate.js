@@ -182,6 +182,24 @@ function validateSchema(manifest) {
         );
       }
       paths.add(source.local_path);
+
+      // Path-containment guard: local_path must stay inside ROOT. The update
+      // pipeline does `path.join(ROOT, local_path)` and WRITES there, so a
+      // value that is absolute or escapes with `..` would let a manifest entry
+      // fetch-and-write outside the repo. (Mirrors the SDKs' Nov-2026 fix that
+      // rejects path parameters like ".;x" / "..;x" — same injection class.)
+      const lp = source.local_path;
+      const resolved = path.resolve(ROOT, lp);
+      const rootPrefix = ROOT.endsWith(path.sep) ? ROOT : ROOT + path.sep;
+      if (
+        path.isAbsolute(lp) ||
+        lp.split(/[\\/]/).includes("..") ||
+        !resolved.startsWith(rootPrefix)
+      ) {
+        error(
+          `${prefix} (${label}) unsafe local_path escapes repo root: ${lp}`,
+        );
+      }
     }
 
     if (!source.source_url) error(`${prefix} (${label}) missing source_url`);
@@ -551,6 +569,37 @@ function validateIntegrity(manifest) {
     if (activeIds.length > 0 && lineupGaps === 0) {
       ok(`Model lineup consistent across lineup files (${activeIds.length} active IDs)`);
     }
+
+    // Model-lifecycle staleness: a retirement date that has passed.
+    // The lineup check above only asserts Active IDs appear in the overviews;
+    // it cannot see a status that has gone stale because a date rolled past
+    // (see tasks/lessons.md: the cascade also fires on Deprecated -> Retired
+    // and Active -> Deprecated transitions, not just new-model additions —
+    // caught manually on 2026-12-06 for claude-sonnet-4-5). A row whose
+    // "Tentative Retirement Date" is a concrete date (not "Not sooner than
+    // ...", "To be announced", or "N/A") that is now in the past, yet whose
+    // state is not Retired, means the mirror is behind the live page.
+    const today = new Date();
+    let lifecycleStale = 0;
+    for (const line of dep.split("\n")) {
+      const m = line.match(
+        /^\|\s*`?(claude-[a-z0-9.-]+)`?\s*\|\s*([A-Za-z]+)\s*\|[^|]*\|\s*([^|]+?)\s*\|/,
+      );
+      if (!m) continue;
+      const [, id, state, retire] = m;
+      if (/not sooner than|to be announced|n\/a/i.test(retire)) continue;
+      const d = new Date(retire.trim());
+      if (isNaN(d.getTime())) continue;
+      if (d < today && !/retired/i.test(state)) {
+        warn(
+          `Model lifecycle stale: ${id} shows retirement ${retire.trim()} (past) but state is "${state}", not Retired — re-check live model-deprecations`,
+        );
+        lifecycleStale++;
+      }
+    }
+    if (activeIds.length > 0 && lifecycleStale === 0) {
+      ok("No model-deprecation rows past their retirement date");
+    }
   }
 
   // github-repos index self-consistency.
@@ -575,6 +624,25 @@ function validateIntegrity(manifest) {
         ok(`github-repos index total consistent with table (${rowCount} repos)`);
       }
     }
+  }
+
+  // Relocated-URL lint (added 2026-11-16).
+  // anthropic.com moved its engineering blog from /engineering/<slug> to
+  // /research/<slug>; every old URL now 308-redirects. Tracked source_urls
+  // should point at the canonical location so discovery URL-diffing doesn't
+  // treat a moved post as "new" (or miss it). Warn on any /engineering/ URL.
+  const relocated = manifest.sources.filter((s) =>
+    /^https?:\/\/(www\.)?anthropic\.com\/engineering\//.test(s.source_url || ""),
+  );
+  if (relocated.length > 0) {
+    warn(
+      `${relocated.length} source_url(s) use relocated anthropic.com/engineering/ paths (now 308 → /research/): ${relocated
+        .map((s) => s.id)
+        .slice(0, 5)
+        .join(", ")}${relocated.length > 5 ? ", ..." : ""}`,
+    );
+  } else {
+    ok("No source_urls on relocated anthropic.com/engineering/ paths");
   }
 }
 

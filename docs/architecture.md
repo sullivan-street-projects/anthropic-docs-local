@@ -1,18 +1,18 @@
 ---
 title: "Architecture Overview"
-generated_at: "2026-12-07T21:32:34.751Z"
+generated_at: "2026-12-08T16:42:12.658Z"
 generator: "scripts/generate-architecture.js"
 ---
 
 # Anthropic Docs Local - Architecture
 
-> Auto-generated from manifest.json on 2026-12-07
+> Auto-generated from manifest.json on 2026-12-08
 
 ## Overview
 
 | Metric | Value |
 |--------|-------|
-| Total Sources | 205 |
+| Total Sources | 231 |
 | Research Papers | 14 |
 | Categories | 12 |
 | Schema Version | 1.0.0 |
@@ -25,7 +25,7 @@ generator: "scripts/generate-architecture.js"
 |------|-------|-------------|
 | github-raw | 8 | Direct fetch from GitHub raw URLs |
 | github-api | 1 | GitHub API endpoint parsing |
-| web-extracted | 185 | WebFetch with content extraction |
+| web-extracted | 211 | WebFetch with content extraction |
 | manual | 9 | Agent-synthesized from internal docs |
 | arxiv-pdfs | 2 | Downloaded PDF papers |
 
@@ -33,7 +33,7 @@ generator: "scripts/generate-architecture.js"
 
 | Status | Count | Description |
 |--------|-------|-------------|
-| auto | 175 | High-confidence sources, auto-trusted |
+| auto | 202 | High-confidence sources, auto-trusted |
 | needs-review | 0 | Should be periodically human-verified |
 | human-verified | 0 | Recently verified by human |
 
@@ -46,7 +46,6 @@ generator: "scripts/generate-architecture.js"
 | [Agent SDK README](../agent-sdk/README.md) | manual | 0.85 |
 | [Agent SDK Quickstart](../agent-sdk/quickstart.md) | manual | 0.85 |
 | [Agent SDK Examples](../agent-sdk/examples.md) | manual | 0.85 |
-| [Agent SDK - TypeScript v2 Preview](../agent-sdk/typescript-v2-preview.md) | web-extracted | 0.7 |
 
 ### api
 
@@ -129,6 +128,10 @@ generator: "scripts/generate-architecture.js"
 | [An Update on Recent Claude Code Quality Reports](../engineering/april-23-postmortem.md) | web-extracted | 0.85 |
 | [Raising the bar on SWE-bench Verified with Claude 3.5 Sonnet](../engineering/swe-bench-sonnet.md) | web-extracted | 0.85 |
 | [Redesigning source control at Anthropic](../engineering/redesigning-source-control.md) | web-extracted | 0.85 |
+| [Building strong safety evaluations](../engineering/building-strong-safety-evaluations.md) | web-extracted | 0.85 |
+| [The components of agent memory](../engineering/components-of-agent-memory.md) | web-extracted | 0.85 |
+| [Confidential Inference via Trusted Virtual Machines](../engineering/confidential-inference-trusted-vms.md) | web-extracted | 0.85 |
+| [Migrating our Messages API to Rust](../engineering/migrating-api-to-rust.md) | web-extracted | 0.85 |
 
 ### github-repos
 
@@ -156,6 +159,7 @@ generator: "scripts/generate-architecture.js"
 | [Claude Opus 5.5](../models/claude-opus-5-5.md) | web-extracted | 0.85 |
 | [Claude Haiku 5.5](../models/claude-haiku-5-5.md) | web-extracted | 0.85 |
 | [Claude Sonnet 5.5](../models/claude-sonnet-5-5.md) | web-extracted | 0.85 |
+| [Claude Fable 5.2 and Claude Mythos 5.2](../models/claude-fable-5-2-mythos-5-2.md) | web-extracted | 0.85 |
 
 ### news
 
@@ -212,6 +216,14 @@ generator: "scripts/generate-architecture.js"
 | [Open call for guest investigators in the life sciences](../news/open-call-guest-investigators-life-sciences.md) | web-extracted | 0.85 |
 | [Physicist Christopher Stubbs joins Anthropic's Long-Term Benefit Trust](../news/christopher-stubbs-joins-long-term-benefit-trust.md) | web-extracted | 0.85 |
 | [Investing in the public benefit](../news/public-benefit-fund.md) | web-extracted | 0.85 |
+| [Anthropic launches roadshow for proposed initial public offering](../news/roadshow-launch.md) | web-extracted | 0.85 |
+| [Anthropic files S-1 with the SEC for proposed initial public offering](../news/s1-sec.md) | web-extracted | 0.85 |
+| [AI for Science expands to foundations and research institutions](../news/ai-for-science-expands-foundations-research-institutions.md) | web-extracted | 0.85 |
+| [Anthropic prices initial public offering](../news/anthropic-prices-initial-public-offering.md) | web-extracted | 0.85 |
+| [Anthropic announces closing of IPO and concurrent private placement](../news/ipo-close.md) | web-extracted | 0.85 |
+| [Expanding our partnership with GSA](../news/expanding-partnership-gsa.md) | web-extracted | 0.85 |
+| [Joint statement on transition to post-quantum cryptography](../news/joint-statement-post-quantum-cryptography.md) | web-extracted | 0.85 |
+| [Joint statement from Anthropic and OpenAI on recent advances in cryptography](../news/joint-statement-cryptography.md) | web-extracted | 0.85 |
 
 ### release-notes
 
@@ -283,6 +295,20 @@ generator: "scripts/generate-architecture.js"
 | [Working at the frontier shapes expectations for the future](../research/expectations-for-the-future.md) | web-extracted | 0.85 |
 | [An alignment assessment of the UK AISI cybertesting incident](../research/alignment-assessment-ukaisi.md) | web-extracted | 0.85 |
 | [How Claude designed protein binders against scorpion neurotoxins](../research/claude-scorpion-toxin-binder-design.md) | web-extracted | 0.85 |
+| [Progress on provable inference for large language models](../research/provable-inference.md) | web-extracted | 0.85 |
+| [Early progress on accelerating drug development with Claude](../research/early-progress-drug-development.md) | web-extracted | 0.85 |
+| [How AI agents shape experts' judgment calls](../research/agents-judgment-calls.md) | web-extracted | 0.85 |
+| [Claude can design electronic prototypes from start to finish](../research/claude-electronics-design.md) | web-extracted | 0.85 |
+| [Teaching AI to build scientific models](../research/teaching-ai-to-build-scientific-models.md) | web-extracted | 0.85 |
+| [AI for scientific discovery: How researchers use Claude](../research/how-researchers-use-claude.md) | web-extracted | 0.85 |
+| [Investigating vault particles with Claude](../research/investigating-vault-particles-with-claude.md) | web-extracted | 0.85 |
+| [Project EVE: Claude plays MMORPGs](../research/project-eve-claude-plays-mmorpgs.md) | web-extracted | 0.85 |
+| [Claude solves two open problems in the physics of black holes](../research/claude-black-hole-physics.md) | web-extracted | 0.85 |
+| [Measuring model capabilities for pacing the frontier](../research/measuring-capabilities-pacing-frontier.md) | web-extracted | 0.85 |
+| [Updating our coordinated vulnerability disclosure policy timelines](../research/coordinated-vulnerability-disclosure-timelines.md) | web-extracted | 0.85 |
+| [Wellbeing and AI use: a study of 2,000 Claude users](../research/wellbeing-ai-use.md) | web-extracted | 0.85 |
+| [Working with AI](../research/working-with-ai.md) | web-extracted | 0.85 |
+| [Looking back on the 2026 midterms](../research/2026-midterms.md) | web-extracted | 0.85 |
 
 ### sdks
 
@@ -321,8 +347,7 @@ anthropic-docs-local/
 ├── agent-sdk/
 │   ├── README.md
 │   ├── quickstart.md
-│   ├── examples.md
-│   └── typescript-v2-preview.md
+│   └── examples.md
 ├── api/
 │   ├── overview.md
 │   ├── messages-api.md
@@ -388,7 +413,11 @@ anthropic-docs-local/
 │   ├── how-we-contain-claude.md
 │   ├── april-23-postmortem.md
 │   ├── swe-bench-sonnet.md
-│   └── redesigning-source-control.md
+│   ├── redesigning-source-control.md
+│   ├── building-strong-safety-evaluations.md
+│   ├── components-of-agent-memory.md
+│   ├── confidential-inference-trusted-vms.md
+│   └── migrating-api-to-rust.md
 ├── github-repos/
 │   └── index.md
 ├── models/
@@ -407,7 +436,8 @@ anthropic-docs-local/
 │   ├── claude-fable-5-1-mythos-5-1.md
 │   ├── claude-opus-5-5.md
 │   ├── claude-haiku-5-5.md
-│   └── claude-sonnet-5-5.md
+│   ├── claude-sonnet-5-5.md
+│   └── claude-fable-5-2-mythos-5-2.md
 ├── news/
 │   ├── claude-code-security.md
 │   ├── detecting-distillation-attacks.md
@@ -459,7 +489,15 @@ anthropic-docs-local/
 │   ├── donating-agent-skills-to-the-agentic-ai-foundation.md
 │   ├── open-call-guest-investigators-life-sciences.md
 │   ├── christopher-stubbs-joins-long-term-benefit-trust.md
-│   └── public-benefit-fund.md
+│   ├── public-benefit-fund.md
+│   ├── roadshow-launch.md
+│   ├── s1-sec.md
+│   ├── ai-for-science-expands-foundations-research-institutions.md
+│   ├── anthropic-prices-initial-public-offering.md
+│   ├── ipo-close.md
+│   ├── expanding-partnership-gsa.md
+│   ├── joint-statement-post-quantum-cryptography.md
+│   └── joint-statement-cryptography.md
 ├── release-notes/
 │   ├── platform.md
 │   ├── api.md
@@ -522,7 +560,21 @@ anthropic-docs-local/
 │   ├── employment-at-anthropic.md
 │   ├── expectations-for-the-future.md
 │   ├── alignment-assessment-ukaisi.md
-│   └── claude-scorpion-toxin-binder-design.md
+│   ├── claude-scorpion-toxin-binder-design.md
+│   ├── provable-inference.md
+│   ├── early-progress-drug-development.md
+│   ├── agents-judgment-calls.md
+│   ├── claude-electronics-design.md
+│   ├── teaching-ai-to-build-scientific-models.md
+│   ├── how-researchers-use-claude.md
+│   ├── investigating-vault-particles-with-claude.md
+│   ├── project-eve-claude-plays-mmorpgs.md
+│   ├── claude-black-hole-physics.md
+│   ├── measuring-capabilities-pacing-frontier.md
+│   ├── coordinated-vulnerability-disclosure-timelines.md
+│   ├── wellbeing-ai-use.md
+│   ├── working-with-ai.md
+│   └── 2026-midterms.md
 ├── sdks/
 │   ├── README.md
 │   ├── CHANGELOG.md
