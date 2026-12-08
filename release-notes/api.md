@@ -2,7 +2,7 @@
 title: "API Release Notes"
 source_url: "https://platform.claude.com/docs/en/release-notes/overview"
 source_type: "web-extracted"
-fetched_at: "2026-12-07T00:00:00Z"
+fetched_at: "2026-12-08T00:00:00Z"
 category: "release-notes"
 ---
 
@@ -12,6 +12,13 @@ Updates to the Claude Platform, including the Claude API, client SDKs, and the C
 
 > For release notes on Claude Apps, see the [Release notes for Claude Apps in the Claude Help Center](https://support.claude.com/en/articles/12138966-release-notes).
 > For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) in the `claude-code` repository.
+
+### December 8, 2026
+
+- [Centralized Management](https://support.claude.com/en/articles/18232924-get-started-with-centralized-management) is out of beta. Once your parent organization is enrolled and includes a Claude Enterprise organization, you can create Admin API keys at admin.claude.com that work across all its organizations. New Admin API keys from claude.ai and the Claude Console cover one organization. Existing keys keep their access. See [Keys under Centralized Management](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#keys-under-centralized-management).
+- Compliance API keys restricted to one organization can read more of the [Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed). They return sign-ins, sign-outs, and changes to the parent organization’s security settings. The change reaches parent organizations gradually. Keys for the parent organization return the same activities as before. A page can hold fewer than `limit` activities, so keep paging until `has_more` is `false`. See [Activities copied to each organization](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed#activities-copied-to-each-organization).
+- We’ve launched [workload authorization grants](https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants) in beta for Claude Managed Agents on the Claude API, as part of agent identity. An agent can call an OAuth-protected MCP server as itself, with no secret for you to store. To use them, [request access](https://claude.com/form/workload-authorization-grants).
+
 
 ### December 4, 2026
 

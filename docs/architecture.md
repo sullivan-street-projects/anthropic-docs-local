@@ -1,6 +1,6 @@
 ---
 title: "Architecture Overview"
-generated_at: "2026-12-08T19:39:40.834Z"
+generated_at: "2026-12-08T19:46:59.813Z"
 generator: "scripts/generate-architecture.js"
 ---
 
@@ -12,12 +12,12 @@ generator: "scripts/generate-architecture.js"
 
 | Metric | Value |
 |--------|-------|
-| Total Sources | 245 |
+| Total Sources | 247 |
 | Research Papers | 14 |
 | Categories | 12 |
 | Schema Version | 1.0.0 |
-| Last Full Update | 2026-12-07T00:00:00Z |
-| Last Discovery Run | 2026-12-07T00:00:00Z |
+| Last Full Update | 2026-12-08T00:00:00Z |
+| Last Discovery Run | 2026-12-08T00:00:00Z |
 
 ## Source Types Distribution
 
@@ -25,7 +25,7 @@ generator: "scripts/generate-architecture.js"
 |------|-------|-------------|
 | github-raw | 8 | Direct fetch from GitHub raw URLs |
 | github-api | 1 | GitHub API endpoint parsing |
-| web-extracted | 225 | WebFetch with content extraction |
+| web-extracted | 227 | WebFetch with content extraction |
 | manual | 9 | Agent-synthesized from internal docs |
 | arxiv-pdfs | 2 | Downloaded PDF papers |
 
@@ -33,7 +33,7 @@ generator: "scripts/generate-architecture.js"
 
 | Status | Count | Description |
 |--------|-------|-------------|
-| auto | 216 | High-confidence sources, auto-trusted |
+| auto | 218 | High-confidence sources, auto-trusted |
 | needs-review | 0 | Should be periodically human-verified |
 | human-verified | 0 | Recently verified by human |
 
@@ -323,6 +323,8 @@ generator: "scripts/generate-architecture.js"
 | [An off switch for dual-use knowledge in AI models](../research/off-switch-dual-use.md) | web-extracted | 0.85 |
 | [Reverse engineering Claude s CVE-2026-2796 exploit](../research/exploit.md) | web-extracted | 0.85 |
 | [Scenarios for our Economic Future (Econ Scenario Explorer)](../research/econ-scenarios.md) | web-extracted | 0.85 |
+| [Using Claude to find a new dwarf planet candidate in public telescope data](../research/new-dwarf-planet-hidden-in-public-data.md) | web-extracted | 0.85 |
+| [Can coding agents accelerate social science?](../research/social-science-rct.md) | web-extracted | 0.85 |
 
 ### sdks
 
@@ -602,7 +604,9 @@ anthropic-docs-local/
 │   ├── glasswing-initial-update.md
 │   ├── off-switch-dual-use.md
 │   ├── exploit.md
-│   └── econ-scenarios.md
+│   ├── econ-scenarios.md
+│   ├── new-dwarf-planet-hidden-in-public-data.md
+│   └── social-science-rct.md
 ├── sdks/
 │   ├── README.md
 │   ├── CHANGELOG.md

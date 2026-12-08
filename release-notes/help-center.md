@@ -2,7 +2,7 @@
 title: "Help Center Release Notes"
 source_url: "https://claude.com/changelog"
 source_type: "web-extracted"
-fetched_at: "2026-12-07T00:00:00Z"
+fetched_at: "2026-12-08T00:00:00Z"
 category: "release-notes"
 ---
 
@@ -14,9 +14,13 @@ Updates to Claude consumer and business applications.
 
 ---
 
-> Note: the live Help Center page is now a changelog list. Entries from November 10 to December 5, 2026 below come from its first page and the changelog RSS feed (titles only where no summary was available); entries between October 22 and November 9, 2026 were not retrievable from the first page or feed.
+> Note: the live Help Center page is now a changelog list. Entries from November 10 to December 7, 2026 below come from its first page and the changelog RSS feed (titles only where no summary was available); entries between October 22 and November 9, 2026 were not retrievable from the first page or feed.
 
 ## December 2026
+
+### December 7, 2026
+
+- Claude Tag now supports read-only GitHub access: Admins on Team and Enterprise plans can now let people in Slack ask Claude about a GitHub repository without letting Claude change it.
 
 ### December 4, 2026
 
