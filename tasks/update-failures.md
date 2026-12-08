@@ -232,3 +232,9 @@ Track source-specific failures with resolutions. Review at session start to avoi
 - **Error**: Partial WebFetch extraction from 2026-09-13 (Surveillance Operations onward missing); flagged by the validator every cycle since.
 - **Resolution**: `curl -sL` the page HTML (1.3 MB, all seven harm areas are in the static HTML behind tabs), converted with `pandoc -f html -t gfm-raw_html --wrap=none`, stripped decorative data-URI icons and nav links. File went from 204 to 3,094 lines; sha256 recomputed from disk.
 - **Prevention**: For a long anthropic.com report, curl + pandoc gives the full text; WebFetch summarises and cuts off. See lessons.md.
+
+### 2026-12-08 - github-repos-index not refreshed (scoped session)
+
+- **Error**: `api.github.com/orgs/anthropics/repos` returned 403 (cloud session scoped to this repository).
+- **Resolution**: Index left at its 2026-12-07 contents and timestamp; not bumped.
+- **Prevention**: Known limit (see lessons.md, 2026-11-16). Refresh the index from a local or unscoped session.

@@ -300,6 +300,8 @@ Phase 0: Plan (always runs)
 
 **Fix (MEDIUM effort):** Add `scripts/fetch-docs-md.js` that, for every docs-site source, curls the `.md` URL to a scratch dir and prints a per-source size ratio and heading diff versus the local file, so agents only open pages that actually changed.
 
+**Update 2026-12-08 (partly done):** `scripts/upstream-check.js` now hashes each docs-site source's live `.md` (index header removed) and compares it with `upstream_sha256` in the manifest, printing CHANGED / UNCHANGED / NO-BASELINE. `--record <id>...` stores a baseline after a file is verified. Baselines exist for 9 sources; the rest fill in as each curated file is verified. Still open: the per-source heading diff for CHANGED pages.
+
 ---
 
 ## Implementation Plan

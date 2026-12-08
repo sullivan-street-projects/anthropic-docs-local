@@ -1,28 +1,45 @@
-# Weekly Update Summary - 2026-12-07
+# Weekly Update Summary - 2026-12-08
 
-First refresh in 43 days (last run 2026-10-25).
+One day after the 2026-12-07 catch-up, so this is a small delta. No new models, and no SDK changes.
 
 ## What Changed
 
-**Model launch cascade (Fable 5.2 / Mythos 5.2, Nov 9)**
-- `models/overview.md`, `api/models-overview.md`, `models/deprecations.md` - Fable 5.2 ($8/$40) is the top current model; Fable 5.1 moved to legacy; Sonnet 4.5 retired (Nov 30); Opus 4.5 deprecated (retires Jan 22, 2027); `temperature`/`top_p`/`top_k` removed in API version 2026-10-21.
+**claude-code**
+- `claude-code/CHANGELOG.md`: content refresh, v2.1.337 → **v2.1.339** (one new release, ~125 lines)
+- `claude-code/scheduled-tasks.md`: content refresh. It is now mirrored verbatim from the page's `.md` endpoint (links restored). The wording changed, but the limits are the same.
 
-**SDKs (github-raw)** - Python 2.4.0 to 2.18.0, TypeScript 1.4.0 to 1.18.0 (CHANGELOG + README); `claude-code/CHANGELOG.md` to v2.1.337; cookbooks, skills and claude-code READMEs.
+**release-notes**
+- `release-notes/platform.md`, `release-notes/api.md`: new Dec 8 entry
+- `release-notes/help-center.md`: new Dec 7 entry
 
-**Release notes** - platform + api: Oct 23 to Dec 4 entries (Terraform provider, Managed Agents on Bedrock, file checks for inference hooks, fast mode removed for Opus 4.8). Help Center is now a JS changelog: Nov 10 to Dec 4 entries added; Oct 22 to Nov 9 not retrievable.
+**research** (new content)
+- `research/social-science-rct.md`: "Can coding agents accelerate social science?" (Dec 7, Anthropic Institute working paper)
+- `research/new-dwarf-planet-hidden-in-public-data.md`: Claude found a dwarf planet candidate in public telescope archives (Dec 8)
 
-**Claude Code docs** - hooks (34 events, PreSkillShellCommand, onFailure, exit-code matrix), MCP (+ credentials best practice), features, plugins (live page split), scheduled tasks (30-day expiry), Agent SDK README/quickstart, CLI flags in the loop-scheduling doc.
+**Checked, no change**: SDK CHANGELOGs and READMEs (Python, TypeScript), skills, cookbooks, the Claude Code README, the model lineup and deprecation tables (16 active IDs, same as the live pages), and the hook event list. The pages for plugin-evals, skills, what's-new and the prompt-engineering overview were also unchanged.
 
-**API docs** - messages, overview, errors, streaming, tool-use, vision, memory-tool, web-search-tool, adaptive/extended thinking, effort, compaction, context-windows, migration guide (now an index), other SDKs (Terraform provider, latest versions).
+**Not refreshed**: `github-repos/index.md`, because this cloud session can't reach the GitHub org API (403). The arXiv index is unchanged because no new paper by Anthropic authors could be verified.
 
-**GitHub index** - 116 to 120 repos.
+## So What - Why It Matters
 
-**New tracked sources (4)** - `claude-code/plugin-evals.md`, `skills/claude-code-skills.md`, `claude-code/whats-new.md`, `api/prompt-engineering-overview.md`.
+- **Auto mode's built-in safety check is ending** (Claude Code 2.1.339). Sessions that connect to Anthropic directly or through a gateway now get a warning. They won't get the server-side check that replaces it. Hooks that **edit tool input** will behave differently after the switch.
+- **Breaking changes for the self-hosted runner** (2.1.339):
+  - `--trust-workspace false` now needs allow rules, folders, sandbox hosts and the model in the host's `settings.json` before you update.
+  - Config mounted read-only from a Kubernetes ConfigMap or Secret is now read differently.
+  - Wrapper scripts must pass `SESSION_INGRESS_URL`, `CLAUDE_RUNNER_API_BASE_URL` and `CLAUDE_CODE_RUNNER_FORWARDER_ORIGIN`.
+- **Remote Control** now asks in the terminal before it turns on by default. `disableRemoteControl` is also read differently: to get Remote Control back where it is now off, remove `disableRemoteControl: true` from your settings.
+- **Linux/macOS binaries are compiled ahead of time.** They ignore `BUN_OPTIONS` and need a stack limit of at least 540 KB. On Linux they may fail to start with `vm.overcommit_memory=2` or a low `ulimit -d`.
+- **HTTP hooks behind a proxy with the Bash sandbox** now need each hook's host listed in `sandbox.network.allowedDomains`.
+- **Recurring scheduled tasks** no longer skip a run after a resume or restart. This fix matters for unattended loops.
+- **Platform, Dec 8**:
+  - Centralized Management is out of beta. Admin API keys created at admin.claude.com work across all organizations under the parent.
+  - Compliance API keys scoped to one organization can read more of the Activity Feed. Keep paging until `has_more` is false, because a page can hold fewer than `limit` items.
+  - Workload authorization grants are in beta for Managed Agents. An agent can call an OAuth-protected MCP server as itself.
+- **Claude Tag** (Dec 7): Team and Enterprise admins can now give it read-only GitHub access.
 
-**Not changed** - ~150 web-extracted news/research/engineering snapshots, model announcement pages, x.com threads, both PDFs, both arXiv entries; `agent-sdk/typescript-v2-preview.md` (source 404 since March; removal awaits owner confirmation).
+## Action Items
 
-## Open Items
-
-- Untracked new first-party posts (list in `tasks/discovery-log.md`), incl. the Fable 5.2 launch page.
-- Per-model docs pages (`/docs/en/models/<model>/...`) and the split thinking/compaction/plugins pages are not mirrored; affected local files say so.
-- `validate.js`: 0 errors, 205/205 hashes verified.
+- If you run Claude Code through a **gateway or a direct API connection with auto mode**, check any hooks that rewrite tool input before the safety-check change lands.
+- If you use the **self-hosted runner**, apply the three breaking config changes above *before* updating to 2.1.339.
+- If any settings file has `disableRemoteControl: true`, review it, because that setting is now read differently.
+- Repo process: before re-checking curated docs-site files, run the new `node scripts/upstream-check.js`. It lists only the pages that changed upstream since they were last verified. Baselines exist for 9 sources so far.
