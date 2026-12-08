@@ -68,7 +68,7 @@ The refresh runs without the owner. Do not push to `master` (the git guard refus
 4. If the merge conflicts or the validator errors, `master` is untouched and an issue labelled `weekly-refresh-failed` is filed.
 5. A second cloud task, `anthropic-docs-weekly-review`, runs Wednesdays 9:00 AM America/New_York. It is read-only: it checks that the refresh landed, spot-checks changed files against their live sources, and files an issue labelled `weekly-review` only when it finds a problem.
 
-Only a `claude/**` branch whose new commits include that exact subject is merged automatically. Any other change still goes through a pull request that the owner merges.
+Only a `claude/**` branch that itself carries a commit with that exact subject from the last 3 days is merged automatically; later pushes to the same branch (meta-synthesis, summary) merge the same way. The merged result must pass both its own validator and master's copy. Any other change still goes through a pull request that the owner merges.
 
 ### Source Types
 

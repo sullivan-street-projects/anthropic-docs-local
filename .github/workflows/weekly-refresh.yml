@@ -1,8 +1,9 @@
 # weekly-refresh — merges an unattended weekly refresh into master without the owner.
 #
 # A scheduled run pushes its work to a `claude/**` branch. If that branch carries a commit
-# whose subject starts with "Update: all - Weekly refresh", this workflow merges it with the
-# current master, runs the validator on the result, and pushes the merge to master. Anything
+# whose subject starts with "Update: all - Weekly refresh" (made on that branch in the last
+# 3 days), this workflow merges it with the current master, runs the validator on the result
+# (both the merged validator and master's own copy), and pushes the merge to master. Anything
 # that fails (merge conflict, validator error, push refused) files or updates one issue
 # labelled `weekly-refresh-failed`, and master is left untouched.
 #
@@ -36,9 +37,14 @@ jobs:
           SHA: ${{ github.sha }}
         run: |
           git fetch --quiet origin "$SHA"
+          # Merge when the branch has commits master lacks AND the branch's own line of
+          # history (first-parent, so not commits it merely inherited from master) holds a
+          # refresh commit from the last 3 days. A run pushes several times: the refresh,
+          # then follow-ups (meta-synthesis, summary). The follow-ups must merge too, and
+          # by then the refresh commit itself is already in master.
           refresh=false
-          if ! git merge-base --is-ancestor "$SHA" HEAD; then
-            if git log --format=%s "HEAD..$SHA" | grep -q '^Update: all - Weekly refresh'; then
+          if [ "$(git rev-list --count "HEAD..$SHA")" -gt 0 ]; then
+            if git log --first-parent --since='3 days ago' --format=%s "$SHA" | grep -q '^Update: all - Weekly refresh'; then
               refresh=true
             fi
           fi
@@ -55,8 +61,14 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - if: steps.detect.outputs.refresh == 'true'
+      - name: Validate with the merged validator
+        if: steps.detect.outputs.refresh == 'true'
         run: node scripts/validate.js
+      - name: Validate with master's validator, so a run cannot pass by weakening its own check
+        if: steps.detect.outputs.refresh == 'true'
+        run: |
+          git show origin/master:scripts/validate.js > scripts/.validate.master.js
+          node scripts/.validate.master.js
 
   merge:
     needs: validate
