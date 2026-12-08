@@ -1,0 +1,22 @@
+# validate — the repo's gates on every push and pull request. One job per gate line in
+# .claude/currency.conf, so a red job names the gate that failed. Workflow name `validate`
+# is what ci-alarm.yml watches.
+name: validate
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/validate.js
