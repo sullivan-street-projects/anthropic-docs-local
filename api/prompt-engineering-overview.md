@@ -2,7 +2,7 @@
 title: "Prompt Engineering Overview"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"
 source_type: "web-extracted"
-fetched_at: "2026-12-07T00:00:00Z"
+fetched_at: "2026-12-15T00:00:00Z"
 category: "api"
 ---
 

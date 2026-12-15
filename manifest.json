@@ -45,10 +45,10 @@
       "local_path": "claude-code/hooks.md",
       "source_url": "https://code.claude.com/docs/en/hooks",
       "source_type": "manual",
-      "last_fetched": "2026-12-07T00:00:00Z",
+      "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "99871fa037e55b9421ff99578a7f099fe1c6263d296a1f27f4c4160353971fbd"
+      "sha256": "b0740facb1c9b1cad39884e090d45e8ae7840cef4551c151056e8b972dd4c794"
     },
     {
       "id": "claude-code-mcp",
@@ -177,10 +177,10 @@
       "local_path": "sdks/other/overview.md",
       "source_url": "https://platform.claude.com/docs/en/api/client-sdks",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-07T00:00:00Z",
+      "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "d90448524bba53ad094f2436853849f3795f4aa6e179487c058e5599ae8e9982"
+      "sha256": "3f0acb0444432b50f453156866f7e041fb0a35c6e6b90122be42028c5bc38cd3"
     },
     {
       "id": "skills-readme",
@@ -301,10 +301,10 @@
       "local_path": "api/messages-api.md",
       "source_url": "https://platform.claude.com/docs/en/api/messages",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-07T00:00:00Z",
+      "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "da5bd0868374581697ad216928e61a1571fbaa601fdf25d9b1d3b42aa555db4c"
+      "sha256": "96a0c03aef3f094f1a6096cb98fb18b111f24b0ad0349e14d52bf73b2c3e379d"
     },
     {
       "id": "api-tool-use",
@@ -325,10 +325,10 @@
       "local_path": "api/vision.md",
       "source_url": "https://platform.claude.com/docs/en/build-with-claude/vision",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-07T00:00:00Z",
+      "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "f2e689b93e58199aac519cd859255453636bc541838c4bd37c9505143d659a65"
+      "sha256": "e3485fdc7fad606ddc97d05e14a592c07144e26f4440f3cd72f9a478deade970"
     },
     {
       "id": "api-streaming",
@@ -361,10 +361,10 @@
       "local_path": "models/overview.md",
       "source_url": "https://platform.claude.com/docs/en/about-claude/models/overview",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-07T00:00:00Z",
+      "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "74622e886153c621770b2445b59c4257aad4d9ebdfdc1feab61fed6e9a76cb94",
+      "sha256": "878450a5bea65c62c817c1ff29136822d36fd2bb99be824232c788977d6cb158",
       "upstream_sha256": "214e827531dd39ad805f1bc77f1134c6c60d83e887006bb38838d9edae00f60c"
     },
     {
@@ -422,10 +422,10 @@
       "local_path": "models/deprecations.md",
       "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-07T00:00:00Z",
+      "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "9cf9cab8f14e059f0842523d02fd500356664c149822a5c14f7ff41edde1226e",
+      "sha256": "26513e9d7a53fda9be71907b413f14af87c64b8f85aa93bca9d39b461bb9d3e9",
       "upstream_sha256": "6f644717bf644782c7b3cfee8666723e75545ee8ca65587e42d2c3cbf47051ce"
     },
     {
@@ -845,10 +845,10 @@
       "local_path": "api/adaptive-thinking.md",
       "source_url": "https://platform.claude.com/docs/en/docs/build-with-claude/adaptive-thinking",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-07T00:00:00Z",
+      "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "467a172357d27bf269466e4f27358a5043c5e549292cd3a8846418799fb109ea"
+      "sha256": "5ed48410995fe445079580fe2fd0ae146b07c6631ce797465481dbc9d2b46121"
     },
     {
       "id": "api-compaction",
@@ -857,10 +857,10 @@
       "local_path": "api/compaction.md",
       "source_url": "https://platform.claude.com/docs/en/docs/build-with-claude/compaction",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-07T00:00:00Z",
+      "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "8998e093f97c55e07ce300a1297af2294cf17504b97daf9a9feda7a748c4835f"
+      "sha256": "de4b4a6616d9e02238591ccc1686055dc3e10f9121da5de9d878756d0ce08b89"
     },
     {
       "id": "api-context-windows",
@@ -869,10 +869,10 @@
       "local_path": "api/context-windows.md",
       "source_url": "https://platform.claude.com/docs/en/docs/build-with-claude/context-windows",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-07T00:00:00Z",
+      "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "461f2f94ccd2ae598b82417a1ffe378707c5f52784f208dbf04037a480e79096"
+      "sha256": "47089243c42d34aa7afa7f7f48ed21523ef1682f461e05801eb342ec84bfdb86"
     },
     {
       "id": "api-models-overview",
@@ -881,10 +881,10 @@
       "local_path": "api/models-overview.md",
       "source_url": "https://platform.claude.com/docs/en/docs/about-claude/models",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-07T00:00:00Z",
+      "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "6e059a9f18464cca81c035bffdb9f434d7130a9025b7e923e024f4facebbddb6"
+      "sha256": "acd7c1e1489a8a731935bc8ac90fe138b6c8255fd00fa49610d55c0740932e40"
     },
     {
       "id": "api-migration-guide",
@@ -893,10 +893,10 @@
       "local_path": "api/migration-guide.md",
       "source_url": "https://platform.claude.com/docs/en/docs/about-claude/models/migration-guide",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-07T00:00:00Z",
+      "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "89cd3858439996cf13e7eafeee2cbde75a265caa68689530e6a7d7ad7aa2a1c8"
+      "sha256": "ff5a0c28efea99c95826ddd5c8f29b33e5ce66258ddcaed9aca2957eabc71a9b"
     },
     {
       "id": "api-extended-thinking",
@@ -905,10 +905,10 @@
       "local_path": "api/extended-thinking.md",
       "source_url": "https://platform.claude.com/docs/en/docs/build-with-claude/extended-thinking",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-07T00:00:00Z",
+      "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "d53607fee3b4a40a55fc6ec919960cc8369d0f6ab5a471be067ea88d0238368b"
+      "sha256": "f1ef17c2fb0eef8709ef1beefd0478c7f6fe21c2970461ee23da38b1c95c4024"
     },
     {
       "id": "api-effort-parameter",
@@ -917,10 +917,10 @@
       "local_path": "api/effort-parameter.md",
       "source_url": "https://platform.claude.com/docs/en/docs/build-with-claude/effort",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-07T00:00:00Z",
+      "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "4e7570bb1d448b75c45e071d2becdca1b25dee52aaaf0f0cba9e01805f478026"
+      "sha256": "64a45f2b7a8959911684abecf4a09364a7d7b93f74ae67522cf34025aa6ae8dd"
     },
     {
       "id": "api-memory-tool",
@@ -929,10 +929,10 @@
       "local_path": "api/memory-tool.md",
       "source_url": "https://platform.claude.com/docs/en/docs/agents-and-tools/tool-use/memory-tool",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-07T00:00:00Z",
+      "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "c7c5f92020e36433c1ed86a2282e2a3247cca6b42359e52aba3f3a2b6cc1ae79"
+      "sha256": "414986b212d4104be0edf181c5b75a1652763c34a5f398d3795f41ab826754b4"
     },
     {
       "id": "api-web-search-tool",
@@ -941,10 +941,10 @@
       "local_path": "api/web-search-tool.md",
       "source_url": "https://platform.claude.com/docs/en/docs/agents-and-tools/tool-use/web-search-tool",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-07T00:00:00Z",
+      "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "b7cdd0d522ad85ed1f042179c295a7e97d0b812a01770cf5463589425da81cdd"
+      "sha256": "943d732381b50be5d874569811e44f04cad32b5c4b99300ae20de1ebebd70ea8"
     },
     {
       "id": "best-practices-loop-scheduling",
@@ -2531,10 +2531,10 @@
       "local_path": "api/prompt-engineering-overview.md",
       "source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-07T00:00:00Z",
+      "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.9,
-      "sha256": "d12e016b984ecec4bc7304e7219663c3495b0d7fbc101197fbc9551ff30170e0",
+      "sha256": "bf4323f71d52af95761abb2d2dfdd23c104007c0161c8fe0d4ad31930e003f9b",
       "upstream_sha256": "02ecbe2ebe6d089527f2aaac0872aab71bddaf5d692050e4ccd64483c2a41b73"
     },
     {
