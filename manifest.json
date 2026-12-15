@@ -57,10 +57,10 @@
       "local_path": "claude-code/mcp-servers.md",
       "source_url": "https://code.claude.com/docs/en/mcp",
       "source_type": "manual",
-      "last_fetched": "2026-12-07T00:00:00Z",
+      "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "cd855030b61d9ff58e698752ca78791f6906cc831781490eb910f0f2c4f00a6d"
+      "sha256": "f8e5e8fa1c3f1e53f6fd7e9382c0941d5a29b98bd485fc4cb73c999af7fe7338"
     },
     {
       "id": "claude-code-plugins",
@@ -304,7 +304,7 @@
       "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "96a0c03aef3f094f1a6096cb98fb18b111f24b0ad0349e14d52bf73b2c3e379d"
+      "sha256": "df47faed719e722d635ade6e2b86002a782b9719216dd65ebf4917993f7bd330"
     },
     {
       "id": "api-tool-use",
@@ -1521,11 +1521,11 @@
       "local_path": "engineering/claude-code-best-practices.md",
       "source_url": "https://code.claude.com/docs/en/best-practices",
       "source_type": "web-extracted",
-      "last_fetched": "2026-08-02T00:00:00Z",
+      "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
       "notes": "Source 308-redirects to https://code.claude.com/docs/en/best-practices (maintained current version).",
-      "sha256": "ce479c90e2bc368405c01baa966635737b7e88d1743ea7f0a8ad4d0da89c1858"
+      "sha256": "03273d6a13bbe729762ebcaabbd0cba7d77d7cd60e780d6513c372d02f6f9549"
     },
     {
       "id": "equipping-agents-agent-skills",

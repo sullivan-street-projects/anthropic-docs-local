@@ -2,7 +2,7 @@
 title: "Messages API"
 source_url: "https://platform.claude.com/docs/en/api/messages"
 source_type: "web-extracted"
-fetched_at: "2026-12-07T00:00:00Z"
+fetched_at: "2026-12-15T00:00:00Z"
 category: "api"
 ---
 
@@ -73,9 +73,8 @@ The model to use for the response. Available models:
 | Claude Sonnet 4.6     | `claude-sonnet-4-6`                                                                                                     |
 | Claude Haiku 4.5      | `claude-haiku-4-5` / `claude-haiku-4-5-20251001`                                                                        |
 | Claude Opus 4.5       | `claude-opus-4-5` / `claude-opus-4-5-20251101` (deprecated; end-of-life January 22, 2027; migrate to `claude-opus-5-5`) |
-| Claude Mythos Preview | `claude-mythos-preview` (deprecated; end-of-life June 30, 2026; migrate to `claude-mythos-5`)                           |
 
-Mythos models are available through verification / trusted-access programs. The `model` field also accepts any other string.
+Mythos models are available through verification / trusted-access programs. `claude-mythos-preview` (end-of-life June 30, 2026) is no longer listed in the live `Model` enum. The `model` field also accepts any other string.
 
 ### `max_tokens` (number)
 
@@ -450,13 +449,13 @@ When `stop_reason` is `"refusal"`, the `stop_details` object provides additional
 {
   "stop_details": {
     "type": "refusal",
-    "category": "cyber|bio|frontier_llm|reasoning_extraction|general_harms",
+    "category": "cyber|bio|frontier_llm|reasoning_extraction|general_harms|cryptanalysis",
     "explanation": "..."
   }
 }
 ```
 
-`category` can also be `null`; `explanation` is human-readable, not guaranteed stable, and can be `null`. `stop_details` is `null` when `stop_reason` has no additional detail. In streaming, `stop_reason` is `null` in `message_start` and non-null afterward.
+`cryptanalysis` covers requests that could help break widely used real-world cryptography (including legacy or deprecated schemes) or solve the math problems it relies on; benign math and cybersecurity work can also trigger it. `category` can also be `null`; `explanation` is human-readable, not guaranteed stable, and can be `null`. `stop_details` is `null` when `stop_reason` has no additional detail. In streaming, `stop_reason` is `null` in `message_start` and non-null afterward.
 
 ### Response Content Block Types
 
@@ -511,12 +510,14 @@ The token counting endpoint accepts the same request-shaping parameters as the M
 
 On the Messages API, some errors carry an `error.details.error_code` in the response body (on a streaming call these apply only to rejections before the stream starts). Examples by HTTP status:
 
-- 400: `available_tools_limit_exceeded`, `claude_code_version_too_old`, `claude_code_key_creator_not_member`, `cmek_key_disabled`, `cmek_key_network_blocked`, `compaction_*` (for example `compaction_block_misplaced`, `compaction_incomplete_turn`, `compaction_signature_invalid`), `image_dimensions_too_large`, `organization_on_hold`, `organization_url_fetch_disabled`, `request_body_encoding_invalid` / `request_body_encoding_unsupported`, `thread_*` (for example `thread_already_continued`, `thread_fingerprint_mismatch`), `tool_name_conflict`, `tool_reference_unresolved`, `user_profile_required`
+- 400: `available_tools_limit_exceeded`, `claude_code_version_too_old`, `claude_code_key_creator_not_member`, `cmek_key_disabled`, `cmek_key_network_blocked`, `compaction_*` (for example `compaction_block_misplaced`, `compaction_incomplete_turn`, `compaction_signature_invalid`), `image_dimensions_too_large`, `inference_geo_required` (no `inference_geo` and no usable workspace default), `media_download_failed` / `media_processing_failed` (image or document blocks that can't be downloaded or processed; `details.paths` lists them), `organization_on_hold`, `organization_url_fetch_disabled`, `request_body_encoding_invalid` / `request_body_encoding_unsupported`, `request_json_values_limit_exceeded` (too many JSON values in the body), `thread_*` (for example `thread_already_continued`, `thread_fingerprint_mismatch`), `tool_name_conflict`, `tool_reference_unresolved`, `user_profile_required`
 - 402: `linked_organization_billing_unavailable`, `linked_organization_spend_limit_reached`
-- 403: `user_profile_billing_not_authorized`, `user_profile_not_billable`
+- 403: `linked_billing_required` (organization may only send requests billed to a customer through Linked billing), `user_profile_billing_not_authorized`, `user_profile_not_billable`
 - 404: `thread_not_found`
 - 409: `skill_read_blocked_undecryptable`
 - 413: `request_body_too_large_after_decoding`
 - 429: `contract_spend_limit_reached`, `enforced_spend_limit_reached`, `ramp_limit_exceeded`
 - 503: `cmek_key_unreachable`, `storage_not_ready`
 - 529: `compaction_unavailable`
+
+The token counting endpoint can also return 400 `document_text_limit_exceeded` (PDFs hold too much text, or cited documents and web search results split into too many sentences).
