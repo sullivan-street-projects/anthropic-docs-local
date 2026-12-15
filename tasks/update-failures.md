@@ -18,6 +18,16 @@ Track source-specific failures with resolutions. Review at session start to avoi
 
 ## Log
 
+### 2026-12-15 - github-repos-index not refreshed (scoped session)
+
+- **Error**: `api.github.com/orgs/anthropics/repos` returned 403 (cloud session scoped to this repository).
+- **Resolution**: Index left at its 2026-12-07 contents and timestamp; not bumped. Third weekly run in a row.
+- **Prevention**: Known limit. Refresh from a local or unscoped session (optimizations #25).
+
+### 2026-12-15 - no other fetch failures
+
+- **Note**: 8 github-raw (curl), 35 docs-site `.md` pages, the claude.com changelog RSS + 49 entry pages, 16 candidate anthropic.com posts (15 kept): all HTTP 200. 6 background agents, 0 stalls (agents read pre-downloaded pages from scratch). arXiv: no new Anthropic-authored papers.
+
 ### 2026-12-07 — agent-sdk-typescript-v2 (confirmed 404, ~15th cycle)
 
 - **Error**: `https://github.com/anthropics/agent-sdk` returns HTTP 404 (curl re-verified; last_fetched 2026-04-05, 246 days stale). One Layer-4 staleness warning per cycle.

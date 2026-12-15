@@ -29,15 +29,39 @@ Improvements deferred: N
 
 ## Trends (auto-generated)
 
-Total cycles logged: 14
-Total improvements applied: 11 (this cycle: raw `.md` fetch tip added to `references/source-types.md` + 4 lessons)
-Total improvements deferred: 9 (new MEDIUM item #26: committed `.md` fetch/diff helper; #18 source-lifecycle and #25 repos-index generator still open)
+Total cycles logged: 15
+Total improvements applied: 14 (this cycle: upstream-check strips leading YAML chrome; baselines for all 35 docs-site sources; same-post slug check)
+Total improvements deferred: 10 (new MEDIUM item #27: CHANGELOG model-removal vs deprecations cross-check)
 Most-improved infrastructure: scripts/validate.js (truncation detection -> PDF-integrity coverage -> model-lineup consistency -> metadata timestamp consistency -> github-repos index self-consistency) / tasks/lessons.md (agent-stall recovery, model-launch cascade, fetch methods)
 Most-informative category: api + models (Fable 5.2 / Mythos 5.2, API version 2026-10-21, thinking/compaction pages split, 128 MB request limit); claude-code (hooks 34 events, MCP skills/tasks, plugin docs split, plugin evals)
 Staleness alerts: agent-sdk-typescript-v2 (github.com/anthropics/agent-sdk) confirmed 404 again (~15th cycle, 246 days stale); threat-intelligence-report-september-2026.md still flagged truncated
-Last cycle: 2026-12-08 - one-day delta (CC 2.1.338-339, Dec 8 platform notes, 2 research posts); added scripts/upstream-check.js + upstream_sha256. Previous: 2026-12-07 - 43-day catch-up, model cascade applied, 4 watched pages added, 28 docs pages refreshed via raw .md, 0 validation errors, 205/205 hashes verified
+Last cycle: 2026-12-15 - weekly refresh (CC 2.1.340-347, SDKs py 2.21.0 / ts 1.21.0, Dec 9-14 release notes, 15 new posts incl. 7 backlog); 3 applied, 1 deferred. Previous: 2026-12-08 - one-day delta; added scripts/upstream-check.js
 
 ## Entries
+
+### 2026-12-15 - Update: all (Weekly refresh)
+
+Content changes analyzed: 41 files (3 CHANGELOGs, 27 docs-site pages, 3 release-notes files, 15 new anthropic.com posts)
+Improvements identified: 4
+Improvements applied: 3
+Improvements deferred: 1
+
+**Applied:**
+
+- [this run's own discovery slip: /news/distillation-defenses added though /research/distillation-defenses was tracked] → validate.js warns when two anthropic.com sources share a slug across /news, /research, /engineering, /features, /institute; flags 2 older pairs for the owner → scripts/validate.js
+
+- [code.claude.com pages now start with an `agent:` YAML block (site search-API hint)] → `scripts/upstream-check.js` normalise() now strips any leading YAML block as well as the Documentation Index blockquote. Before the fix, whats-new and scheduled-tasks showed CHANGED with byte-identical page bodies → scripts/upstream-check.js, .claude/commands/references/source-types.md
+- [all 35 docs-site sources verified against live `.md` this run] → recorded `upstream_sha256` baselines for all 35 (was 9); `upstream-check.js` now reports 0 NO-BASELINE, so next week only CHANGED pages need an agent → manifest.json
+
+**Deferred:**
+
+- [SDK CHANGELOGs: "remove retired Claude Mythos Preview model" (Dec 9) while the live deprecations page still lists it Deprecated] → a check that cross-references `remove retired <model>` CHANGELOG lines against `models/deprecations.md` status → MEDIUM (needs CHANGELOG parsing) → item #27 in meta-analysis-optimizations.md
+
+**Already aligned:**
+
+- engineering/claude-code-best-practices.md (rewritten upstream): "enforce rules deterministically with hooks, not instructions" and "give Claude a check to run" — this repo already enforces the refresh contract in code (weekly-refresh.yml keys on the commit subject; validate.js is the check every run must pass) rather than in prose.
+- engineering/honeytokens.md: scoped, revocable credentials for agents — matches the scoped cloud session (org API 403 is the scope working, not a failure to route around).
+- research/scaling-agents.md and multi-agent-governance.md (collective-action failures among agents) — match the single-writer manifest and orthogonal agent batches; this run used 6 agents with disjoint file sets and 0 conflicts.
 
 ### 2026-12-08 - Update: all (Weekly refresh)
 

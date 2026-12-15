@@ -144,6 +144,23 @@ function validateSchema(manifest) {
 
   ok(`sources: ${manifest.sources.length} entries`);
 
+  // Same-post check: anthropic.com serves one post under several prefixes
+  // (/engineering/X 308s to /research/X; /news/X and /research/X can both be
+  // live). Discovery compares full URLs, so the same post can be added twice
+  // (2026-12-15: news/distillation-defenses duplicated research-distillation-defenses).
+  const bySlug = new Map();
+  for (const s of manifest.sources) {
+    const m = (s.source_url || "").match(
+      /^https:\/\/www\.anthropic\.com\/(?:news|research|engineering|features|institute)\/([^/?#]+)\/?$/,
+    );
+    if (m) bySlug.set(m[1], [...(bySlug.get(m[1]) || []), s.id]);
+  }
+  for (const [slug, idsForSlug] of bySlug) {
+    if (idsForSlug.length > 1) {
+      warn(`same anthropic.com post tracked twice (slug "${slug}"): ${idsForSlug.join(", ")}`);
+    }
+  }
+
   // Validate each source entry
   const ids = new Set();
   const paths = new Set();

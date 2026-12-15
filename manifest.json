@@ -36,7 +36,8 @@
       "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "707d66752f63d84b29319367b43f47e7851c2e887116318e3a3929dd3319ac2a"
+      "sha256": "707d66752f63d84b29319367b43f47e7851c2e887116318e3a3929dd3319ac2a",
+      "upstream_sha256": "0eb82ae5690529106d9f89d433e38b85ea4e20c133ff2bd886bae532fa50adf5"
     },
     {
       "id": "claude-code-hooks",
@@ -48,7 +49,8 @@
       "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "b0740facb1c9b1cad39884e090d45e8ae7840cef4551c151056e8b972dd4c794"
+      "sha256": "b0740facb1c9b1cad39884e090d45e8ae7840cef4551c151056e8b972dd4c794",
+      "upstream_sha256": "cd06d54a698e384d60c25d9e8cb9505c1a7abcfc469400458dc9b7b843707ba0"
     },
     {
       "id": "claude-code-mcp",
@@ -60,7 +62,8 @@
       "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "f8e5e8fa1c3f1e53f6fd7e9382c0941d5a29b98bd485fc4cb73c999af7fe7338"
+      "sha256": "f8e5e8fa1c3f1e53f6fd7e9382c0941d5a29b98bd485fc4cb73c999af7fe7338",
+      "upstream_sha256": "fa1f1b0475f093c4a5c3238e732620783c49732936b0c873d267fd2996a473c0"
     },
     {
       "id": "claude-code-plugins",
@@ -72,7 +75,8 @@
       "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "714e1df52f2db47d958cdb4fc60e83dc5ce53057f5ee64712821011b2dc4f9f6"
+      "sha256": "714e1df52f2db47d958cdb4fc60e83dc5ce53057f5ee64712821011b2dc4f9f6",
+      "upstream_sha256": "b50ab6d70a0708acc6ac1f9bdff50b66cf0d7ac62669bb9201cc03ecf63054cd"
     },
     {
       "id": "claude-code-best-practices",
@@ -180,7 +184,8 @@
       "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "3f0acb0444432b50f453156866f7e041fb0a35c6e6b90122be42028c5bc38cd3"
+      "sha256": "3f0acb0444432b50f453156866f7e041fb0a35c6e6b90122be42028c5bc38cd3",
+      "upstream_sha256": "bbf923c811e39d2a20b588ab6061583dc11ae49512aa5702eada3df6b0474637"
     },
     {
       "id": "skills-readme",
@@ -255,7 +260,7 @@
       "review_status": "auto",
       "confidence": 0.85,
       "sha256": "d908c5d1cacb7c1f1a084eeaff2345f24986197cf08af511205caf69cacce0bd",
-      "upstream_sha256": "da87c0c4435fe33de9f44bf2c2250789e3ac05c7b04c6edf61a998109340055d"
+      "upstream_sha256": "4edca42b50113a04e3bf1c29840824a7ce7ee4666083a244d2f6bf07282c8192"
     },
     {
       "id": "release-notes-api",
@@ -268,7 +273,7 @@
       "review_status": "auto",
       "confidence": 0.85,
       "sha256": "3ec8951028c5449e08537d132a0b88b1fd1c66b9551f6c072d8772fbffca1175",
-      "upstream_sha256": "da87c0c4435fe33de9f44bf2c2250789e3ac05c7b04c6edf61a998109340055d"
+      "upstream_sha256": "4edca42b50113a04e3bf1c29840824a7ce7ee4666083a244d2f6bf07282c8192"
     },
     {
       "id": "release-notes-help-center",
@@ -292,7 +297,8 @@
       "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "2009eee63f1387ae047451078fb0d09e008bdeb5279d24d222c5284c4d1ecedc"
+      "sha256": "2009eee63f1387ae047451078fb0d09e008bdeb5279d24d222c5284c4d1ecedc",
+      "upstream_sha256": "cc50102a25bd821c06cf1ad191376ef975afa378b44a391b8be44b070f31d574"
     },
     {
       "id": "api-messages",
@@ -304,7 +310,8 @@
       "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "df47faed719e722d635ade6e2b86002a782b9719216dd65ebf4917993f7bd330"
+      "sha256": "df47faed719e722d635ade6e2b86002a782b9719216dd65ebf4917993f7bd330",
+      "upstream_sha256": "852d0f49473f7d00c93f22224426859f504dcc285c8a5ee5cce061c58d36357e"
     },
     {
       "id": "api-tool-use",
@@ -316,7 +323,8 @@
       "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "6565731529e7c727998a77efa845e0543ee17402b8ae255b3bae440490c51161"
+      "sha256": "6565731529e7c727998a77efa845e0543ee17402b8ae255b3bae440490c51161",
+      "upstream_sha256": "8d5b8a9ff9f10274171f6a2371a0b0b22e7f7ed64f0477038157b906941a365a"
     },
     {
       "id": "api-vision",
@@ -328,7 +336,8 @@
       "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "e3485fdc7fad606ddc97d05e14a592c07144e26f4440f3cd72f9a478deade970"
+      "sha256": "e3485fdc7fad606ddc97d05e14a592c07144e26f4440f3cd72f9a478deade970",
+      "upstream_sha256": "16526f9f900dc5eb428339cdf2034b070f14b97e958caa3045ad584e8e941536"
     },
     {
       "id": "api-streaming",
@@ -340,7 +349,8 @@
       "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "c8c3799c08130dd0bee93e043acb4909433f635ef01efd82ccf0b044a0e0a65f"
+      "sha256": "c8c3799c08130dd0bee93e043acb4909433f635ef01efd82ccf0b044a0e0a65f",
+      "upstream_sha256": "c082a9a19c201c45552c4b8151300a6506ba4f3ffb1a1a75a9fe07e6ffdbe56b"
     },
     {
       "id": "api-errors",
@@ -352,7 +362,8 @@
       "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "3ebb6c2e0c76dc3a0892b8a2d98277bb6997f3b70232b6ff50fa8f13e03bfc5d"
+      "sha256": "3ebb6c2e0c76dc3a0892b8a2d98277bb6997f3b70232b6ff50fa8f13e03bfc5d",
+      "upstream_sha256": "10d0aefc5055d5a0d267f5b49f2a14f63815a210986bc7e687a615831a0d1077"
     },
     {
       "id": "models-overview",
@@ -365,7 +376,7 @@
       "review_status": "auto",
       "confidence": 0.85,
       "sha256": "878450a5bea65c62c817c1ff29136822d36fd2bb99be824232c788977d6cb158",
-      "upstream_sha256": "214e827531dd39ad805f1bc77f1134c6c60d83e887006bb38838d9edae00f60c"
+      "upstream_sha256": "4e1ab6aa4b488613f37ea75b1d48d877c4a867cc8aa023d466eb27de17c1766f"
     },
     {
       "id": "model-opus-4-6",
@@ -426,7 +437,7 @@
       "review_status": "auto",
       "confidence": 0.85,
       "sha256": "26513e9d7a53fda9be71907b413f14af87c64b8f85aa93bca9d39b461bb9d3e9",
-      "upstream_sha256": "6f644717bf644782c7b3cfee8666723e75545ee8ca65587e42d2c3cbf47051ce"
+      "upstream_sha256": "f7886a0aab7ba19a2c6331c02523dfceaf6eb804ea8426425067405588c57114"
     },
     {
       "id": "agent-sdk-readme",
@@ -438,7 +449,8 @@
       "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "030ce4b06b45374d9d053ce7945d408869ee4ef3262a40e14bfb0379db7ec181"
+      "sha256": "030ce4b06b45374d9d053ce7945d408869ee4ef3262a40e14bfb0379db7ec181",
+      "upstream_sha256": "3da7609eb203aa88627f3140bcfac7e667397e2275d9eb46ac95b6108a230659"
     },
     {
       "id": "agent-sdk-quickstart",
@@ -450,7 +462,8 @@
       "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "b4991354f47631bc9d03ba9616753ef68614fa89e073a130815385898cec7d66"
+      "sha256": "b4991354f47631bc9d03ba9616753ef68614fa89e073a130815385898cec7d66",
+      "upstream_sha256": "e34a8f084fdcb74df139d619e768717ac5417e594f82cae1e9c2f39d35aa0b4c"
     },
     {
       "id": "agent-sdk-examples",
@@ -462,7 +475,8 @@
       "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "e4c123e5a47c5980849ccc9f70ef183c7f6077df823374eb9750197d0f40c66b"
+      "sha256": "e4c123e5a47c5980849ccc9f70ef183c7f6077df823374eb9750197d0f40c66b",
+      "upstream_sha256": "3da7609eb203aa88627f3140bcfac7e667397e2275d9eb46ac95b6108a230659"
     },
     {
       "id": "cookbooks-index",
@@ -848,7 +862,8 @@
       "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "5ed48410995fe445079580fe2fd0ae146b07c6631ce797465481dbc9d2b46121"
+      "sha256": "5ed48410995fe445079580fe2fd0ae146b07c6631ce797465481dbc9d2b46121",
+      "upstream_sha256": "8acb5bb95f0cb5ff3b1f1f2a774bda88135232a551e881c8e9bb2b673fbdcdf6"
     },
     {
       "id": "api-compaction",
@@ -860,7 +875,8 @@
       "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "de4b4a6616d9e02238591ccc1686055dc3e10f9121da5de9d878756d0ce08b89"
+      "sha256": "de4b4a6616d9e02238591ccc1686055dc3e10f9121da5de9d878756d0ce08b89",
+      "upstream_sha256": "47aa4c06f88ae5fdc4b958c14e718634680d5e078549791fc222628796d30b90"
     },
     {
       "id": "api-context-windows",
@@ -872,7 +888,8 @@
       "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "47089243c42d34aa7afa7f7f48ed21523ef1682f461e05801eb342ec84bfdb86"
+      "sha256": "47089243c42d34aa7afa7f7f48ed21523ef1682f461e05801eb342ec84bfdb86",
+      "upstream_sha256": "635aae4449fdba58f5b6509ae847783812420031d752a88f0b2ff7d223d0420a"
     },
     {
       "id": "api-models-overview",
@@ -884,7 +901,8 @@
       "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "acd7c1e1489a8a731935bc8ac90fe138b6c8255fd00fa49610d55c0740932e40"
+      "sha256": "acd7c1e1489a8a731935bc8ac90fe138b6c8255fd00fa49610d55c0740932e40",
+      "upstream_sha256": "4e1ab6aa4b488613f37ea75b1d48d877c4a867cc8aa023d466eb27de17c1766f"
     },
     {
       "id": "api-migration-guide",
@@ -896,7 +914,8 @@
       "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "ff5a0c28efea99c95826ddd5c8f29b33e5ce66258ddcaed9aca2957eabc71a9b"
+      "sha256": "ff5a0c28efea99c95826ddd5c8f29b33e5ce66258ddcaed9aca2957eabc71a9b",
+      "upstream_sha256": "f0b04185a3436d0af5274670131b12654bcf6f00edf67c31708ca10cba82790a"
     },
     {
       "id": "api-extended-thinking",
@@ -908,7 +927,8 @@
       "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "f1ef17c2fb0eef8709ef1beefd0478c7f6fe21c2970461ee23da38b1c95c4024"
+      "sha256": "f1ef17c2fb0eef8709ef1beefd0478c7f6fe21c2970461ee23da38b1c95c4024",
+      "upstream_sha256": "34a14247450e4252261ada64ce90192f11eef18777a5da0f4ad536cfa0e1b425"
     },
     {
       "id": "api-effort-parameter",
@@ -920,7 +940,8 @@
       "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "64a45f2b7a8959911684abecf4a09364a7d7b93f74ae67522cf34025aa6ae8dd"
+      "sha256": "64a45f2b7a8959911684abecf4a09364a7d7b93f74ae67522cf34025aa6ae8dd",
+      "upstream_sha256": "a29ca939e7fdaf13a1da55c83273028a77a9e394b22988a67cb220916c87c8e7"
     },
     {
       "id": "api-memory-tool",
@@ -932,7 +953,8 @@
       "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "414986b212d4104be0edf181c5b75a1652763c34a5f398d3795f41ab826754b4"
+      "sha256": "414986b212d4104be0edf181c5b75a1652763c34a5f398d3795f41ab826754b4",
+      "upstream_sha256": "82d85eeeb4effe2db4fd3c8bbc437a247e5c778f17227721b9dbe9dd3d7e49b8"
     },
     {
       "id": "api-web-search-tool",
@@ -944,7 +966,8 @@
       "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "943d732381b50be5d874569811e44f04cad32b5c4b99300ae20de1ebebd70ea8"
+      "sha256": "943d732381b50be5d874569811e44f04cad32b5c4b99300ae20de1ebebd70ea8",
+      "upstream_sha256": "c5eff6f9f77a672aabd90351f24d89786c64c6e97175b661be79189b67f345fb"
     },
     {
       "id": "best-practices-loop-scheduling",
@@ -956,7 +979,8 @@
       "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "df65ac43cf10a4cddf28def206b766fcd9057f8485e3842c6772b14d48a12a72"
+      "sha256": "df65ac43cf10a4cddf28def206b766fcd9057f8485e3842c6772b14d48a12a72",
+      "upstream_sha256": "c59139f4331cb59391fdeb3eeaa2561c85057cd2747e8c13fa12279caf9f776a"
     },
     {
       "id": "best-practices-mcp-credentials",
@@ -968,7 +992,8 @@
       "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "c3d90df11b602dbcfe4a9a4f67337aae4761fbb060895af6653d5a85868c0178"
+      "sha256": "c3d90df11b602dbcfe4a9a4f67337aae4761fbb060895af6653d5a85868c0178",
+      "upstream_sha256": "fa1f1b0475f093c4a5c3238e732620783c49732936b0c873d267fd2996a473c0"
     },
     {
       "id": "research-opendev-coding-agents",
@@ -1525,7 +1550,8 @@
       "review_status": "auto",
       "confidence": 0.85,
       "notes": "Source 308-redirects to https://code.claude.com/docs/en/best-practices (maintained current version).",
-      "sha256": "03273d6a13bbe729762ebcaabbd0cba7d77d7cd60e780d6513c372d02f6f9549"
+      "sha256": "03273d6a13bbe729762ebcaabbd0cba7d77d7cd60e780d6513c372d02f6f9549",
+      "upstream_sha256": "d11f3b44836f1caed34eb4406c1b2607d8e88692dc47cfb93738946548b8633d"
     },
     {
       "id": "equipping-agents-agent-skills",
@@ -2496,7 +2522,7 @@
       "review_status": "auto",
       "confidence": 0.9,
       "sha256": "dd8f2bb1b4b91dd881b0bb1eb3847cad82db964101c59b27b7dfb1146ccad3aa",
-      "upstream_sha256": "7429dc117038da85c37b4ee522509f26773899d40e6b76c0c6ef95cf67441858"
+      "upstream_sha256": "47b990915ee0ba92714278fae23fbb0f5b7021dadef3a7be999f8506e5253772"
     },
     {
       "id": "claude-code-skills-docs",
@@ -2509,7 +2535,7 @@
       "review_status": "auto",
       "confidence": 0.9,
       "sha256": "aec4c56f376199573950b7d911c55c085bfcc33382b02cc3c3004220a5676adc",
-      "upstream_sha256": "15cf2d8b402e19aa7511f219ad0c518e65fadba99312d074a3e890e744bb7722"
+      "upstream_sha256": "d3cf8788c40405a463e946bdb8ed30b39258a2b730a385e81ea50b40ea312ab8"
     },
     {
       "id": "claude-code-whats-new",
@@ -2535,7 +2561,7 @@
       "review_status": "auto",
       "confidence": 0.9,
       "sha256": "bf4323f71d52af95761abb2d2dfdd23c104007c0161c8fe0d4ad31930e003f9b",
-      "upstream_sha256": "02ecbe2ebe6d089527f2aaac0872aab71bddaf5d692050e4ccd64483c2a41b73"
+      "upstream_sha256": "3495bb45106eefd031643c6ba890a684db0ec01998b1ac23407962e431aeade7"
     },
     {
       "id": "model-fable-5-2-mythos-5-2",
@@ -3160,18 +3186,6 @@
       "source_type": "web-extracted",
       "last_fetched": "2026-12-15T00:00:00Z",
       "sha256": "f8a48e36ba7ec236b8bcdcf810e10cddbe73af80f79cb5279891005cfe58e7c5"
-    },
-    {
-      "review_status": "auto",
-      "confidence": 0.85,
-      "id": "distillation-defenses",
-      "name": "Strengthening our defenses against distillation attacks",
-      "category": "news",
-      "local_path": "news/distillation-defenses.md",
-      "source_url": "https://www.anthropic.com/news/distillation-defenses",
-      "source_type": "web-extracted",
-      "last_fetched": "2026-12-15T00:00:00Z",
-      "sha256": "a571b2f4c469704a8ce7d6c2c370cecd125b162ac048b081d0ced4b45193c7e9"
     },
     {
       "review_status": "auto",
