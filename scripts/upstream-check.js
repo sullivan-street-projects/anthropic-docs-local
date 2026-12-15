@@ -26,10 +26,14 @@ const MANIFEST = path.join(ROOT, "manifest.json");
 const DOCS_HOST = /^https:\/\/(platform|code)\.claude\.com\/docs\//;
 
 function normalise(text) {
-  // The sites prepend a "Documentation Index" blockquote that is not page content.
+  // The sites prepend site chrome that is not page content: a YAML block
+  // (platform pages: title/url/description; code.claude.com since Dec 2026: an
+  // `agent:` search-API hint) and a "Documentation Index" blockquote. Strip both,
+  // so a site-wide chrome change doesn't flag every page as CHANGED.
   return text
-    .replace(/^> ## Documentation Index\n(> .*\n)*\n?/, "")
     .replace(/\r\n/g, "\n")
+    .replace(/^---\n[\s\S]*?\n---\n\s*/, "")
+    .replace(/^> ## Documentation Index\n(> .*\n)*\n?/, "")
     .trim();
 }
 

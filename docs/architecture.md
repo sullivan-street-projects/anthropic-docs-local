@@ -1,6 +1,6 @@
 ---
 title: "Architecture Overview"
-generated_at: "2026-12-15T14:11:45.189Z"
+generated_at: "2026-12-15T14:13:23.956Z"
 generator: "scripts/generate-architecture.js"
 ---
 
@@ -12,7 +12,7 @@ generator: "scripts/generate-architecture.js"
 
 | Metric | Value |
 |--------|-------|
-| Total Sources | 263 |
+| Total Sources | 262 |
 | Research Papers | 14 |
 | Categories | 12 |
 | Schema Version | 1.0.0 |
@@ -25,7 +25,7 @@ generator: "scripts/generate-architecture.js"
 |------|-------|-------------|
 | github-raw | 8 | Direct fetch from GitHub raw URLs |
 | github-api | 1 | GitHub API endpoint parsing |
-| web-extracted | 243 | WebFetch with content extraction |
+| web-extracted | 242 | WebFetch with content extraction |
 | manual | 9 | Agent-synthesized from internal docs |
 | arxiv-pdfs | 2 | Downloaded PDF papers |
 
@@ -33,7 +33,7 @@ generator: "scripts/generate-architecture.js"
 
 | Status | Count | Description |
 |--------|-------|-------------|
-| auto | 234 | High-confidence sources, auto-trusted |
+| auto | 233 | High-confidence sources, auto-trusted |
 | needs-review | 0 | Should be periodically human-verified |
 | human-verified | 0 | Recently verified by human |
 
@@ -237,7 +237,6 @@ generator: "scripts/generate-architecture.js"
 | [The Situation Report](../news/ebola-response.md) | web-extracted | 0.85 |
 | [Updating the alignment and AI R&D risk assessments from our August Risk Report](../news/risk-report-updates.md) | web-extracted | 0.85 |
 | [Anthropic and NEC collaborate to build Japan’s largest AI engineering workforce](../news/anthropic-nec.md) | web-extracted | 0.85 |
-| [Strengthening our defenses against distillation attacks](../news/distillation-defenses.md) | web-extracted | 0.85 |
 | [More details on Fable 5’s cyber safeguards and our jailbreak framework](../news/fable-safeguards-jailbreak-framework.md) | web-extracted | 0.85 |
 | [Project Deal: our Claude-run marketplace experiment](../news/project-deal.md) | web-extracted | 0.85 |
 | [Apply for Anthropic’s AI for Science rare disease research grants](../news/rare-disease-research-grants.md) | web-extracted | 0.85 |
@@ -543,7 +542,6 @@ anthropic-docs-local/
 │   ├── ebola-response.md
 │   ├── risk-report-updates.md
 │   ├── anthropic-nec.md
-│   ├── distillation-defenses.md
 │   ├── fable-safeguards-jailbreak-framework.md
 │   ├── project-deal.md
 │   └── rare-disease-research-grants.md

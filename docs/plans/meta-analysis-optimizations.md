@@ -302,6 +302,14 @@ Phase 0: Plan (always runs)
 
 **Update 2026-12-08 (partly done):** `scripts/upstream-check.js` now hashes each docs-site source's live `.md` (index header removed) and compares it with `upstream_sha256` in the manifest, printing CHANGED / UNCHANGED / NO-BASELINE. `--record <id>...` stores a baseline after a file is verified. Baselines exist for 9 sources; the rest fill in as each curated file is verified. Still open: the per-source heading diff for CHANGED pages.
 
+### 27. Cross-check CHANGELOG model removals against deprecation status (from the 2026-12-15 refresh)
+
+**Lesson:** Both SDK CHANGELOGs said "remove retired Claude Mythos Preview model" (Dec 9) while the live deprecations page still listed `claude-mythos-preview` as Deprecated with retirement "To be announced". The lineup-consistency check only covers Active models, so the disagreement was found by hand.
+
+**Current state:** Nothing links CHANGELOG model removals to `models/deprecations.md`.
+
+**Fix (MEDIUM effort):** In validate.js Layer 4, parse `remove (retired )?<model name>` and `add (support for )?claude-*` lines from the two SDK CHANGELOGs since `last_full_update`, and warn when a removed model is not Retired in `models/deprecations.md`, or an added ID is absent from `models/overview.md`. Needs a name→ID map (for example "Claude Mythos Preview" → `claude-mythos-preview`).
+
 ---
 
 ## Implementation Plan

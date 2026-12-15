@@ -288,3 +288,13 @@ Track new sources found per discovery run. Prevents re-discovering or missing so
 - **Not new**: `/news/distillation-defenses` is the same post as the tracked `/research/distillation-defenses`.
 - **arXiv**: API search for "Anthropic" returned no paper verifiably by Anthropic authors; research/papers/index.md left at its real date.
 - **Not checked**: github-api (org API 403 in this scoped session).
+
+### 2026-12-15 - Discovery Run (Phase 2.5, weekly refresh)
+
+- **Added (8 new, Nov 30-Dec 15)**: research: economic-index-december-2026-report ("Undercurrents", Dec 15), economic-index-data-release-december-2026 (Dec 15), scaling-agents (/institute/, Dec 15), acceleration-in-ai-capabilities (Dec 10), multi-agent-governance (Dec 9), server-firmware-vulnerability (Nov 30); news: risk-report-updates (Dec 10); engineering: honeytokens (/research/, Dec 3).
+- **Added (7 backlog)**: news: project-deal (/features/, Apr 24), anthropic-nec (Apr 24), fable-safeguards-jailbreak-framework (Jul 2), rare-disease-research-grants (Jul 20); research: zero-days (Feb 5), formal-verification (Oct 22), recursive-self-improvement (/institute/, undated, data to May 2026).
+- **Not added**: /features/claude-on-mars (same article as tracked news/claude-on-mars.md at /mars).
+- **Removed same day**: news/distillation-defenses.md (/news/distillation-defenses) duplicated the tracked research-distillation-defenses (same title; /news/ and /research/ serve one post). It was added and removed within this run. Discovery agents compare URLs, so also compare titles (see lessons).
+- **arXiv**: no new Anthropic-authored papers (near misses are third-party: 2612.22732, 2612.19345).
+- **Not checked**: github-api (org API 403).
+
