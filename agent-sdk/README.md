@@ -2,7 +2,7 @@
 title: "Claude Agent SDK"
 source_url: "https://platform.claude.com/docs/en/agent-sdk/overview"
 source_type: "manual"
-fetched_at: "2026-12-07T00:00:00Z"
+fetched_at: "2026-12-15T00:00:00Z"
 category: "agent-sdk"
 ---
 
@@ -157,12 +157,12 @@ Maintain context across multiple exchanges. Claude remembers files read, analysi
 
 ### Skills, commands, and memory
 
-Set `setting_sources=["project"]` (Python) or `settingSources: ['project']` (TypeScript) to enable. With default options the SDK loads these from `.claude/` in your working directory and `~/.claude/`.
+These load automatically from your project's `.claude/` and from `~/.claude/`, same as Claude Code (no `setting_sources` / `settingSources` opt-in needed with default options). See [Configuration loading](https://code.claude.com/docs/en/agent-sdk/claude-code-features).
 
 | Feature                                                                      | Description                                                                   | Location                           |
 | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------- |
 | [Skills](https://code.claude.com/docs/en/agent-sdk/skills)                   | Specialized capabilities Claude uses automatically or you invoke with `/name` | `.claude/skills/*/SKILL.md`        |
-| [Commands](https://code.claude.com/docs/en/agent-sdk/slash-commands)         | Custom commands in the legacy format. Use skills for new custom commands      | `.claude/commands/*.md`            |
+| [Commands](https://code.claude.com/docs/en/agent-sdk/skills#commands-in-agent-sdk-sessions) | Custom commands in the legacy format. Use skills for new custom commands      | `.claude/commands/*.md`            |
 | [Memory](https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts) | Project context and instructions                                              | `CLAUDE.md` or `.claude/CLAUDE.md` |
 | [Plugins](https://code.claude.com/docs/en/agent-sdk/plugins)                 | Package skills, agents, hooks, and MCP servers, and load them by local path   | Programmatic via `plugins` option  |
 

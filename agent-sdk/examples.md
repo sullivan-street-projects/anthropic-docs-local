@@ -2,7 +2,7 @@
 title: "Agent SDK Examples"
 source_url: "https://platform.claude.com/docs/en/agent-sdk/overview"
 source_type: "manual"
-fetched_at: "2026-09-20T00:00:00Z"
+fetched_at: "2026-12-15T00:00:00Z"
 category: "agent-sdk"
 ---
 
@@ -536,8 +536,10 @@ async for message in query(
 
 ## Loading Project Settings
 
+With default options, skills, commands, and memory (`CLAUDE.md`) load automatically from the project's `.claude/` and from `~/.claude/`, same as Claude Code. Pass `setting_sources` to choose the sources explicitly, as below. See [Configuration loading](https://code.claude.com/docs/en/agent-sdk/claude-code-features).
+
 ```python
-# Load CLAUDE.md from project directory
+# Load only project-level settings (CLAUDE.md, .claude/) from the project directory
 async for message in query(
     prompt="Follow the project conventions and add tests",
     options=ClaudeAgentOptions(

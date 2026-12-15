@@ -69,10 +69,10 @@
       "local_path": "claude-code/plugins.md",
       "source_url": "https://code.claude.com/docs/en/plugins",
       "source_type": "manual",
-      "last_fetched": "2026-12-07T00:00:00Z",
+      "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "a1f03db9efe4d309a2bdf8bc1183b8014e069c5ba8351a2a93643d8c508cd01b"
+      "sha256": "714e1df52f2db47d958cdb4fc60e83dc5ce53057f5ee64712821011b2dc4f9f6"
     },
     {
       "id": "claude-code-best-practices",
@@ -435,10 +435,10 @@
       "local_path": "agent-sdk/README.md",
       "source_url": "https://code.claude.com/docs/en/agent-sdk/overview",
       "source_type": "manual",
-      "last_fetched": "2026-12-07T00:00:00Z",
+      "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "67d743e4df3ac365ad8e4d9842decd65672c776de29f9678d6d5c7ed3f11eb9d"
+      "sha256": "030ce4b06b45374d9d053ce7945d408869ee4ef3262a40e14bfb0379db7ec181"
     },
     {
       "id": "agent-sdk-quickstart",
@@ -447,10 +447,10 @@
       "local_path": "agent-sdk/quickstart.md",
       "source_url": "https://code.claude.com/docs/en/agent-sdk/quickstart",
       "source_type": "manual",
-      "last_fetched": "2026-12-07T00:00:00Z",
+      "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "c29f72c5d8ea72fe1f642c6e97bc87b1098d5fa00ed07ad82ecbf1df4c2e0939"
+      "sha256": "b4991354f47631bc9d03ba9616753ef68614fa89e073a130815385898cec7d66"
     },
     {
       "id": "agent-sdk-examples",
@@ -459,10 +459,10 @@
       "local_path": "agent-sdk/examples.md",
       "source_url": "https://code.claude.com/docs/en/agent-sdk/overview",
       "source_type": "manual",
-      "last_fetched": "2026-09-20T00:00:00Z",
+      "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "d5aa0264b69106df6c5bf6dfdc6438d70f9bc2a2d5b05a44ae24c919e23fd332"
+      "sha256": "e4c123e5a47c5980849ccc9f70ef183c7f6077df823374eb9750197d0f40c66b"
     },
     {
       "id": "cookbooks-index",
@@ -953,10 +953,10 @@
       "local_path": "docs/best-practices-loop-scheduling.md",
       "source_url": "https://code.claude.com/docs/en/cli-usage",
       "source_type": "manual",
-      "last_fetched": "2026-12-07T00:00:00Z",
+      "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "22be5fedad85a5cf0b7fe0a8eea634e05cbf703fbc32f4285da58aaf0b6796a8"
+      "sha256": "df65ac43cf10a4cddf28def206b766fcd9057f8485e3842c6772b14d48a12a72"
     },
     {
       "id": "best-practices-mcp-credentials",
@@ -965,10 +965,10 @@
       "local_path": "docs/best-practices-mcp-credentials.md",
       "source_url": "https://code.claude.com/docs/en/mcp",
       "source_type": "manual",
-      "last_fetched": "2026-12-07T00:00:00Z",
+      "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "572864b49770368ed33ff15f821a18e79d0e33971d60893c01b561363d091641"
+      "sha256": "c3d90df11b602dbcfe4a9a4f67337aae4761fbb060895af6653d5a85868c0178"
     },
     {
       "id": "research-opendev-coding-agents",
@@ -990,10 +990,10 @@
       "local_path": "claude-code/scheduled-tasks.md",
       "source_url": "https://code.claude.com/docs/en/scheduled-tasks",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-08T00:00:00Z",
+      "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "9abdae283cf947af7819272a7e2217532d19b0c18b16f3d66d03ff670dd53f3d",
+      "sha256": "36a0a3603d0dda98e009c6a287b2b6fcf925d2d35b7c03eabefa9a09156d23ee",
       "upstream_sha256": "04b19887b34c1c15900b74e960999f623d8dbf58800e093511639f99003503d5"
     },
     {
@@ -2518,10 +2518,10 @@
       "local_path": "claude-code/whats-new.md",
       "source_url": "https://code.claude.com/docs/en/whats-new",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-07T00:00:00Z",
+      "last_fetched": "2026-12-15T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.9,
-      "sha256": "60d5b7c0d3596f6d4c37786fc0adca9f2a89e1de69070f9b59edff6009b2f234",
+      "sha256": "46f8ba1086a0458befa093d2ff3fcc65df62bcaf82d027b1b74ea0476b452fe6",
       "upstream_sha256": "c9a7ac4b03057026133f1639739fc5c4b9eacb19abbea030d70baefb7626a94e"
     },
     {

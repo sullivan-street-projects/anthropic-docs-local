@@ -2,7 +2,7 @@
 title: "Claude Code What's New (Weekly Digest)"
 source_url: "https://code.claude.com/docs/en/whats-new"
 source_type: "web-extracted"
-fetched_at: "2026-12-07T00:00:00Z"
+fetched_at: "2026-12-15T00:00:00Z"
 category: "claude-code"
 ---
 

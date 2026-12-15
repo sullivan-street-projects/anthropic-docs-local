@@ -2,7 +2,7 @@
 title: "Claude Code Scheduled Tasks"
 source_url: "https://code.claude.com/docs/en/scheduled-tasks"
 source_type: "web-extracted"
-fetched_at: "2026-12-08T00:00:00Z"
+fetched_at: "2026-12-15T00:00:00Z"
 category: "claude-code"
 ---
 # Run prompts on a schedule
