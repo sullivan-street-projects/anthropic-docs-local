@@ -2,7 +2,7 @@
 title: "Best Practices: MCP Server Credential Management & Access Control"
 source_url: "https://code.claude.com/docs/en/mcp"
 source_type: "manual"
-fetched_at: "2026-12-07T00:00:00Z"
+fetched_at: "2026-12-15T00:00:00Z"
 category: "claude-code"
 ---
 
@@ -340,7 +340,9 @@ Claude Code marks a remote server as needing authentication when the server resp
 - A `401` on a claude.ai connector caused by claude.ai rejecting your session token shows a session-token-rejected state; run `/login` and reconnect the connector instead of re-authorizing it.
 - A connector delivered to a cloud session runs no sign-in flow; reconnect it at claude.ai/customize/connectors.
 
-When a server you already signed in to rejects your stored token with `401`: if the login has a refresh token, Claude Code refreshes, reconnects, and retries once; without one it connects once without the token and deletes the rejected token. A `claude -p` or Agent SDK run can't run the OAuth flow, so sign in first from an interactive session or with `claude mcp login <name>`.
+When a server you already signed in to rejects your stored token with `401`: if the login has a refresh token, Claude Code refreshes, reconnects, and retries once; without one it connects once without the token and deletes the rejected token. A `claude -p` or Agent SDK run can't run the OAuth flow, so sign in first from an interactive session or with `claude mcp login <name>`; with tool search on, Claude is told the server's tools are unavailable until you authorize it. On macOS, a `-p`/SDK request sent while Claude Code couldn't read your stored token fails with a stored-credentials error.
+
+Removing a remote server (`claude mcp remove`) deletes the OAuth tokens and client registration Claude Code stored, but doesn't revoke them at the authorization server; to revoke where the authorization server supports it, run `claude mcp logout <name>` first.
 
 On the v2 MCP client runtime (default on several platforms from v2.1.274), Claude Code fails an OAuth sign-in whose authorization response names an unexpected issuer, and sends OAuth credentials only to an HTTPS token endpoint (or `localhost`, `127.0.0.1`, `::1`).
 
@@ -497,8 +499,8 @@ A third variable, `CLAUDE_PLUGIN_ROOT`, is set only when a plugin provides the s
 `headersHelper` executes arbitrary shell commands, so these rules apply:
 
 - **Trust first**: for a server in a project `.mcp.json` or at local scope, the helper runs only after you accept the workspace trust dialog for the project directory the server is declared in. A parent folder's trust doesn't count (before v2.1.238, `claude -p` and SDK sessions ran these helpers without checking trust). Until then the server connects with its static `headers` alone, and `-p`/SDK sessions print a `headersHelper not run` line. To trust without a dialog, set `projects["<path>"].hasTrustDialogAccepted` to `true` in `~/.claude.json`. A server declared inline in an agent file isn't loaded at all until its project or directory is trusted.
-- **Credential variables are removed from untrusted-origin helpers**: a helper supplied by a project `.mcp.json`, a plugin, or an inline server in an agent file from your project or an `--add-dir` directory runs without the credential variables from your environment (any name containing `TOKEN`, `SECRET`, `PASSWORD`, `KEY`, or `AUTH`, plus fixed names like `ANTHROPIC_CUSTOM_HEADERS`). A server at user or local scope, in managed MCP, from a claude.ai connector, or supplied by the SDK or `--mcp-config` keeps them. Have such scripts read credentials from a file or credential store. If the server's `url` carries a live value of a removed variable, the `CLAUDE_CODE_MCP_SERVER_URL` the helper receives has that part replaced with `REDACTED`.
-- **Working directory** follows where the server is configured: the plugin root for plugins; the declaring project directory for `.mcp.json` and local scope; the session's primary working directory for project agent files, SDK `mcpServers`, and `--mcp-config`; `~/.claude` (or `CLAUDE_CONFIG_DIR`) for user scope, managed MCP, connectors, and out-of-project agent files. Use absolute paths or `PATH`.
+- **Credential variables are removed from untrusted-origin helpers**: a helper supplied by a project `.mcp.json`, a plugin, or an inline server in an agent file from your project or an `--add-dir` directory runs without the credential variables from your environment (any name containing `TOKEN`, `SECRET`, `PASSWORD`, `KEY`, or `AUTH` in either letter case, apart from Git's `GIT_CONFIG_KEY_<n>` variables, plus fixed names like `ANTHROPIC_CUSTOM_HEADERS`). A server at user or local scope, in managed MCP, from a claude.ai connector, or supplied by the SDK or `--mcp-config` keeps them, as does an inline server in an agent file from `~/.claude/agents/`, managed settings, or `--agents`. Have such scripts read credentials from a file or credential store. If the server's `url` carries a live value of a removed variable, the `CLAUDE_CODE_MCP_SERVER_URL` the helper receives has that part replaced with `REDACTED`.
+- **Working directory** follows where the server is configured: the plugin root for plugins; the declaring project directory for `.mcp.json` and local scope; the session's primary working directory for project agent files, SDK `mcpServers`, and `--mcp-config`; `~/.claude` (or `CLAUDE_CONFIG_DIR`) for user scope, managed MCP, connectors, and out-of-project agent files. A `cd` Claude runs in Bash doesn't move it, and `/cd` moves it only for servers that run from the session's primary working directory. Use absolute paths or `PATH`.
 - If the helper's output includes `Authorization`, Claude Code uses it as the credential and doesn't fall back to OAuth. On a `401`/`403` tool-call response it re-runs the helper, reconnects, and retries once.
 - A plugin-provided `headersHelper` can't reference the plugin's `${user_config.*}` values (the server is reported as misconfigured; put them in `headers` instead).
 
