@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "last_full_update": "2026-12-08T00:00:00Z",
+  "last_full_update": "2026-12-15T00:00:00Z",
   "sources": [
     {
       "id": "claude-code-readme",
@@ -3148,11 +3148,107 @@
       "source_type": "web-extracted",
       "last_fetched": "2026-12-15T00:00:00Z",
       "sha256": "52182368d17a5a1686773283edf10f50bae84b2c296516995cfea6cf32479605"
+    },
+    {
+      "review_status": "auto",
+      "confidence": 0.85,
+      "id": "anthropic-nec",
+      "name": "Anthropic and NEC collaborate to build Japan’s largest AI engineering workforce",
+      "category": "news",
+      "local_path": "news/anthropic-nec.md",
+      "source_url": "https://www.anthropic.com/news/anthropic-nec",
+      "source_type": "web-extracted",
+      "last_fetched": "2026-12-15T00:00:00Z",
+      "sha256": "f8a48e36ba7ec236b8bcdcf810e10cddbe73af80f79cb5279891005cfe58e7c5"
+    },
+    {
+      "review_status": "auto",
+      "confidence": 0.85,
+      "id": "distillation-defenses",
+      "name": "Strengthening our defenses against distillation attacks",
+      "category": "news",
+      "local_path": "news/distillation-defenses.md",
+      "source_url": "https://www.anthropic.com/news/distillation-defenses",
+      "source_type": "web-extracted",
+      "last_fetched": "2026-12-15T00:00:00Z",
+      "sha256": "a571b2f4c469704a8ce7d6c2c370cecd125b162ac048b081d0ced4b45193c7e9"
+    },
+    {
+      "review_status": "auto",
+      "confidence": 0.85,
+      "id": "fable-safeguards-jailbreak-framework",
+      "name": "More details on Fable 5’s cyber safeguards and our jailbreak framework",
+      "category": "news",
+      "local_path": "news/fable-safeguards-jailbreak-framework.md",
+      "source_url": "https://www.anthropic.com/news/fable-safeguards-jailbreak-framework",
+      "source_type": "web-extracted",
+      "last_fetched": "2026-12-15T00:00:00Z",
+      "sha256": "6ab63d5a5c01d3e8d7cf6d8c3b5cde560dabc56e020b6271b159a9c00462bfbe"
+    },
+    {
+      "review_status": "auto",
+      "confidence": 0.85,
+      "id": "project-deal",
+      "name": "Project Deal: our Claude-run marketplace experiment",
+      "category": "news",
+      "local_path": "news/project-deal.md",
+      "source_url": "https://www.anthropic.com/features/project-deal",
+      "source_type": "web-extracted",
+      "last_fetched": "2026-12-15T00:00:00Z",
+      "sha256": "6f0beda97f46ca71be63015dd594956b6d9746626f090aa6936c6379e6f0c055"
+    },
+    {
+      "review_status": "auto",
+      "confidence": 0.85,
+      "id": "rare-disease-research-grants",
+      "name": "Apply for Anthropic’s AI for Science rare disease research grants",
+      "category": "news",
+      "local_path": "news/rare-disease-research-grants.md",
+      "source_url": "https://www.anthropic.com/news/rare-disease-research-grants",
+      "source_type": "web-extracted",
+      "last_fetched": "2026-12-15T00:00:00Z",
+      "sha256": "a5cd94f854251162c414c0669de72b7da3242a2f676302a8345ca4b47e5360a7"
+    },
+    {
+      "review_status": "auto",
+      "confidence": 0.85,
+      "id": "formal-verification",
+      "name": "LLMs are making formal software verification feasible at a much larger scale",
+      "category": "research",
+      "local_path": "research/formal-verification.md",
+      "source_url": "https://www.anthropic.com/research/formal-verification",
+      "source_type": "web-extracted",
+      "last_fetched": "2026-12-15T00:00:00Z",
+      "sha256": "02ee12bb6b84ed2a22a7ac09267a7c38be3dc8b74fb7336435e1554beba9dd06"
+    },
+    {
+      "review_status": "auto",
+      "confidence": 0.85,
+      "id": "recursive-self-improvement",
+      "name": "When AI builds itself",
+      "category": "research",
+      "local_path": "research/recursive-self-improvement.md",
+      "source_url": "https://www.anthropic.com/institute/recursive-self-improvement",
+      "source_type": "web-extracted",
+      "last_fetched": "2026-12-15T00:00:00Z",
+      "sha256": "27ce3ce6bd5fbaa1745f9461c09deaa7eb0f749a4c9ff98467a22f756774732f"
+    },
+    {
+      "review_status": "auto",
+      "confidence": 0.85,
+      "id": "zero-days",
+      "name": "Evaluating and mitigating the growing risk of LLM-discovered 0-days",
+      "category": "research",
+      "local_path": "research/zero-days.md",
+      "source_url": "https://www.anthropic.com/research/zero-days",
+      "source_type": "web-extracted",
+      "last_fetched": "2026-12-15T00:00:00Z",
+      "sha256": "579f6b8a685d27c19d7406fee5cc30d963c8458252d6e8c740e92335e9ae0f71"
     }
   ],
-  "last_discovery_run": "2026-12-08T00:00:00Z",
+  "last_discovery_run": "2026-12-15T00:00:00Z",
   "metadata": {
-    "last_full_update": "2026-12-08T00:00:00Z",
-    "last_discovery_run": "2026-12-08T00:00:00Z"
+    "last_full_update": "2026-12-15T00:00:00Z",
+    "last_discovery_run": "2026-12-15T00:00:00Z"
   }
 }

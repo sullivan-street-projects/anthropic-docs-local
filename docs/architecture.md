@@ -1,23 +1,23 @@
 ---
 title: "Architecture Overview"
-generated_at: "2026-12-08T19:48:17.648Z"
+generated_at: "2026-12-15T14:11:45.189Z"
 generator: "scripts/generate-architecture.js"
 ---
 
 # Anthropic Docs Local - Architecture
 
-> Auto-generated from manifest.json on 2026-12-08
+> Auto-generated from manifest.json on 2026-12-15
 
 ## Overview
 
 | Metric | Value |
 |--------|-------|
-| Total Sources | 247 |
+| Total Sources | 263 |
 | Research Papers | 14 |
 | Categories | 12 |
 | Schema Version | 1.0.0 |
-| Last Full Update | 2026-12-08T00:00:00Z |
-| Last Discovery Run | 2026-12-08T00:00:00Z |
+| Last Full Update | 2026-12-15T00:00:00Z |
+| Last Discovery Run | 2026-12-15T00:00:00Z |
 
 ## Source Types Distribution
 
@@ -25,7 +25,7 @@ generator: "scripts/generate-architecture.js"
 |------|-------|-------------|
 | github-raw | 8 | Direct fetch from GitHub raw URLs |
 | github-api | 1 | GitHub API endpoint parsing |
-| web-extracted | 227 | WebFetch with content extraction |
+| web-extracted | 243 | WebFetch with content extraction |
 | manual | 9 | Agent-synthesized from internal docs |
 | arxiv-pdfs | 2 | Downloaded PDF papers |
 
@@ -33,7 +33,7 @@ generator: "scripts/generate-architecture.js"
 
 | Status | Count | Description |
 |--------|-------|-------------|
-| auto | 218 | High-confidence sources, auto-trusted |
+| auto | 234 | High-confidence sources, auto-trusted |
 | needs-review | 0 | Should be periodically human-verified |
 | human-verified | 0 | Recently verified by human |
 
@@ -132,6 +132,7 @@ generator: "scripts/generate-architecture.js"
 | [The components of agent memory](../engineering/components-of-agent-memory.md) | web-extracted | 0.85 |
 | [Confidential Inference via Trusted Virtual Machines](../engineering/confidential-inference-trusted-vms.md) | web-extracted | 0.85 |
 | [Migrating our Messages API to Rust](../engineering/migrating-api-to-rust.md) | web-extracted | 0.85 |
+| [Containing AI agents with honeytokens](../engineering/honeytokens.md) | web-extracted | 0.85 |
 
 ### github-repos
 
@@ -234,6 +235,12 @@ generator: "scripts/generate-architecture.js"
 | [Introducing a way to reflect on how you use Claude](../news/reflect-with-claude.md) | web-extracted | 0.85 |
 | [Advancing Claude in healthcare and the life sciences](../news/healthcare-life-sciences.md) | web-extracted | 0.85 |
 | [The Situation Report](../news/ebola-response.md) | web-extracted | 0.85 |
+| [Updating the alignment and AI R&D risk assessments from our August Risk Report](../news/risk-report-updates.md) | web-extracted | 0.85 |
+| [Anthropic and NEC collaborate to build Japan’s largest AI engineering workforce](../news/anthropic-nec.md) | web-extracted | 0.85 |
+| [Strengthening our defenses against distillation attacks](../news/distillation-defenses.md) | web-extracted | 0.85 |
+| [More details on Fable 5’s cyber safeguards and our jailbreak framework](../news/fable-safeguards-jailbreak-framework.md) | web-extracted | 0.85 |
+| [Project Deal: our Claude-run marketplace experiment](../news/project-deal.md) | web-extracted | 0.85 |
+| [Apply for Anthropic’s AI for Science rare disease research grants](../news/rare-disease-research-grants.md) | web-extracted | 0.85 |
 
 ### release-notes
 
@@ -325,6 +332,15 @@ generator: "scripts/generate-architecture.js"
 | [Scenarios for our Economic Future (Econ Scenario Explorer)](../research/econ-scenarios.md) | web-extracted | 0.85 |
 | [Using Claude to find a new dwarf planet candidate in public telescope data](../research/new-dwarf-planet-hidden-in-public-data.md) | web-extracted | 0.85 |
 | [Can coding agents accelerate social science?](../research/social-science-rct.md) | web-extracted | 0.85 |
+| [Understanding the acceleration in AI capabilities](../research/acceleration-in-ai-capabilities.md) | web-extracted | 0.85 |
+| [Anthropic Economic Index data release: December 2026](../research/economic-index-data-release-december-2026.md) | web-extracted | 0.85 |
+| [Anthropic Economic Index report: Undercurrents](../research/economic-index-december-2026-report.md) | web-extracted | 0.85 |
+| [The political economy of multi-agent governance](../research/multi-agent-governance.md) | web-extracted | 0.85 |
+| [Evidence from scaling agents at Anthropic](../research/scaling-agents.md) | web-extracted | 0.85 |
+| [Finding and fixing an 18-year-old vulnerability in server firmware](../research/server-firmware-vulnerability.md) | web-extracted | 0.85 |
+| [LLMs are making formal software verification feasible at a much larger scale](../research/formal-verification.md) | web-extracted | 0.85 |
+| [When AI builds itself](../research/recursive-self-improvement.md) | web-extracted | 0.85 |
+| [Evaluating and mitigating the growing risk of LLM-discovered 0-days](../research/zero-days.md) | web-extracted | 0.85 |
 
 ### sdks
 
@@ -433,7 +449,8 @@ anthropic-docs-local/
 │   ├── building-strong-safety-evaluations.md
 │   ├── components-of-agent-memory.md
 │   ├── confidential-inference-trusted-vms.md
-│   └── migrating-api-to-rust.md
+│   ├── migrating-api-to-rust.md
+│   └── honeytokens.md
 ├── github-repos/
 │   └── index.md
 ├── models/
@@ -523,7 +540,13 @@ anthropic-docs-local/
 │   ├── AI-enabled-cyber-threats-mitre-attack.md
 │   ├── reflect-with-claude.md
 │   ├── healthcare-life-sciences.md
-│   └── ebola-response.md
+│   ├── ebola-response.md
+│   ├── risk-report-updates.md
+│   ├── anthropic-nec.md
+│   ├── distillation-defenses.md
+│   ├── fable-safeguards-jailbreak-framework.md
+│   ├── project-deal.md
+│   └── rare-disease-research-grants.md
 ├── release-notes/
 │   ├── platform.md
 │   ├── api.md
@@ -606,7 +629,16 @@ anthropic-docs-local/
 │   ├── exploit.md
 │   ├── econ-scenarios.md
 │   ├── new-dwarf-planet-hidden-in-public-data.md
-│   └── social-science-rct.md
+│   ├── social-science-rct.md
+│   ├── acceleration-in-ai-capabilities.md
+│   ├── economic-index-data-release-december-2026.md
+│   ├── economic-index-december-2026-report.md
+│   ├── multi-agent-governance.md
+│   ├── scaling-agents.md
+│   ├── server-firmware-vulnerability.md
+│   ├── formal-verification.md
+│   ├── recursive-self-improvement.md
+│   └── zero-days.md
 ├── sdks/
 │   ├── README.md
 │   ├── CHANGELOG.md
