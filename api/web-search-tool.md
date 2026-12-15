@@ -2,7 +2,7 @@
 title: "Web Search Tool"
 source_url: "https://platform.claude.com/docs/en/docs/agents-and-tools/tool-use/web-search-tool"
 source_type: "web-extracted"
-fetched_at: "2026-12-07T00:00:00Z"
+fetched_at: "2026-12-15T00:00:00Z"
 category: "api"
 ---
 
@@ -28,7 +28,9 @@ For web search's Zero Data Retention eligibility and the related `allowed_caller
 
 ## Supported Models
 
-Web search is available on every model. The live page lists: Fable 5.2, Mythos 5.2 (invitation-only), Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Mythos Preview, Opus 5.5, Opus 5, Sonnet 5.5, Sonnet 5, Haiku 5.5, Haiku 4.5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 4.6, Opus 4.5.
+Web search is available on every model. The live page's supported-model list: Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Mythos Preview, Opus 5.5, Opus 5, Sonnet 5.5, Sonnet 5, Haiku 5.5, Haiku 4.5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 4.6, Opus 4.5. For model support, the live page now points to the Tool reference.
+
+To check whether a model accepts web search before you send a request, read its `capabilities.server_tools.web_search.supported` value from the Models API.
 
 ## How Web Search Works
 
@@ -180,7 +182,7 @@ All web search tool versions accept `allowed_callers`, which controls whether Cl
 
 ### Max Uses
 
-The `max_uses` parameter limits the number of searches in a single turn. Single-fact queries typically use 1-3 searches; comparative or multi-entity research can use 10 or more. For latency-sensitive lookups, `max_uses: 3` bounds cost while rarely truncating. For research agents, set `max_uses` to 15-20 or omit it entirely.
+The `max_uses` parameter limits the number of searches in a single turn. Single-fact queries typically use 1-3 searches; comparative or multi-entity research can use 10 or more.
 
 Failed searches count against the limit. If Claude calls web search directly more times than allowed, the `web_search_tool_result` is an error with the `max_uses_exceeded` error code. If Claude calls web search from code execution more times than allowed, the code execution run ends with an error.
 

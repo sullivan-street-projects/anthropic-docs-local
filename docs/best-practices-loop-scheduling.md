@@ -2,7 +2,7 @@
 title: "Best Practices: /loop Command & Scheduling in Claude Code"
 source_url: "https://code.claude.com/docs/en/cli-usage"
 source_type: "manual"
-fetched_at: "2026-12-07T00:00:00Z"
+fetched_at: "2026-12-15T00:00:00Z"
 category: "claude-code"
 ---
 
@@ -40,6 +40,8 @@ category: "claude-code"
 `/loop` runs **only** while your interactive Claude Code session is alive. When you close the terminal, exit with `/quit`, or the session times out, all loops stop.
 
 **Implication:** `/loop` is ideal for _monitor-while-I-work_ tasks, not for 24/7 automation.
+
+**Resuming:** `claude --continue` skips sessions whose first prompt was `/loop` (as well as `-p` and Agent SDK sessions); `claude -p --continue` includes them. Use `--resume` to pick a `/loop` session explicitly.
 
 ### Runs Inside the Agent Context
 
@@ -165,13 +167,13 @@ Key CLI flags for non-interactive cron usage (verified from [CLI Reference](http
 | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `-p "prompt"`                              | Non-interactive / print mode -- runs prompt and exits                                                                                                                                                                         |
 | `--output-format json`                     | Machine-readable output for logging/parsing (options: `text`, `json`, `stream-json`)                                                                                                                                          |
-| `--max-turns N`                            | Limit agent turns to prevent runaway execution                                                                                                                                                                                |
+| `--max-turns N`                            | Limit agent turns to prevent runaway execution (print mode only; no limit by default)                                                                                                                                                                               |
 | `--permission-mode`                        | Control what the agent can do without human approval (options: `default`, `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions`; `manual` is an alias for `default`, v2.1.200+)                                       |
 | `--dangerously-skip-permissions`           | Equivalent to `--permission-mode bypassPermissions` -- **use with extreme caution**                                                                                                                                           |
 | `--allowedTools "Tool(args)"`              | Restrict which tools the agent may use; supports pattern matching                                                                                                                                                             |
 | `--disallowedTools "Tool(args)"`           | Deny rules; a bare tool name removes tools from context, a scoped rule denies only matching calls                                                                                                                             |
-| `--tools "Bash,Edit,Read"`                 | Restrict which built-in tools Claude can use (use `""` to disable all, `"default"` for all)                                                                                                                                   |
-| `--max-budget-usd N`                       | Stop once estimated API spend reaches this amount (print mode only; client-side estimate, subagent spend counts, spend can pass the cap so leave headroom; v2.1.217+ blocks new subagents at the cap)                         |
+| `--tools "Bash,Edit,Read"`                 | Restrict which built-in tools Claude can use (use `""` to disable all, `"default"` for the default set, which leaves out `Glob` and `Grep` on macOS/Linux/WSL); doesn't affect MCP tools (use `--disallowedTools "mcp__*"`)                                                                                                                                   |
+| `--max-budget-usd N`                       | Stop once estimated API spend reaches this amount (print mode only; client-side estimate, subagent spend counts, spend can pass the cap so leave headroom; v2.1.217+ fails new subagent spawns with `Budget limit reached` and stops running background subagents at the cap)                         |
 | `--fallback-model <model>`                 | Enable automatic fallback model(s) when the primary is overloaded or unavailable (e.g. a retired model); accepts comma-separated list tried in order                                                                          |
 | `--effort <level>`                         | Set effort level: `low`, `medium`, `high`, `xhigh`, `max`, or `ultracode` (v2.1.203+; requests `xhigh` with ultracode on); available levels depend on model                                                                   |
 | `--bare`                                   | Minimal mode: skip auto-discovery of hooks, skills, commands, subagents, MCP, auto memory, CLAUDE.md for faster startup (Bash, file read and edit tools stay available; `--add-dir` skills still load)                        |

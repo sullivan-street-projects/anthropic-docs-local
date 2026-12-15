@@ -2,7 +2,7 @@
 title: "Help Center Release Notes"
 source_url: "https://claude.com/changelog"
 source_type: "web-extracted"
-fetched_at: "2026-12-08T00:00:00Z"
+fetched_at: "2026-12-15T00:00:00Z"
 category: "release-notes"
 ---
 
@@ -14,9 +14,75 @@ Updates to Claude consumer and business applications.
 
 ---
 
-> Note: the live Help Center page is now a changelog list. Entries from November 10 to December 7, 2026 below come from its first page and the changelog RSS feed (titles only where no summary was available); entries between October 22 and November 9, 2026 were not retrievable from the first page or feed.
+> Note: the live Help Center page is now a changelog list. Entries from November 10 to December 14, 2026 below come from its first page and the changelog RSS feed (titles only where no summary was available; entries from December 8 onward use each entry page's summary line); entries between October 22 and November 9, 2026 were not retrievable from the first page or feed.
 
 ## December 2026
+
+### December 14, 2026
+
+- Home is now available in Organization settings: Home puts next steps for your organization on one page.
+- Plugins API is now generally available: Claude Enterprise admins can now manage their organization's plugins from their own tools and release pipelines with the generally available Plugins API.
+- Tags on chats and sessions are now in beta: Claude Enterprise users can now tag a chat, Claude Code session, or Cowork task with a cost code, in beta.
+- Mobile restrictions cover browsers, notifications, and calls: The mobile access setting for Team and Enterprise plans now also covers claude.ai in mobile browsers, push notifications, and Claude Duet voice calls.
+- Move chats into projects: You can now move your own chats into your private projects, in beta on Pro, Max, and Ultra plans.
+- SharePoint lists and OneNote now in Claude Desktop on third-party (3P): For organizations that route Claude Desktop through their own inference provider, the built-in Microsoft 365 connector now works with SharePoint lists and HTML pages, OneNote, and sharing links, as its permission settings allow.
+- Claude Desktop adds new AWS and Google Cloud providers: Organizations that run Claude Desktop on third-party (3P) can now choose Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed) as their inference provider.
+- Model router now available in beta: Admins at eligible Claude Enterprise organizations can now turn on Auto, a model router in beta that picks the model and effort level for each new chat in the unified Claude experience.
+- Ask Claude for a Home Screen widget: In the Claude app for iPhone, iPad, and Android, you can now ask Claude for a personal Home Screen widget, in beta on Pro, Max, and Ultra plans.
+- Ask about your VS Code terminal: You can now ask Claude why a build failed in VS Code without copying the terminal output into your prompt.
+
+### December 13, 2026
+
+- Also shipped this week: December 7–11: Developers can now pick up where they left off in Claude Code, and admins get new controls for Claude Code and Claude Desktop on third-party (3P).
+
+### December 11, 2026
+
+- Claude status page uptime now measured by successful requests: Uptime on the Claude status page is now calculated from the share of requests that succeed, reported separately for each Claude API model class, claude.ai, and Claude Code.
+- Dispatch in Claude Cowork is now retired: Dispatch in Claude Cowork is now retired, and you can still save your Dispatch data from the Claude Desktop app for a limited time.
+- Request full Microsoft 365 files: In Claude apps that can save files, Claude can now ask for the full file from Microsoft 365, not just its text.
+- Bringing QuickBooks Financial Platform into Claude: Switch to the new Intuit QuickBooks plugin to catch up on your books in Claude, since the older QuickBooks connector stops working in January 2027.
+
+### December 10, 2026
+
+- Computer use in Claude Code is now in beta on Team and Enterprise: In Claude Code, you can now direct Claude to click and type in desktop apps you approve, in a beta rolling out on Team and Enterprise plans.
+- Admin API for project tags is now available: Claude Enterprise organizations can now set project tags from their own systems, in beta, so usage and cost reports group by the codes they already track.
+- Enterprise organizations can now delete Claude Tag sessions: Enterprise organizations can now delete Claude Tag sessions automatically after a set period of inactivity, or one at a time through a beta Compliance API endpoint.
+- Custom data retention now covers most Cowork scheduled task runs: Most Claude Cowork scheduled task runs now follow your chat retention period, or your retention period for all data if that's shorter.
+- People you share Claude Docs with can now export them: People can now export most Claude Docs you share with them at any access level, including people outside your organization.
+- Claude Duet is out of research preview: Claude Duet, our proactive agent that checks connected tools like your email and calendar and picks up tasks without waiting to be asked, is out of research preview. Available on Pro, Max, Ultra, and Team plans.
+- Accept artifact invites with your existing Claude account: You can now accept an artifact invite with your existing Claude account, even if it was sent to an email address you don't use with Claude.
+- Claude Mythos 5.2 is now available in AWS GovCloud (US): U.S. public sector security teams can now apply to work with Claude Mythos 5.2 for cyber defense through Amazon Bedrock in AWS GovCloud (US).
+- Local code reviews in Claude Code now follow REVIEW.md: Local code reviews in Claude Code now follow the review instructions your team keeps in the root REVIEW.md on your repository's default branch.
+- Admins can now lock effort level in Claude Code: Admins can now lock the effort level for everyone in their organization in Claude Code through managed settings.
+- Owners can now limit linked GitHub accounts in Claude Code on the web: In Claude Code on the web, Team and Enterprise Owners can now choose which GitHub organizations and personal accounts can be linked to their Claude organization.
+- Local tools are now available in Claude Code cloud sessions: Claude Code cloud sessions can now run commands on your computer, in research preview on Pro, Max, and Ultra plans.
+- Ask Claude from inside an artifact, now in beta: You can now ask Claude for changes without leaving an artifact, in a beta rolling out to some Pro, Max, and Ultra accounts.
+- New Look is now available in Claude Code for VS Code: The Claude Code extension for VS Code now has a redesigned chat panel and sessions list, on by default for new installs.
+- Cowork usage tags are now in beta on third-party clouds: Admins running Claude Desktop on a third-party cloud can now see usage by Cowork project tag, such as client, in beta.
+- Compliance API now shows Microsoft Purview sensitivity labels in beta: In beta, eligible Claude Enterprise organizations can now get the Microsoft Purview sensitivity labels of uploaded files through the Compliance API.
+- Add connectors from your terminal: On paid plans, you can now add a remote MCP server to your claude.ai account as a connector, right from your terminal in Claude Code.
+- Auto mode for custom tools in Claude Managed Agents: Custom tools on Claude Managed Agents can now take any permission policy, auto included, in beta.
+- Workload Authorization Grant is now available in beta: Give each agent in Claude Tag its own short-lived credential for your systems, in place of a shared API key.
+- Organization settings has a new menu: On Team and Enterprise plans, the Organization settings menu now has collapsible sections, with search and a notifications bell at the top of the page.
+- Manage connector requests through the APIs: In beta, admins on Enterprise plans can now manage connector requests and list their organization's connectors with the Admin API.
+- Claude now saves files to SharePoint and OneDrive faster: When Claude saves to SharePoint or OneDrive, the Claude app can now supply the file's contents instead of Claude typing them out, so saves finish sooner.
+
+### December 9, 2026
+
+- IP Allowlist API is now available in beta: Claude Enterprise and Claude Console organizations can now manage their IP allowlist with the Admin API, in beta.
+- Explore is now in beta: Find and build on artifacts your coworkers share with the new Explore page, now in beta on web and desktop.
+- Centralized management is now generally available: Centralized management is out of beta and now generally available, with support for more than one identity provider per company.
+- Async tools let Claude keep working while tools run: Your app can now tell Claude a tool is still running and send the result later, so Claude can keep working while it waits.
+- Unified Claude now works with your own encryption keys: Unified Claude now works with customer-managed encryption keys (CMEK).
+- Microsoft 365 connector write tools turning on by default: Starting December 9, off-by-default Microsoft 365 write tools will gradually turn on with Always ask where the connector was first added before November 9.
+- Security Center is now generally available: Security Center is now generally available, so Claude Enterprise Owners and members they choose can review chat, Cowork, and Claude Code security settings.
+
+### December 8, 2026
+
+- The Plugins page is now available on Enterprise plans: Enterprise plans now get one Plugins page for everything you add to Claude, with your own plugins listed first.
+- Claude Tag in Slack is now generally available: Claude Tag in Slack is now generally available on Team and Enterprise plans, so people can tag Claude in a channel it's been added to and hand it work.
+- Intuit QuickBooks in Claude is now available: You can now add Intuit QuickBooks in Claude, a plugin for categorizing transactions, reconciling accounts, and managing bills in QuickBooks.
+- Updates to our Usage Policy and cyber safeguards for cryptanalysis: We're expanding our cyber safeguards and updating our Usage Policy to prevent new or improved ways to break widely used cryptography.
 
 ### December 7, 2026
 

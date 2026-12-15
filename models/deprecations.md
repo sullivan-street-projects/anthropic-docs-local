@@ -2,7 +2,7 @@
 title: "Model Deprecations"
 source_url: "https://platform.claude.com/docs/en/about-claude/model-deprecations"
 source_type: "web-extracted"
-fetched_at: "2026-12-07T00:00:00Z"
+fetched_at: "2026-12-15T00:00:00Z"
 category: "models"
 ---
 
@@ -19,23 +19,23 @@ As safer and more capable models launch, Anthropic regularly retires older ones.
 
 **Warning:** Deprecated models are likely to be less reliable than active models. Move workloads to active models to maintain the highest level of support and reliability.
 
-The dates on this page apply to Anthropic-operated platforms: the Claude API, Claude Platform on AWS, and Microsoft Foundry. Partner-operated platforms (Amazon Bedrock and Google Cloud) set their own retirement schedules, so a model's lifecycle status and dates can differ.
+The dates on this page apply to Anthropic-operated platforms: the Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), and Microsoft Foundry. Partner-operated platforms (Amazon Bedrock and Claude Models on Google Cloud (Google managed)) set their own retirement schedules, so a model's lifecycle status and dates can differ.
 
 ## Migrating to Replacements
 
-Once a model is deprecated, migrate all usage to a suitable replacement before the retirement date. Requests to models past the retirement date will fail. Consider thorough testing of your applications with the new models well before the retirement date.
+Once a model is deprecated, migrate all usage to a suitable replacement before the retirement date. Requests to models past the retirement date will fail; on the Claude API, the Messages API returns a 404 `not_found_error`. Consider thorough testing of your applications with the new models well before the retirement date.
 
 For specific migration instructions, see the [Migration guide](https://platform.claude.com/docs/en/about-claude/models/migration-guide).
 
 ## Notifications
 
-Anthropic notifies customers with active deployments for models with upcoming retirements, providing at least 60 days notice before model retirement for publicly released models.
+Before a model retires, Anthropic announces the retirement on this page and emails customers with active deployments of that model on the Claude API. If you use a cloud platform (even one Anthropic operates), check which retirement dates apply to you instead of relying on an email. For publicly released models, Anthropic gives at least 60 days' notice before retirement.
 
 ## Auditing Model Usage
 
 To identify usage of deprecated models:
 
-1. Go to the [Usage](https://platform.claude.com/settings/usage) page in Claude Console
+1. Go to the [Usage](https://platform.claude.com/spending/api-usage) page in Claude Console
 2. Click the "Export" button
 3. Review the downloaded CSV to see usage broken down by API key and model
 
@@ -143,8 +143,8 @@ On April 14, 2026, Anthropic notified developers using Claude Sonnet 4 and Claud
 
 | Retirement Date  | Deprecated Model             | Recommended Replacement |
 | :--------------- | :--------------------------- | :---------------------- |
-| October 28, 2025 | `claude-3-5-sonnet-20240620` | `claude-sonnet-4-6`     |
-| October 28, 2025 | `claude-3-5-sonnet-20241022` | `claude-sonnet-4-6`     |
+| October 28, 2025 | `claude-3-5-sonnet-20240620` | `claude-sonnet-5-5`     |
+| October 28, 2025 | `claude-3-5-sonnet-20241022` | `claude-sonnet-5-5`     |
 
 ### 2025-06-30: Claude Opus 3 (Retired January 5, 2026)
 
@@ -158,7 +158,7 @@ On April 14, 2026, Anthropic notified developers using Claude Sonnet 4 and Claud
 | :-------------- | :------------------------- | :---------------------- |
 | July 21, 2025   | `claude-2.0`               | `claude-opus-4-8`       |
 | July 21, 2025   | `claude-2.1`               | `claude-opus-4-8`       |
-| July 21, 2025   | `claude-3-sonnet-20240229` | `claude-sonnet-4-6`     |
+| July 21, 2025   | `claude-3-sonnet-20240229` | `claude-sonnet-5-5`     |
 
 ### 2024-09-04: Claude 1 and Instant (Retired November 6, 2024)
 
@@ -169,7 +169,7 @@ On April 14, 2026, Anthropic notified developers using Claude Sonnet 4 and Claud
 
 ## API Parameter Deprecations
 
-Anthropic occasionally deprecates request parameters that no longer apply to current models. How the API treats a deprecated parameter depends on the model. Most SDKs keep deprecated parameters in their request types so existing code continues to type-check. The Python SDK (v1.0 and later) removes `temperature`, `top_p`, and `top_k`, so passing them raises a `TypeError`.
+Anthropic occasionally deprecates request parameters that no longer apply to current models. A new model can reject a deprecated parameter, and a new API version can remove it for every model. Most SDKs keep deprecated parameters in their request types so existing code continues to type-check. The Python SDK (v1.0 and later) removes `temperature`, `top_p`, and `top_k`, so passing them raises a `TypeError`.
 
 | Parameter                       | Status                              | Behavior                                                                                                                                      | Recommended Replacement                         |
 | :------------------------------ | :---------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------- |

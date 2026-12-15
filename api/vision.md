@@ -2,7 +2,7 @@
 title: "Vision API"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/vision"
 source_type: "web-extracted"
-fetched_at: "2026-12-07T00:00:00Z"
+fetched_at: "2026-12-15T00:00:00Z"
 category: "api"
 ---
 
@@ -15,7 +15,7 @@ This guide describes how to send images to Claude, the limits and costs that app
 ## How to Use Vision
 
 - **claude.ai**: Upload or drag-and-drop images directly into the chat interface.
-- **Console Workbench**: Use the image button at the top-right of User message blocks.
+- **Playground** in the Claude Console: Add images directly to any **User** message block.
 - **API**: Include image content blocks in the `messages` array.
 
 On the API, provide images to Claude as `image` content blocks using one of three source types:
@@ -306,4 +306,4 @@ For bounding boxes, points, and pixel coordinates, see [Coordinates and bounding
 | Can I delete images I've uploaded?    | No (see API and data retention for how long images are kept); images uploaded via the Files API can be deleted there          |
 | Is uploaded data used for training?   | Anthropic does not use uploaded images to train models                                                                        |
 
-Vision (images) is available on every model, on the Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), Microsoft Foundry, and (base64 sources only, 5 MB per image) Amazon Bedrock and Claude Models on Google Cloud (Google managed).
+Vision (images) is available on every model. Messages API: Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), and Microsoft Foundry; Amazon Bedrock (both endpoints) with base64 sources only, 5 MB per image, and a lower total request size; Claude Models on Google Cloud (Google managed) with base64 sources only and a lower request size limit. Managed Agents: Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), and Amazon Bedrock (base64 sources only).

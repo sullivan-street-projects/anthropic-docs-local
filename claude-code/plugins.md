@@ -2,7 +2,7 @@
 title: "Claude Code Plugins"
 source_url: "https://code.claude.com/docs/en/plugins"
 source_type: "manual"
-fetched_at: "2026-12-07T00:00:00Z"
+fetched_at: "2026-12-15T00:00:00Z"
 category: "claude-code"
 ---
 
@@ -50,7 +50,7 @@ To check footprint: before installing, open the plugin from the **Marketplaces**
 
 A marketplace is a repository or directory with a `.claude-plugin/marketplace.json` listing plugins and where to fetch each; it's a catalog, not a hosted store. Add a marketplace once, then install by name (e.g. `commit-commands@claude-plugins-official`). A plugin marketplace is not Claude Marketplace (the claude.com/marketplace website); you can't add that with `/plugin marketplace add`.
 
-Claude Code adds Anthropic's official marketplace the first time you start an interactive terminal session, unless a managed policy blocks it. It does not add the community marketplace on its own.
+Claude Code adds Anthropic's official marketplace the first time you start an interactive terminal session, unless a managed policy blocks it. It does not add the community marketplace on its own. Topic-specific and deprecated Anthropic marketplaces are listed on the `anthropic-marketplaces` page; you can also browse the official marketplace at claude.com/marketplace/plugins.
 
 A plugin is available in a session only when it is present at each layer: **Settings** (marketplaces added and plugins enabled), **Disk** (`~/.claude/plugins/` holds what was fetched and installed), and **Session** (plugins load at startup or on reload).
 

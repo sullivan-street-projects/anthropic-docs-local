@@ -2,203 +2,293 @@
 title: "Claude Code: Best Practices for Agentic Coding"
 source_url: "https://code.claude.com/docs/en/best-practices"
 source_type: "web-extracted"
-fetched_at: "2026-08-02T00:00:00Z"
+fetched_at: "2026-12-15T00:00:00Z"
 category: "engineering"
 ---
 
+
 # Claude Code: Best Practices for Agentic Coding
 
-> Note: `anthropic.com/engineering/claude-code-best-practices` now redirects (308) to the maintained docs version at `code.claude.com/docs/en/best-practices`. This document reflects that current content.
+> Note: `anthropic.com/engineering/claude-code-best-practices` now redirects (308) to the maintained docs version at `code.claude.com/docs/en/best-practices` (live title: "Best practices for Claude Code"). This document is a condensation of that current content, which was rewritten around four ideas: tell Claude what it can't see, give it a check to run, enforce the rules that can't have exceptions, and change a default only when it costs too much.
 
-Claude Code is an agentic coding environment. Unlike a chatbot that answers questions and waits, Claude Code can read files, run commands, make changes, and autonomously work through problems while you watch, redirect, or step away.
+Claude Code is built so that, in most cases, a first plain prompt in a fresh session already does the right thing:
 
-The central constraint behind most best practices: **Claude's context window fills up fast, and performance degrades as it fills.** The context window holds the entire conversation — every message, every file read, every command output. Managing it is the single most important skill.
+- New terminal and VS Code sessions start in [auto mode](https://code.claude.com/docs/en/permission-modes.md#eliminate-prompts-with-auto-mode), so commands run without per-command approval.
+- Claude delegates independent work to subagents and checks in only when it has to.
+- The conversation is compacted automatically before the context window fills.
 
-## Give Claude a Way to Verify Its Work
+This guidance is for when the defaults aren't enough, usually because the project has knowledge, rules, or constraints Claude can't see from the code (a deploy process in someone's head, a file that must never be read, a check that must pass, a budget). When a session goes wrong, it's almost always one of:
 
-Give Claude a check it can run — tests, a build, a screenshot to compare. It's the difference between a session you watch and one you walk away from. Without a check, "looks done" is the only signal, and you become the verification loop.
+| Symptom | Section |
+|---------|---------|
+| Claude built something different, or rediscovers the same fact every session | [Tell Claude what it can't see](#tell-claude-what-it-cant-see) |
+| Claude said it was done and it wasn't | [Give Claude a check to run](#give-claude-a-check-to-run) |
+| Claude did something that must never happen, or skipped a must-always step | [Enforce the rules that can't have exceptions](#enforce-the-rules-that-cant-have-exceptions) |
+| Right result, but too much time, tokens, or permission prompts | [Change a default](#change-a-default) |
 
-A check is anything returning a readable pass/fail signal: a test suite, a build exit code, a linter, a script that diffs output against a fixture, or a browser screenshot compared against a design.
+Org-wide setup lives on a separate page: [Set up Claude Code for your organization](https://code.claude.com/docs/en/admin-setup.md).
 
-Verification strategies:
+## Deterministic and Non-Deterministic Instructions
 
-- **Provide verification criteria** — give explicit example test cases and tell Claude to run the tests after implementing.
-- **Verify UI changes visually** — paste a screenshot, have Claude implement, then screenshot the result and compare/fix differences.
-- **Address root causes, not symptoms** — paste the actual error, fix it, verify the build succeeds, and don't suppress the error.
+1. **Non-deterministic** — you write it, the model reads it and decides (prompt, `CLAUDE.md`, a skill). Usually followed, never guaranteed.
+2. **Deterministic** — you configure it, the harness must execute it (a hook, a deny rule, a managed setting).
 
-How hard the check gates the stop:
+| | Non-deterministic (Claude decides) | Deterministic (Claude Code enforces) |
+|-|-|-|
+| What to do | Prompt, `CLAUDE.md`, skills Claude picks up itself | Hooks, skills only you can start |
+| What it can touch | Auto mode's classifier | Deny rules, the sandbox in strict mode, managed settings |
+| When it's done | A request for evidence, `/goal`, `/code-review` | Tests, typecheck, a `Stop` hook, CI |
+| How much it spends | Effort level, Claude's own pace | `--max-turns` / `--max-budget-usd` with `-p`, a spend limit |
+| Who has the last word | Claude's summary | Branch protection, a person approving the merge |
 
-- **In one prompt:** ask Claude to run the check and iterate in the same message.
-- **Across a session:** set the check as a `/goal` condition; a separate evaluator re-checks after every turn.
-- **As a deterministic gate:** a Stop hook runs your check as a script and blocks the turn from ending until it passes (overridden after 8 consecutive blocks).
-- **By a second opinion:** a verification subagent or dynamic workflow has a fresh model try to refute the result.
+Most of the time, let Claude decide: current models judge well whether a guideline fits the code in front of them. Use the deterministic kind for project-specific "always/never" rules (e.g. never edit `src/gen/`, always run the license-header script). Auto mode already blocks the dramatic things (production deploys, force pushes over others' work).
 
-Have Claude show evidence (test output, the command and its return, a screenshot) rather than asserting success.
+> Tip: if you keep adding emphasis to a `CLAUDE.md` line and Claude still misses it, the line belongs in a hook. Conversely, delete hooks that only encode preferences.
 
-## Explore First, Then Plan, Then Code
+## Tell Claude What It Can't See
 
-Separate research and planning from implementation to avoid solving the wrong problem. Use plan mode. The recommended four-phase workflow:
+Only write down what Claude can't find by reading the repo, or would otherwise rediscover every session. Current models find file layout, conventions, and test frameworks quickly. What they can't find: meeting decisions, a deploy process in one person's head, the env var integration tests need. Test before writing anything down: (1) could it find this by reading the code? (2) would it actually go and look? If both yes, leave it out.
 
-1. **Explore** — Enter plan mode. Claude reads files and answers questions without making changes.
-2. **Plan** — Ask Claude to create a detailed implementation plan. Press `Ctrl+G` to open the plan in your editor for direct editing.
-3. **Implement** — Switch out of plan mode and let Claude code, verifying against its plan and running the test suite.
-4. **Commit** — Ask Claude to commit with a descriptive message and open a PR.
+### Write a Specific Prompt
 
-Plan mode adds overhead. For small, clear-scope tasks (typo, log line, variable rename), ask Claude to do it directly. Planning helps most when the approach is uncertain, the change spans multiple files, or you're unfamiliar with the code. If you could describe the diff in one sentence, skip the plan.
+Name the file, describe the symptom, say what "fixed" looks like, and state any preference between reasonable approaches.
 
-## Provide Specific Context in Your Prompts
+| Instead of | Try |
+|---|---|
+| "fix the login bug" | "users report login fails after the session times out. look at token refresh in src/auth/, write a failing test that reproduces it, then fix it" |
+| "add a calendar widget" | "follow the pattern in HotDogWidget.php and build a calendar widget ... no new libraries" |
 
-The more precise your instructions, the fewer corrections you'll need. Reference specific files, mention constraints, and point to example patterns.
+Hand over what you have: `@path` to include a file, paste a screenshot, or pipe output (`cat error.log | claude -p "what's going on here"`).
 
-- **Scope the task** — specify which file, what scenario, and testing preferences ("cover the edge case where the user is logged out. avoid mocks.").
-- **Point to sources** — direct Claude to what can answer a question ("look through ExecutionFactory's git history and summarize how its api came to be").
-- **Reference existing patterns** — name a good example file to follow.
-- **Describe the symptom** — give the symptom, likely location, and what "fixed" looks like; have Claude write a failing test first, then fix.
+`think step by step` / `be thorough` are ordinary prompt text, not keywords; the main control for thinking is the [effort level](https://code.claude.com/docs/en/model-config.md#adjust-effort-level). One phrase that still helps is **`be ambitious`**: Claude reads requests conservatively, so say so when you want edge cases and natural follow-ons handled (that's scope, which only you know). Vague prompts are fine when exploring.
 
-Vague prompts are useful when exploring ("what would you improve in this file?").
+### Brainstorm with Claude First
 
-### Provide Rich Content
+When you don't know what you want yet, ask Claude to interview you: "Interview me until you could write the spec, then write it to SPEC.md." It asks multiple-choice questions until the answers add up to a spec. Then start a fresh session to build from `SPEC.md` — it doubles as the definition of done for review.
 
-- **Reference files with `@`** — Claude reads the file before responding.
-- **Paste images directly** — copy/paste or drag and drop.
-- **Give URLs** for docs/API references; use `/permissions` to allowlist frequent domains.
-- **Pipe in data** — `cat error.log | claude`.
-- **Let Claude fetch what it needs** — via Bash, MCP tools, or reading files.
+### Keep CLAUDE.md Short
 
-## Configure Your Environment
+[`CLAUDE.md`](https://code.claude.com/docs/en/memory) loads into every session, so every line costs attention on every task. Keep only:
 
-### Write an Effective CLAUDE.md
+- How to confirm work: exact test, typecheck, lint commands, and how to run one test file
+- Places where the code is misleading (an old pattern not to copy, a directory that looks unused but isn't)
+- Decisions not in the repo (error helper, deploy process, what needs migration review)
+- Anything you've had to correct twice
 
-CLAUDE.md is read at the start of every conversation. Run `/init` to generate a starter file, then refine. Keep it short and human-readable — include Bash commands Claude can't guess, code style that differs from defaults, testing instructions, repo etiquette, project-specific architectural decisions, env quirks, and non-obvious gotchas.
+```markdown
+# Commands
+- Install: pnpm install
+- Run one test file: pnpm vitest run path/to/file.test.ts
+- Typecheck: pnpm tsc --noEmit
 
-Exclude anything Claude can infer from code, standard conventions, detailed API docs (link instead), frequently-changing info, and self-evident practices. For each line ask: "Would removing this cause Claude to make mistakes?" If not, cut it — **bloated CLAUDE.md files cause Claude to ignore your actual instructions.**
+# Conventions
+- Use the error helpers in src/lib/errors.ts, never throw raw strings
+- src/legacy/ is still live but don't copy its patterns into new code
 
-- Run `/context` to confirm the file loaded.
-- Tune adherence with emphasis ("IMPORTANT", "YOU MUST").
-- Check it into git so the team can contribute.
-- Import other files with `@path/to/import` syntax.
-- Locations: home (`~/.claude/CLAUDE.md`), project root (`./CLAUDE.md`), personal (`./CLAUDE.local.md`, gitignored), parent dirs (monorepos), and on-demand child directories.
-- For sometimes-relevant domain knowledge, use **skills** instead so they load on demand.
+# Gotchas
+- Integration tests need DATABASE_URL set, see .env.example
+```
 
-### Configure Permissions
+- Run `/context all` to confirm the file loaded.
+- List the typecheck *command* so Claude can check its work; to *enforce* it, use a [`Stop` hook](#enforce-the-check-with-a-stop-hook).
+- `/init` generates a starting version (then mostly remove lines; the memory guide recommends staying under 200). `/doctor` suggests cuts for things derivable from code; `/doctor prompt-audit` flags instructions written for older models, pointing at missing files, or contradicting each other.
+- Personal preferences go in `CLAUDE.local.md` (add to `.gitignore`).
+- If Claude ignores a line, adding IMPORTANT probably won't help: the file is too long or the rule belongs in a hook.
 
-By default Claude requests permission for system-modifying actions. Three ways to reduce interruptions:
+### Scope Rules to One Part of the Codebase
 
-- **Auto mode** — a classifier model reviews commands and blocks only risky ones (scope escalation, unknown infrastructure, hostile-content-driven actions).
-- **Permission allowlists** — permit specific safe tools via `/permissions` (e.g., `npm run lint`, `git commit`).
-- **Sandboxing** — OS-level isolation restricting filesystem and network access (`/sandbox`).
+Put area-specific rules in [`.claude/rules/`](https://code.claude.com/docs/en/memory#path-specific-rules) with a `paths:` filter (e.g. `paths: ["src/api/**/*.ts"]`) so they load only when Claude works there.
 
-### Use CLI Tools
+### Put Team Procedures in Skills
 
-CLI tools are the most context-efficient way to interact with external services. Install `gh` for GitHub (issues, PRs, comments); without it, unauthenticated API requests hit rate limits. Claude can learn unfamiliar CLIs: "Use 'foo-cli-tool --help' to learn about foo tool, then use it to solve A, B, C."
+Team-specific knowledge (release process, incident runbook, doc style) goes in a [skill](https://code.claude.com/docs/en/skills.md) at `.claude/skills/<name>/SKILL.md`. Skills are lighter than `CLAUDE.md`: Claude sees only name and description until the task calls for the full file. Same rule applies: only write what Claude can't find. For workflows with side effects (cutting a release), add `disable-model-invocation: true` so it runs only when you type `/release`.
 
-### Connect MCP Servers
+### Connect the Tools Claude Needs
 
-Run `claude mcp add` to connect external tools (Notion, Figma, databases). Ask Claude to implement features from issue trackers, query databases, analyze monitoring data, or integrate designs.
+Prefer a CLI when the system has one (e.g. signed-in `gh`; point Claude at `--help` for unfamiliar CLIs). Otherwise use [MCP](https://code.claude.com/docs/en/mcp.md): `claude mcp add --transport http notion https://mcp.notion.com/mcp`. Connected servers add tool names/instructions to context even when unused, so turn off unneeded ones in `/mcp`. For typed languages, a [code intelligence plugin](https://code.claude.com/docs/en/plugins/code-intelligence.md) lets Claude jump to definitions.
 
-### Set Up Hooks
+## Give Claude a Check to Run
 
-Hooks run scripts automatically at specific workflow points. Unlike advisory CLAUDE.md instructions, hooks are deterministic. Claude can write hooks for you ("Write a hook that runs eslint after every file edit"). Configure in `.claude/settings.json`; browse with `/hooks`.
+Claude stops when work *looks* done; without a pass/fail check, you become the test suite. With one, Claude makes the change, runs the check, reads failures, and fixes them on its own. A check can be a test file, a build exit code, a linter, a fixture-diff script, or a [browser screenshot](https://code.claude.com/docs/en/chrome.md) next to the mockup. The single most useful `CLAUDE.md` line is often the command that runs it.
 
-### Create Skills
+Strictness options, from Claude-decides to harness-enforced:
 
-Add `SKILL.md` files in `.claude/skills/` to give Claude domain knowledge and reusable workflows. Claude applies them automatically or via `/skill-name`. Use `disable-model-invocation: true` for side-effect workflows you want to trigger manually.
+- **In the prompt** — "run the auth tests after, and keep going until they pass." Works today, no setup.
+- **As a goal** — [`/goal all tests in tests/auth pass and lint is clean`](https://code.claude.com/docs/en/goal): a separate model checks the condition after every turn and sends Claude back until met. Matters mostly for long background runs.
+- **As a Stop hook** — runs your script when Claude tries to end its turn; exit code 2 sends it back. Enforced by the harness, with exceptions (the block limit, structured output matching your schema).
+- **By someone who didn't write the code** — [`/code-review`](https://code.claude.com/docs/en/code-review-local) reviews the diff in a fresh subagent.
 
-### Create Custom Subagents
+Always ask for *evidence* (the command and its output, or the screenshot), not "all tests pass." After Claude says it's done, [`/verify`](https://code.claude.com/docs/en/skills#run-and-verify-your-app) has Claude build and run the app and look at the result.
 
-Define specialized assistants in `.claude/agents/`. They run in their own context with their own allowed tools — useful for tasks that read many files or need focus without cluttering the main conversation. Invoke explicitly: "Use a subagent to review this code for security issues."
+### Review Against Your Spec
 
-### Install Plugins
+"use a subagent to review the rate limiter diff against SPEC.md, check every requirement is implemented and the listed edge cases have tests, report gaps that affect correctness and skip style." Keep `skip style`: a reviewer asked to find problems always finds something, and fixing everything leads to extra abstraction and tests for impossible cases.
 
-Run `/plugin` to browse the marketplace. Plugins bundle skills, hooks, subagents, and MCP servers into one installable unit. For typed languages, install a code intelligence plugin for symbol navigation and error detection.
+### Enforce the Check with a Stop Hook
 
-## Communicate Effectively
+```json
+{
+  "hooks": {
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "pnpm tsc --noEmit 1>&2 || exit 2" } ] }
+    ]
+  }
+}
+```
 
-### Ask Codebase Questions
+Exit code 2 blocks the stop; stderr goes back to Claude as the reason. After **eight blocked stops in a row** with no tool call between them, Claude Code overrides the next block and ends the turn; raise the cap with `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP`.
 
-Use Claude Code for onboarding — ask the questions you'd ask a senior engineer ("How does logging work?", "How do I make a new API endpoint?", "What edge cases does X handle?"). No special prompting required.
+## Enforce the Rules That Can't Have Exceptions
 
-### Let Claude Interview You
+If something must happen every time, make it a hook, a deny rule, or a managed setting. `CLAUDE.md` is for guidelines Claude may decide don't apply. Rules like "Never read .env", "Always run the formatter after editing", "Don't touch migrations" are followed *almost* every time; move the ones where "almost" isn't enough into configuration.
 
-For larger features, start with a minimal prompt and ask Claude to interview you using the `AskUserQuestion` tool — covering technical implementation, UI/UX, edge cases, and tradeoffs — then write a complete spec to SPEC.md. Start a fresh session to execute it. The most useful specs are self-contained: they name files/interfaces, state what's out of scope, and end with an end-to-end verification step.
+### Enforce Steps with Hooks
 
-## Manage Your Session
+[Hooks](https://code.claude.com/docs/en/hooks-guide.md) run at fixed points (before/after a tool call, on stop, at session start). Handler types: shell command (usual), HTTP POST, an MCP tool call, or a `prompt`/`agent` hook (which asks another model, so isn't deterministic). For real enforcement use `command`, `http`, or `mcp_tool`, and add `onFailure: "block"` if the action should be stopped when the hook crashes or times out (e.g. a secret scanner).
 
-Conversations are persistent and reversible.
+- Formatter rule: `PostToolUse` hook matching `Edit|Write` running `npx prettier --write --ignore-unknown "$f"` on `.tool_input.file_path`. To also catch `sed -i` edits, add a hook that scans the working tree.
+- Migrations rule: a `PreToolUse` hook that exits 2 for paths under `migrations/` (ask Claude to write it, then check `/hooks`), plus an `Edit(./migrations/**)` deny rule to cover some shell commands.
+- Don't overdo it: hooks are for zero-exception rules; "Prefer named exports" stays in `CLAUDE.md`.
 
-### Course-Correct Early and Often
+### Limit Access with Permission Rules and the Sandbox
 
-- **`Esc`** — stop Claude mid-action; context is preserved so you can redirect.
-- **`Esc + Esc` or `/rewind`** — open the rewind menu to restore prior conversation/code state.
-- **"Undo that"** — have Claude revert its changes.
-- **`/clear`** — reset context between unrelated tasks.
+[Permission rules](https://code.claude.com/docs/en/permissions.md) control what Claude can run, read, and fetch. `deny` rules hold in every mode, including auto and `bypassPermissions`:
 
-If you've corrected Claude more than twice on the same issue, `/clear` and start fresh with a better prompt. A clean session with a better prompt almost always outperforms a long session with accumulated corrections.
+```json
+{
+  "permissions": {
+    "allow": ["Bash(pnpm tsc --noEmit)"],
+    "ask": ["Bash(git push *)"],
+    "deny": ["Read(./.env)", "Read(./.env.local)", "Read(./secrets/**)"]
+  }
+}
+```
 
-### Manage Context Aggressively
+Rules match tool calls, not intent: `Read` rules also apply to some Bash commands (`cat .env`) but not to a script that opens the file; a `WebFetch` domain deny doesn't stop `curl` unless the sandbox is on. For OS-level filesystem/network limits, enable the [sandbox](https://code.claude.com/docs/en/sandboxing.md) with `/sandbox` (macOS, Linux, WSL2); it picks up `Read` deny and `WebFetch(domain:...)` rules. By default Claude can ask to retry a blocked command outside the sandbox; **strict sandbox mode** (`/sandbox` > Overrides) turns that off.
 
-- Use `/clear` frequently between tasks.
-- Auto-compaction summarizes what matters when approaching limits.
-- Use `/compact <instructions>` for control (e.g., "Focus on the API changes").
-- Use `Esc + Esc` / `/rewind` to summarize part of the conversation.
-- Customize compaction behavior in CLAUDE.md.
-- Use `/btw` for quick questions that shouldn't stay in context.
+> Warning: auto mode is a classifier that can be wrong, can be tuned, and can be disabled by your org, so "never" rules belong in deny rules or hooks.
 
-### Use Subagents for Investigation
+### Choose Who a Rule Applies To
 
-Delegate research with "use subagents to investigate X." They explore in a separate context and report summaries, keeping the main conversation clean. Also usable for verification after implementation.
+- `.claude/settings.local.json` and `~/.claude/settings.json` — yours alone ("Yes, and don't ask again" saves to the local file).
+- `.claude/settings.json` — the repo's, once committed. Deny rules apply immediately; `allow` rules wait until each person accepts the folder trust dialog, and workspace trust also gates when its hooks run.
+- [Managed settings](https://code.claude.com/docs/en/managed-settings.md) — the organization's (admin console, MDM, or `managed-settings.json`); nothing personal overrides them.
 
-### Rewind with Checkpoints
+Keep the enforced set small; at forty hooks/deny rules, most are probably preferences.
 
-Every prompt creates a checkpoint; Claude snapshots files before each change. Restore conversation only, code only, both, or summarize. Tell Claude to try something risky and rewind if it fails. Note: checkpoints only track changes made through Claude's file editing tools — not Bash or external processes. This is not a replacement for git.
+## Change a Default
 
-### Resume Conversations
+Leave defaults alone until a task costs too much time, tokens, or interruptions; then run `/usage` to see where it went. A new session by default: starts interactive terminal/VS Code sessions in auto mode; runs **Claude Opus 5.5 at medium effort** on most plans and providers; delegates to subagents when it sees a reason; compacts as the conversation grows.
 
-Claude Code saves conversations locally. Run `claude --continue` for the most recent session, or `claude --resume` to choose. Name sessions with `/rename` (e.g., `oauth-migration`) and treat them like branches.
+### Change the Permission Mode
 
-## Automate and Scale
+- **Manual mode** — approve every non-read-only edit and command. Safe, but leads to rubber-stamping and stalls when you're away.
+- **`bypassPermissions`** — approves everything deny/ask rules don't cover; only for disposable containers.
+- **[Auto mode](https://code.claude.com/docs/en/permission-modes.md#eliminate-prompts-with-auto-mode)** (default for interactive terminal and VS Code) — a classifier checks actions before they run, focusing on `curl | bash`, production deploys and migrations, force pushes over others' work, sensitive data sent externally, and actions that look driven by content Claude read.
 
-### Run Non-Interactive (Headless) Mode
+Blocked actions appear under **Recently blocked** in `/permissions`, where you can approve a retry. After **3 blocks in a row (or 20 total)**, auto mode pauses and goes back to asking. The sandbox still confines the shell commands it wraps. Saying "don't push until I've reviewed" is treated as a block signal by the classifier, but can be lost on compaction — use a deny rule for anything that matters.
 
-Use `claude -p "prompt"` in CI, pre-commit hooks, or scripts. Output formats: plain text, `--output-format json` (single object with a `result` field), or `--output-format stream-json --verbose` (one JSON object per line). Runs create a resumable session unless you pass `--no-session-persistence`.
+If the classifier keeps blocking routine actions, add entries to `autoMode.allow` or describe trusted infrastructure in `autoMode.environment` (plain English; `/auto-mode-setup` can draft `environment` entries). Keep `"$defaults"` in every list or you replace built-in rules (including `soft_deny` blocks on force pushes and prod deploys). `autoMode` must live in `~/.claude/settings.json`; the classifier ignores it in project settings.
 
-### Run Multiple Claude Sessions
+`Shift+Tab` cycles permission modes (including Manual), or start with `claude --permission-mode manual`. If Manual asks too often, `/fewer-permission-prompts` scans recent transcripts and allowlists common read-only Bash and MCP calls in `.claude/settings.json`.
 
-Parallel approaches by coordination level:
+### Change the Model and Effort
 
-- **Worktrees** — separate CLI sessions in isolated git checkouts so edits don't collide.
-- **Desktop app** — manage multiple local sessions visually, each in its own worktree.
-- **Claude Code on the web** — sessions on Anthropic-managed cloud infrastructure in isolated VMs.
-- **Agent teams** — automated coordination with shared tasks, messaging, and a team lead.
+[Effort](https://code.claude.com/docs/en/model-config.md#adjust-effort-level) is the main control for how long Claude thinks. Claude Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5 default to `medium`. Change with `/effort`:
 
-A fresh context improves code review (Claude won't be biased toward code it just wrote). Use a **Writer/Reviewer pattern**: Session A implements, Session B reviews in fresh context, Session A addresses feedback. Similarly, have one Claude write tests and another write code to pass them.
+- `high` / `xhigh` — when correctness hinges on easily overlooked cases (unfamiliar code, flaky tests, schema changes with many readers).
+- `low` — fast back-and-forth you review anyway (brainstorming, first sketch, small renames).
+- `max` — hard unattended problems (e.g. security vulnerability hunting); tends to overthink ordinary tasks.
+- `ultrathink` in a single prompt — deeper reasoning for one turn without changing the setting.
 
-### Fan Out Across Files
+Model: default Opus 5.5 handles most coding; Sonnet costs less on routine work; `/model fable` for Claude Fable 5.2; Haiku suits simple subagent jobs.
 
-For large migrations/analyses, distribute work across many parallel invocations:
+### Know What Subagents Cost
 
-1. Have Claude generate a task list (e.g., "list all 2,000 Python files that need migrating").
-2. Write a script to loop through the list calling `claude -p` for each, using `--allowedTools` to scope permissions.
-3. Test on a few files, refine the prompt, then run at scale.
+Claude delegates on its own: broad searches go to the built-in Explore agent, side tasks get forked while fork mode is on (default), and subagents run in the background by default. They pay off for parallel independent work, keeping long output out of the main conversation, an independent reviewer, or a reduced toolset. Costs: tokens (same usage pool) and sometimes time (a fresh subagent must regather context). By default it's the same or a smaller model — parallelism or fresh eyes, not a smarter answer.
 
-Integrate into pipelines: `claude -p "<prompt>" --output-format json | your_command`. Use `--verbose` for debugging; turn it off in production.
+To spend less: set `model: haiku` for simple subagents; ask for short summaries; check `/usage` per subagent type; give a custom reviewer in `.claude/agents/` only `tools: Read, Grep, Glob` (harness-enforced read-only).
 
-### Run Autonomously with Auto Mode
+### Keep Cost and Context Down
 
-For uninterrupted execution with background safety checks: `claude --permission-mode auto -p "fix all lint errors"`. A classifier reviews commands, blocking scope escalation, unknown infrastructure, and hostile-content-driven actions. With `-p`, auto mode aborts if the classifier repeatedly blocks (no user to fall back to).
+With a 1M-token window on most current models and auto-compaction, running out is rare, but every request resends the whole conversation (discounted while the cache is warm). [`/usage`](https://code.claude.com/docs/en/costs) on Pro, Max, Ultra, Team, and Enterprise breaks usage down by skill, subagent, plugin, and MCP server, and flags patterns (long context, frequent cache misses) once one passes 10% of usage. Fixes:
 
-### Add an Adversarial Review Step
+- `/clear` between unrelated tasks (`/clear oauth-migration` names the session you're leaving).
+- `/compact` with a focus; note `/compact` is itself a big request, especially after cache expiry.
+- Watch background work: `/loop`, a goal's per-turn check, and subagents keep sending requests.
 
-Before treating work as done, have a subagent review the diff in a fresh context and report gaps. Run the bundled `/code-review` skill for a correctness check, or write your own review prompt naming the work, the plan to check against, and what counts as a finding. Tell the reviewer to flag only gaps affecting correctness or stated requirements — a reviewer asked to find gaps will report some even when the work is sound, and chasing every one leads to over-engineering.
+The prompt cache lasts about **an hour on a subscription** and **five minutes** on an API key, cloud provider, or usage credits; subagents get five minutes unless changed. On the one-hour cache, an idle session past ~200K tokens is compacted shortly before the cache expires.
 
-## Avoid Common Failure Patterns
+## Steer the Session
 
-- **The kitchen sink session** — unrelated tasks pollute context. Fix: `/clear` between unrelated tasks.
-- **Correcting over and over** — failed approaches pollute context. Fix: after two failed corrections, `/clear` and write a better prompt.
-- **The over-specified CLAUDE.md** — important rules get lost in noise. Fix: ruthlessly prune; convert rules to hooks.
-- **The trust-then-verify gap** — plausible code that misses edge cases. Fix: always provide verification; if you can't verify it, don't ship it.
-- **The infinite exploration** — unscoped "investigate" reads hundreds of files. Fix: scope narrowly or use subagents.
+Watch the first minute, press `Esc` the moment Claude drifts, and after two failed corrections run `/clear` and write a better prompt.
 
-## Develop Your Intuition
+- `Esc` — stop mid-action, keep work so far.
+- `/rewind` (or `Esc` twice on an empty prompt) — roll code, conversation, or both back to an earlier prompt; can also summarize stale parts.
+- `/clear` — start over with one new prompt folding in what you learned.
 
-These patterns are starting points, not rules. Sometimes you should let context accumulate, skip planning, or use a vague prompt deliberately. Pay attention to what works — the prompt structure, context, and mode — and build intuition over time about when to be specific vs. open-ended, when to plan vs. explore, and when to clear context vs. let it accumulate.
+Checkpoints cover files edited with Claude's own file tools in the main conversation; Bash-only changes aren't restored. Use alongside git. Also: `/btw` answers a side question without adding to history; `/rename oauth-migration` then `claude --resume oauth-migration` picks up multi-day work (checkpoints included); `claude --continue` resumes the most recent session.
+
+## Let Claude Run Without You
+
+Before a run goes unattended, check:
+
+1. Does it know what done looks like? (goal condition, spec file, failing test)
+2. Can it check its own work? (test suite, `Stop` hook, review step)
+3. What may it touch? (permission rules, `dontAsk`, sandbox, worktree, the one branch it may push)
+4. What stops it? (`--max-turns`, `--max-budget-usd`, a spend limit)
+5. Where does the result go and who signs off? (PR/comment/summary, then a person approving merge/deploy)
+
+### Run Claude from a Script
+
+[`claude -p "prompt"`](https://code.claude.com/docs/en/headless) runs once and exits (CI, git hooks, shell loops). Useful flags:
+
+- `--bare` — skips hooks, skills, MCP servers, and `CLAUDE.md` files; doesn't use your claude.ai login (use `ANTHROPIC_API_KEY`, an `apiKeyHelper` in `--settings`, or cloud provider credentials). Hooks passed with `--settings` don't run under `--bare`.
+- `--append-system-prompt`, `--mcp-config`, `--settings` — pass in what the run needs.
+- `--allowedTools` plus `--permission-mode dontAsk` — pre-approve tools and refuse most other prompting calls.
+- `--output-format json` (single result) or `stream-json` with `--verbose`.
+
+```bash
+for file in $(cat files.txt); do
+  claude --bare -p "Migrate $file to the new logger API and commit. Reply OK or FAIL." \
+    --allowedTools "Read,Edit,Bash(git add *),Bash(git commit *)" \
+    --permission-mode dontAsk \
+    --max-turns 20
+done
+```
+
+Try on three files first. Auto mode works with `-p` via `--permission-mode auto`: a classifier block denies that one action and Claude carries on; repeated blocks don't pause a non-interactive run.
+
+### Start Runs on a Schedule or an Event
+
+Inside a session, [`/loop`](https://code.claude.com/docs/en/scheduled-tasks#run-a-prompt-repeatedly-with-%2Floop) repeats a prompt on an interval (`/loop 15m check CI on this branch, and if it's red ... fix it and push`); each run is another turn in the same session. For work while your laptop is closed, [`/schedule`](https://code.claude.com/docs/en/routines#create-from-the-cli) creates a [cloud scheduled task](https://code.claude.com/docs/en/routines.md) (needs a claude.ai login, not an API key); add a GitHub-event trigger by asking Claude, or an API trigger at claude.ai/code/routines. Protect `main` with a branch rule the task can't bypass, and watch the first few runs.
+
+### Run Sessions in Parallel
+
+- [`claude -w feature-auth`](https://code.claude.com/docs/en/worktrees#start-claude-in-a-worktree) starts a session in a new worktree; the desktop app runs several side by side; cloud sessions run them remotely.
+- Worktrees are fresh checkouts: list needed gitignored files (e.g. `.env`) in `.worktreeinclude` (gitignore syntax; copied, so keep it small). For large dirs use `worktree.symlinkDirectories`, or keep the install command in `CLAUDE.md`.
+- Cleanup: on exiting an unnamed worktree session, Claude Code can remove a worktree it created if `git status` is clean with no new commits (otherwise, or if named with `-n`/`/rename`, it asks). Leftover subagent/background worktrees are auto-removed once older than `cleanupPeriodDays` and holding no work. `claude -p --worktree` runs must be cleaned up manually (`git worktree remove <path>`, `git worktree unlock <path>` if locked).
+- `/batch <instruction>` splits a large mechanical change into 5 to 30 units, shows the plan, then gives each unit its own worktree and PR. [`claude agents`](https://code.claude.com/docs/en/agent-view) (research preview) shows everything running in the background on your machine.
+- A second session is an easy independent reviewer (same idea as `/code-review`).
+
+## What You Can Stop Doing
+
+| Old advice | Why it's gone |
+|---|---|
+| Context window is your main constraint; manage it aggressively | 1M-token windows and automatic compaction make running out rare. `/clear` between tasks is still worth it for focus and cost. |
+| Add IMPORTANT / ALL CAPS to instructions Claude misses | Current models follow plain lines; emphasis causes over-application. Unbendable rules → hook or deny rule; lost lines → shorter file. |
+| Use subagents to protect your context window | Rarely the problem now. Subagents still help for parallelism, noisy output, and independent review, at extra token cost. |
+| Delegate to a subagent for a better answer | Same task, same answer quality. A fresh reviewer helps, which is different. |
+| `think hard` / `think harder` / `be thorough` | Effort is the control; those are ordinary text. `ultrathink` still works for one turn. |
+| Tell Claude to keep going, loop until done, don't be lazy | Current models carry on through agreed tasks; such lines cause over-work. Give a check instead; say `continue` if it stops; use `/goal` or a `Stop` hook for unwatched runs. |
+| Describe architecture and file layout in `CLAUDE.md` | Claude reads the repo itself. |
+
+## Related Resources
+
+- [How Claude Code works](https://code.claude.com/docs/en/how-claude-code-works.md)
+- [Explore the context window](https://code.claude.com/docs/en/context-window.md)
+- [Extend Claude Code](https://code.claude.com/docs/en/features-overview.md)
+- [Choose a permission mode](https://code.claude.com/docs/en/permission-modes.md) / [Configure permissions](https://code.claude.com/docs/en/permissions.md)
+- [Manage costs effectively](https://code.claude.com/docs/en/costs.md)
+- [Run Claude Code programmatically](https://code.claude.com/docs/en/headless.md) / [Cloud scheduled tasks](https://code.claude.com/docs/en/routines.md)
+- [Set up Claude Code for your organization](https://code.claude.com/docs/en/admin-setup.md)

@@ -2,7 +2,7 @@
 title: "Tool Use Guide"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
 source_type: "web-extracted"
-fetched_at: "2026-12-07T00:00:00Z"
+fetched_at: "2026-12-15T00:00:00Z"
 category: "api"
 ---
 
@@ -373,7 +373,7 @@ When you use `tools`, the API automatically includes a special system prompt tha
 | Claude Sonnet 5.5                                                 | 286 tokens  | (not listed) |
 | Claude Sonnet 5                                                   | 354 tokens  | 474 tokens   |
 | Claude Sonnet 4.6                                                 | 497 tokens  | 589 tokens   |
-| Claude Sonnet 4.5                                                 | 496 tokens  | 588 tokens   |
+| Claude Sonnet 4.5 (retired except on Amazon Bedrock `bedrock-runtime`) | 496 tokens  | 588 tokens   |
 | Claude Sonnet 4 (retired except on Google Cloud)                  | 313 tokens  | 315 tokens   |
 | Claude Haiku 5.5                                                  | 286 tokens  | 406 tokens   |
 | Claude Haiku 4.5                                                  | 496 tokens  | 588 tokens   |

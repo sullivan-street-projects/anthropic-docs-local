@@ -2,7 +2,7 @@
 title: "Claude Code Features"
 source_url: "https://code.claude.com/docs/en/features-overview"
 source_type: "manual"
-fetched_at: "2026-12-07T00:00:00Z"
+fetched_at: "2026-12-15T00:00:00Z"
 category: "claude-code"
 ---
 
@@ -142,6 +142,8 @@ Every feature you add consumes context; too much can also add noise that makes C
 | **Subagents**         | When spawned                                    | Fresh context with specified skills, or the parent conversation for a fork                | Isolated from main session                   |
 | **Hooks**             | On trigger                                      | Nothing (runs externally)                                                                 | Zero, unless hook returns additional context |
 
+Run `/mcp` to see each MCP server's connection status and `/context all` to see how many tokens each loaded MCP tool uses; Claude Code reconnects to remote servers automatically if they drop.
+
 *By default, skill descriptions load at session start so Claude can decide when to use them. Set `disable-model-invocation: true` in a skill's frontmatter to keep its description out of Claude's context until you invoke it manually. This reduces context cost to zero for skills you only trigger yourself. For skills you didn't write, set `skillOverrides` in settings to do the same without editing the file.
 
 ## Comparing Similar Features
@@ -237,7 +239,7 @@ Reusable knowledge and invocable workflows:
 Isolated execution contexts:
 
 - Fresh context window; results return summarized to caller
-- Can preload specific skills via `skills:` field
+- Can preload specific skills via `skills:` field (full content loads at launch); can still discover and invoke unlisted project, user, and plugin skills through the Skill tool
 - Do not inherit conversation history from main session
 - Useful when context window is getting full
 - Built-in Explore and Plan agents omit CLAUDE.md and git status for speed; an agent whose definition sets `omitClaudeMd` starts without the user, project, and local CLAUDE.md files
@@ -276,10 +278,9 @@ Coordinate multiple independent Claude sessions working on related tasks:
 
 Features can be defined at multiple levels: user-wide, per-project, via plugins, or through managed policies:
 
-- **CLAUDE.md files** are additive: all levels contribute content simultaneously. When instructions conflict, Claude uses judgment to reconcile them, with more specific instructions typically taking precedence
-- **Skills and subagents** override by name: one definition wins based on priority (managed > user > project for skills; managed > CLI flag > project > user > plugin for subagents)
-- **MCP servers** override by name: local > project > user
-- **Hooks** merge: all registered hooks fire for their matching events regardless of source
+- **CLAUDE.md files** are additive: all levels contribute content simultaneously. When instructions conflict, Claude may follow either one, so keep them consistent
+- **Skills, subagents, and MCP servers** with the same name: only one applies. An organization-deployed one (managed settings) wins; otherwise skills: personal over project (plugin skills are prefixed with the plugin name, so both can be used); subagents: managed > CLI flag > project > user > plugin; MCP servers: local (you, this project) > project (shared) > user (all your projects)
+- **Hooks** merge: all registered hooks fire for their matching events regardless of source (see hook locations for settings that disable some hooks)
 
 ## IDE Integrations
 

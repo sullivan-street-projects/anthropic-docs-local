@@ -2,7 +2,7 @@
 title: "Models Overview"
 source_url: "https://platform.claude.com/docs/en/docs/about-claude/models"
 source_type: "web-extracted"
-fetched_at: "2026-12-07T00:00:00Z"
+fetched_at: "2026-12-15T00:00:00Z"
 category: "api"
 ---
 
@@ -76,13 +76,13 @@ Claude Sonnet 5 moved to legacy when Claude Sonnet 5.5 launched on September 28,
 | **Reliable knowledge cutoff** | May 2026                | Jun 2026                   | Jan 2026                  | Jan 2026                 | Jan 2026                  | Jan 2026                  | May 2025                     | Aug 2025                    | Feb 2025                   | May 2025                                |
 | **Training data cutoff**      | May 2026                | Jun 2026                   | Jan 2026                  | Jan 2026                 | Jan 2026                  | Jan 2026                  | Aug 2025                     | Jan 2026                    | Jul 2025                   | Aug 2025                                |
 
-> **Note:** Claude Sonnet 4.5 (`claude-sonnet-4-5-20250929`) was retired on November 30, 2026 on Anthropic-operated platforms (still available as deprecated on Amazon Bedrock `bedrock-runtime`). Claude Opus 4.5 (`claude-opus-4-5-20251101`) is deprecated and retires January 22, 2027. Claude Opus 4.1 (`claude-opus-4-1-20250805`) was retired on August 5, 2026. Requests to this model now return an error; migrate to Claude Opus 5.5.
+> **Note:** Claude Sonnet 4.5 (`claude-sonnet-4-5-20250929`) was retired on November 30, 2026 on Anthropic-operated platforms (still available as deprecated on Amazon Bedrock `bedrock-runtime`). Claude Opus 4.5 (`claude-opus-4-5-20251101`) is deprecated and retires January 22, 2027. Claude Opus 4.1 (`claude-opus-4-1-20250805`) was retired on August 5, 2026 (still available on Claude Models on Google Cloud (Google managed) and Bedrock). Requests to this model now return an error; migrate to Claude Opus 5.5. Claude Sonnet 4 (`claude-sonnet-4-20250514`) and Claude Opus 4 (`claude-opus-4-20250514`) were retired June 15, 2026 (still available on Claude Models on Google Cloud (Google managed)).
 
 ## Model IDs and Versioning
 
 Every Claude model ID is a pinned snapshot. Models with a date in the ID (for example, `20250929`) are fixed to that specific release. Starting with the Claude 4.6 generation, model IDs use a dateless format that is also a pinned snapshot, not an evergreen pointer. For models before the 4.6 generation, entries in the Claude API alias column are convenience pointers that resolve to a dated model ID.
 
-You can query model capabilities and token limits programmatically with the Models API. The response includes `max_input_tokens`, `max_tokens`, and a `capabilities` object for every available model.
+You can query model capabilities and token limits programmatically with the Models API. The response includes `max_input_tokens`, `max_tokens`, and a `capabilities` object for every available model. Each model also reports `line` (the model line it belongs to, e.g. `opus` for Claude Opus 4.5 and 4.6; `null` when none; read it instead of parsing `id`). `capabilities` also includes `thinking.types.disabled` and `thinking.types.between_tools` (whether the model accepts `thinking: {type: "disabled"}` / `{type: "between_tools"}`; e.g. Claude Sonnet 5.5 supports `between_tools` but not `disabled`), `server_tools` (whether web search and code execution are accepted; not web fetch), the separate top-level `code_execution` (whether code in the code execution tool can call the request's other tools, as in programmatic tool calling; e.g. `false` on Claude Haiku 4.5), and `async_tools` (async tools support; when `false`, a request with the `wait_20261101` tool or a `tool_result` with `status: "running"` returns 400).
 
 ## Platform Availability
 

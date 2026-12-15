@@ -2,7 +2,7 @@
 title: "API Errors"
 source_url: "https://platform.claude.com/docs/en/api/errors"
 source_type: "web-extracted"
-fetched_at: "2026-12-07T00:00:00Z"
+fetched_at: "2026-12-15T00:00:00Z"
 category: "api"
 ---
 
@@ -102,6 +102,10 @@ The official SDKs raise typed exceptions for these errors instead of returning r
 | Every error response, or an error event in a stream | `APIStatusError`                                                                                        |
 | A client timeout                                    | `APITimeoutError`                                                                                       |
 | Every connection failure before a response arrives  | `APIConnectionError`                                                                                    |
+| A connection that drops or stalls in mid-stream     | `httpx2.TransportError` (`httpx2` is the SDK's HTTP library)                                            |
+| Every error in this table except a dropped stream   | `APIError`                                                                                              |
+
+For a status with no row, such as 402, catch `APIStatusError` and compare its `status_code`. In other SDKs, a dropped mid-stream connection surfaces as the runtime's own error (for example, `IOException` in C#, `AnthropicIoException` in Java, any non-nil `err` in Go); in PHP, a server-closed stream can end with no error, so check that a `message_stop` event arrived.
 
 Catch the SDK's typed classes rather than string-matching error messages. Each SDK page documents its full exception hierarchy:
 
