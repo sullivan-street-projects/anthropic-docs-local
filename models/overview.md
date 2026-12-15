@@ -2,7 +2,7 @@
 title: "Claude Models Overview"
 source_url: "https://platform.claude.com/docs/en/about-claude/models/overview"
 source_type: "web-extracted"
-fetched_at: "2026-12-07T00:00:00Z"
+fetched_at: "2026-12-15T00:00:00Z"
 category: "models"
 ---
 
@@ -56,7 +56,7 @@ Claude Fable 5.1 (`claude-fable-5-1`) is Anthropic's most capable widely release
 - Every Claude model ID is a pinned snapshot. Models with a date in the ID (e.g., `20250929`) are fixed to that specific release. Starting with the Claude 4.6 generation, model IDs use a dateless format that is also a pinned snapshot, not an evergreen pointer.
 - Starting with **Claude Sonnet 4.5 and all subsequent models**, Bedrock offers two endpoint types: **global endpoints** (dynamic routing for maximum availability) and **regional endpoints** (guaranteed data routing through specific geographic regions). Google Cloud offers three endpoint types: global endpoints, **multi-region endpoints** (dynamic routing within a geographic area), and regional endpoints.
 - **Claude Platform on AWS** uses the same model IDs as the Claude API (e.g., `claude-opus-4-6`), not Bedrock-style IDs. Model lifecycle on Claude Platform on AWS follows Anthropic's first-party Model deprecations, not Bedrock's.
-- You can query model capabilities and token limits programmatically with the Models API. The response includes `max_input_tokens`, `max_tokens`, and a `capabilities` object for every available model.
+- You can query model capabilities and token limits programmatically with the Models API. The response includes `max_input_tokens`, `max_tokens`, and a `capabilities` object for every available model. Each model also reports `line` (the model line it belongs to, e.g. `opus` for Claude Opus 4.5 and 4.6; `null` when none; read it instead of parsing `id`). `capabilities` also includes `thinking.types.disabled` and `thinking.types.between_tools` (whether the model accepts `thinking: {type: "disabled"}` / `{type: "between_tools"}`; e.g. Claude Sonnet 5.5 supports `between_tools` but not `disabled`), `server_tools` (whether web search and code execution are accepted; not web fetch), the separate top-level `code_execution` (whether code in the code execution tool can call the request's other tools, as in programmatic tool calling; e.g. `false` on Claude Haiku 4.5), and `async_tools` (async tools support; when `false`, a request with the `wait_20261101` tool or a `tool_result` with `status: "running"` returns 400).
 - On Claude Opus 5.5, the `effort` parameter defaults to `medium`; on Claude Fable 5.2, Claude Fable 5.1 and Claude Sonnet 5 it defaults to `high`. Set `effort` explicitly to use a different level. On Claude Opus 5.5, thinking cannot be disabled (`thinking: {"type": "disabled"}` and the manual `enabled` form both return 400) — omit the `thinking` field and steer depth with `effort`; `tool_choice` types `any` and `tool` also return 400 (use `auto` with strict tool use).
 - The Max output values above apply to the synchronous Messages API. On the Message Batches API, Claude Opus 5.5, Opus 5, Sonnet 5.5, Sonnet 5, Haiku 5.5, Opus 4.8, Opus 4.7, Opus 4.6, and Sonnet 4.6 support up to 300K output tokens by using the `output-300k-2026-03-24` beta header.
 - Claude Fable 5.2 and Claude Fable 5.1 use the tokenizer introduced with Claude Opus 4.7; compared to models before Claude Opus 4.7, the same text produces roughly 30% more tokens. The exact increase depends on the content.
@@ -88,9 +88,9 @@ Legacy models remain available. Claude Sonnet 5 moved to legacy when Claude Sonn
 ## Retired Models
 
 - **Claude Sonnet 4.5** (`claude-sonnet-4-5-20250929`) -- retired November 30, 2026 on Anthropic-operated platforms (still available as deprecated on Amazon Bedrock `bedrock-runtime`)
-- **Claude Opus 4.1** (`claude-opus-4-1-20250805`) -- retired August 5, 2026
-- **Claude Sonnet 4** (`claude-sonnet-4-20250514`) -- retired June 15, 2026
-- **Claude Opus 4** (`claude-opus-4-20250514`) -- retired June 15, 2026
+- **Claude Opus 4.1** (`claude-opus-4-1-20250805`) -- retired August 5, 2026 (still available on Claude Models on Google Cloud (Google managed) and Bedrock)
+- **Claude Sonnet 4** (`claude-sonnet-4-20250514`) -- retired June 15, 2026 (still available on Claude Models on Google Cloud (Google managed))
+- **Claude Opus 4** (`claude-opus-4-20250514`) -- retired June 15, 2026 (still available on Claude Models on Google Cloud (Google managed))
 - **Claude Haiku 3** (`claude-3-haiku-20240307`) -- retired April 20, 2026
 - **Claude Sonnet 3.7** (`claude-3-7-sonnet-20250219`) -- retired February 19, 2026
 - **Claude Haiku 3.5** (`claude-3-5-haiku-20241022`) -- retired February 19, 2026
