@@ -624,6 +624,48 @@ function validateIntegrity(manifest) {
     if (activeIds.length > 0 && lifecycleStale === 0) {
       ok("No model-deprecation rows past their retirement date");
     }
+
+    // SDK CHANGELOG -> model pages (half of optimization #27).
+    // The SDK CHANGELOGs are the earliest signal of a launch
+    // ("add claude-opus-5-6, claude-sonnet-5-6, ..."; 2026-12-22). A model ID
+    // added in a release dated within 60 days of last_full_update must be in
+    // models/overview.md and models/deprecations.md, or the launch cascade
+    // was skipped.
+    const depTokens = tokens(dep);
+    const ref = new Date(manifest.last_full_update || Date.now());
+    const sdkAdded = new Map();
+    for (const rel of ["sdks/python/CHANGELOG.md", "sdks/typescript/CHANGELOG.md"]) {
+      const p = path.join(ROOT, rel);
+      if (!fs.existsSync(p)) continue;
+      let recent = false;
+      for (const line of fs.readFileSync(p, "utf-8").split("\n")) {
+        const h = line.match(/^##\s.*\((\d{4}-\d{2}-\d{2})\)/);
+        if (h) {
+          recent = (ref - new Date(h[1])) / 86400000 <= 60;
+          continue;
+        }
+        if (!recent || !/^\*.*\badd\b/i.test(line)) continue;
+        const addPart = line.split(/\bremove\b/i)[0];
+        for (const id of addPart.match(/claude-[a-z0-9-]*\d[a-z0-9-]*/gi) || []) {
+          sdkAdded.set(id.toLowerCase(), rel);
+        }
+      }
+    }
+    let sdkGaps = 0;
+    for (const [id, rel] of sdkAdded) {
+      const missing = [];
+      if (!ovTokens.has(id)) missing.push("models/overview.md");
+      if (!depTokens.has(id)) missing.push("models/deprecations.md");
+      if (missing.length > 0) {
+        warn(
+          `Model launch not cascaded: ${id} added in ${rel} but missing from ${missing.join(" and ")}`,
+        );
+        sdkGaps++;
+      }
+    }
+    if (sdkAdded.size > 0 && sdkGaps === 0) {
+      ok(`SDK CHANGELOG model additions present in model pages (${sdkAdded.size} IDs, last 60 days)`);
+    }
   }
 
   // github-repos index self-consistency.

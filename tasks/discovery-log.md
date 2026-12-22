@@ -298,3 +298,11 @@ Track new sources found per discovery run. Prevents re-discovering or missing so
 - **arXiv**: no new Anthropic-authored papers (near misses are third-party: 2612.22732, 2612.19345).
 - **Not checked**: github-api (org API 403).
 
+### 2026-12-22 - Discovery Run (Phase 2.5, weekly refresh)
+
+- **Added (10 new, Dec 15-21)**: models: opus-5-6-sonnet-5-6 (www.anthropic.com/claude-opus-5-6-and-sonnet-5-6, no /news/ prefix; /news/claude-opus-5-6 redirects there); news: piloting-a-speed-limit, updating-claudes-constitution, expanding-safeguards-ai-research, model-hardware-standard-arm, disrupting-deceptive-recruitment-russia, policy-principles-embedded-evaluators; research: ai-changing-ai-research, aligning-claude, progress-on-flashprove.
+- **Added (3 backlog)**: research: finding-logic-bugs (Dec 2), discovering-vulnerabilities-with-claude (Oct 27), attack-surface-reduction (Oct 20).
+- **Deferred**: Claude Opus 5.6 and Sonnet 5.6 System Card PDF (https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card -> assets.claude.com, 23.6 MB), December risk update PDF (assets.claude.com/5138206b...pdf), Model 8 waiting-period policy (/document/model-8-waiting-period-policy). PDFs not ingested in this run.
+- **Not new**: /features/claude-on-mars (tracked news-claude-on-mars at /mars, which 307-redirects there; temporary redirect, source_url left).
+- **arXiv**: no new Anthropic-authored papers (Dec 2026 hits are third-party papers about Claude; API search 429, used the HTML listing).
+- **Not checked**: github-api (org API 403).

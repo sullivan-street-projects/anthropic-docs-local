@@ -29,15 +29,37 @@ Improvements deferred: N
 
 ## Trends (auto-generated)
 
-Total cycles logged: 15
-Total improvements applied: 14 (this cycle: upstream-check strips leading YAML chrome; baselines for all 35 docs-site sources; same-post slug check)
-Total improvements deferred: 10 (new MEDIUM item #27: CHANGELOG model-removal vs deprecations cross-check)
+Total cycles logged: 16
+Total improvements applied: 15 (this cycle: validate.js warns when an SDK CHANGELOG adds a model ID that the model pages lack)
+Total improvements deferred: 12 (new MEDIUM items #28 stored upstream text for diffs, #29 scripted post discovery)
 Most-improved infrastructure: scripts/validate.js (truncation detection -> PDF-integrity coverage -> model-lineup consistency -> metadata timestamp consistency -> github-repos index self-consistency) / tasks/lessons.md (agent-stall recovery, model-launch cascade, fetch methods)
 Most-informative category: api + models (Fable 5.2 / Mythos 5.2, API version 2026-10-21, thinking/compaction pages split, 128 MB request limit); claude-code (hooks 34 events, MCP skills/tasks, plugin docs split, plugin evals)
 Staleness alerts: agent-sdk-typescript-v2 (github.com/anthropics/agent-sdk) confirmed 404 again (~15th cycle, 246 days stale); threat-intelligence-report-september-2026.md still flagged truncated
-Last cycle: 2026-12-15 - weekly refresh (CC 2.1.340-347, SDKs py 2.21.0 / ts 1.21.0, Dec 9-14 release notes, 15 new posts incl. 7 backlog); 3 applied, 1 deferred. Previous: 2026-12-08 - one-day delta; added scripts/upstream-check.js
+Last cycle: 2026-12-22 - weekly refresh (Opus 5.6 / Sonnet 5.6 launch cascade, CC 2.1.348-355, SDKs py 2.24.0 / ts 1.24.0, 29 docs pages changed upstream, 13 new sources); 1 applied, 2 deferred. Previous: 2026-12-15 - weekly refresh; 3 applied, 1 deferred
 
 ## Entries
+
+### 2026-12-22 - Update: all (Weekly refresh)
+
+Content changes analyzed: 51 files (5 github-raw, 29 docs-site pages, help-center notes, 13 new sources incl. the Opus 5.6 / Sonnet 5.6 launch page)
+Improvements identified: 3
+Improvements applied: 1
+Improvements deferred: 2
+
+**Applied:**
+
+- [sdks/*/CHANGELOG.md: "add claude-opus-5-6, claude-sonnet-5-6, ..." (Dec 21) was the first and clearest launch signal] -> validate.js Layer 4 now warns when a `claude-*` ID on an `add` line of an SDK release from the last 60 days is missing from models/overview.md or models/deprecations.md (closes the "added" half of #27) -> scripts/validate.js
+
+**Deferred:**
+
+- [upstream-check.js flagged 29/35 pages CHANGED with no previous upstream text to diff] -> store the normalised upstream text at `--record` and add `--diff` -> MEDIUM -> item #28
+- [discovery found 3 posts from Oct 20 - Dec 2 that earlier scans missed] -> scripted index discovery with slug/title dedupe -> MEDIUM -> item #29
+
+**Already aligned:**
+
+- Python SDK 2.23.0 agent-toolset hardening (refuse absolute symlinks, control/text-direction characters, paths leaving `workdir`) matches validate.js's `local_path` containment check.
+- Claude Code 2.1.35x "subagent handback" framing (a subagent's report is model output, not user instruction) matches this run's single-writer pattern: agents wrote content files only; the orchestrator recomputed every hash from disk and alone edited manifest.json.
+- research/aligning-claude.md and news/piloting-a-speed-limit.md (staged, reviewable changes with evaluations before rollout) match the refresh contract: the workflow merges only after the validator passes on the merged result.
 
 ### 2026-12-15 - Update: all (Weekly refresh)
 
@@ -99,13 +121,13 @@ Improvements deferred: 1
 - `claude plugin eval` (plugin-evals.md): graders (regex / tool_used / llm / baseline) and a no-plugin baseline mirror optimizations item #24 (self-eval harness), still deferred
 - hooks `onFailure` (fail-closed) matches our "never trust an agent report, verify from disk" reconcile; no infra change
 - Model lineup consistency guard in validate.js caught nothing this cycle (cascade done in one pass)
-Total cycles logged: 15
-Total improvements applied: 13 (this cycle: a model-lifecycle retirement-date staleness check in validate.js)
-Total improvements deferred: 9 (reinforced #18 and #25)
+Total cycles logged: 16
+Total improvements applied: 15 (this cycle: validate.js warns when an SDK CHANGELOG adds a model ID that the model pages lack)
+Total improvements deferred: 12 (new MEDIUM items #28 stored upstream text for diffs, #29 scripted post discovery)
 Most-improved infrastructure: scripts/validate.js (truncation detection → PDF integrity → model-lineup consistency → metadata timestamp consistency → github-repos index self-consistency → relocated-URL lint → model-lifecycle retirement-date staleness) / tasks/lessons.md
 Most-informative category: models this cycle (Fable 5.2/Mythos 5.2 already in the 11-16 base; the live signal was two lifecycle TRANSITIONS — Sonnet 4.5 retired, Opus 4.5 deprecated); release-notes (IPO priced/closed, Terraform provider, Managed Agents on Bedrock, EFS, linked billing, Opus 4.8 fast-mode removal); engineering (Messages API → Rust: shadow-traffic verification mirrors verify-from-disk)
 Staleness alerts: agent-sdk-typescript-v2 (github.com/anthropics/agent-sdk) — not re-fetched (known dead); still escalated for removal (#18). threat-intelligence-report-september-2026.md still flagged truncated. NOTE: the org GitHub API WAS reachable this session (120 repos fetched) — g5tvs2's 11-16 "scoped session 403" did not apply here.
-Last cycle: 2026-12-06 — catch-up after a 6-week scheduler gap; adopted the stranded 11-16 branch as base; 1 code improvement (lifecycle-staleness check), 12 sources auto-added + 3 harvested, 2 model-lifecycle transitions reconciled against live, github-repos regenerated (120), 228/228 hashes verified, 0 errors
+Last cycle: 2026-12-22 - weekly refresh (Opus 5.6 / Sonnet 5.6 launch cascade, CC 2.1.348-355, SDKs py 2.24.0 / ts 1.24.0, 29 docs pages changed upstream, 13 new sources); 1 applied, 2 deferred. Previous: 2026-12-15 - weekly refresh; 3 applied, 1 deferred
 
 ## Entries
 
