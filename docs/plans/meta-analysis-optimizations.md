@@ -310,6 +310,22 @@ Phase 0: Plan (always runs)
 
 **Fix (MEDIUM effort):** In validate.js Layer 4, parse `remove (retired )?<model name>` and `add (support for )?claude-*` lines from the two SDK CHANGELOGs since `last_full_update`, and warn when a removed model is not Retired in `models/deprecations.md`, or an added ID is absent from `models/overview.md`. Needs a name→ID map (for example "Claude Mythos Preview" → `claude-mythos-preview`).
 
+**Update 2026-12-22 (half done):** the "added ID" half is in validate.js: any `claude-*` ID on an `add` line of an SDK CHANGELOG release dated within 60 days of `last_full_update` must appear in `models/overview.md` and `models/deprecations.md`. The removal half (needs the name→ID map) is still open.
+
+### 28. Keep the last verified upstream text, not just its hash (from the 2026-12-22 refresh)
+
+**Lesson:** `upstream-check.js` reported 29 of 35 docs pages CHANGED (a model launch touches most pages), but with only a hash there is nothing to diff against, so every agent compared a full live page with a curated condensation. A stored copy of the normalised upstream text at the last `--record` would turn each CHANGED page into a small upstream-vs-upstream diff.
+
+**Current state:** only `upstream_sha256` is kept; the container is ephemeral, so a cache outside git is lost between runs.
+
+**Fix (MEDIUM effort):** have `--record` write the normalised page to a committed `upstream/<id>.md` (about 2.5 MB, mostly the 1.3 MB Messages reference; could gzip or skip that one) and add `--diff <id>` to print the unified diff against the live page. Exclude `upstream/` from frontmatter/orphan checks in validate.js.
+
+### 29. Scripted anthropic.com index discovery (from the 2026-12-22 refresh)
+
+**Lesson:** this run's discovery found 3 posts from Oct 20 - Dec 2 that earlier weekly scans missed, besides the 9 new ones. Each run re-writes the link extraction and slug/title dedupe by hand.
+
+**Fix (MEDIUM effort):** `scripts/discover-posts.js`: curl /news, /research, /engineering, /institute, extract post links, normalise slugs across /news /research /engineering /features /institute, compare with manifest URLs and names, and print untracked candidates with HTTP status and date.
+
 ---
 
 ## Implementation Plan

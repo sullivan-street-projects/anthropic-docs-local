@@ -248,3 +248,15 @@ Track source-specific failures with resolutions. Review at session start to avoi
 - **Error**: `api.github.com/orgs/anthropics/repos` returned 403 (cloud session scoped to this repository).
 - **Resolution**: Index left at its 2026-12-07 contents and timestamp; not bumped.
 - **Prevention**: Known limit (see lessons.md, 2026-11-16). Refresh the index from a local or unscoped session.
+
+### 2026-12-22 - github-repos-index not refreshed (scoped session)
+
+- **source_id**: github-repos-index
+- **error**: `api.github.com/orgs/anthropics/repos` returns 403 (session scoped to this repository)
+- **resolution**: skipped honestly; `fetched_at` left at 2026-12-07. Same as previous runs.
+
+### 2026-12-22 - arXiv API rate-limited
+
+- **source_id**: research-papers-index
+- **error**: export.arxiv.org API returned 429
+- **resolution**: used the arxiv.org HTML search listing instead; no Anthropic-authored papers found, index left at its real date.
