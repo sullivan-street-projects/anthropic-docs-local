@@ -2,13 +2,13 @@
 title: "Migration Guide"
 source_url: "https://platform.claude.com/docs/en/docs/about-claude/models/migration-guide"
 source_type: "web-extracted"
-fetched_at: "2026-12-15T00:00:00Z"
+fetched_at: "2026-12-22T00:00:00Z"
 category: "api"
 ---
 
 # Claude Migration Guide
 
-> **Update 2026-12-07:** The live Migration guides page is now an index that links to per-model guides: [Claude Fable 5.2 and Claude Mythos 5.2](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide) and [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide). The content below predates that split and was not re-verified against the per-model pages (not mirrored locally). The API version `2026-10-21` migration is covered in `release-notes/api.md`.
+> **Update 2026-12-22:** The live Migration guides page is only an index (plus a "Get help" list of links) pointing to per-model guides: [Claude Fable 5.2 and Claude Mythos 5.2](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide), [Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide), [Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide) and [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide). (On 2026-12-07 the index linked Opus 5.5 and Sonnet 5.5 guides; those links have been replaced by the 5.6 guides.) The content below predates the index split (2026-12-07) and was not re-verified against the per-model pages (not mirrored locally); it does not cover Opus 5.6 or Sonnet 5.6. The API version `2026-10-21` migration is covered in `release-notes/api.md`.
 
 This is a comprehensive guide for migrating to the latest Claude models from previous Claude versions. The guide covers Messages API code migration, with notes that Claude Managed Agents require only model name updates.
 

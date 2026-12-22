@@ -1,23 +1,23 @@
 ---
 title: "Architecture Overview"
-generated_at: "2026-12-15T14:13:23.956Z"
+generated_at: "2026-12-22T14:13:34.534Z"
 generator: "scripts/generate-architecture.js"
 ---
 
 # Anthropic Docs Local - Architecture
 
-> Auto-generated from manifest.json on 2026-12-15
+> Auto-generated from manifest.json on 2026-12-22
 
 ## Overview
 
 | Metric | Value |
 |--------|-------|
-| Total Sources | 262 |
+| Total Sources | 275 |
 | Research Papers | 14 |
 | Categories | 12 |
 | Schema Version | 1.0.0 |
-| Last Full Update | 2026-12-15T00:00:00Z |
-| Last Discovery Run | 2026-12-15T00:00:00Z |
+| Last Full Update | 2026-12-22T00:00:00Z |
+| Last Discovery Run | 2026-12-22T00:00:00Z |
 
 ## Source Types Distribution
 
@@ -25,7 +25,7 @@ generator: "scripts/generate-architecture.js"
 |------|-------|-------------|
 | github-raw | 8 | Direct fetch from GitHub raw URLs |
 | github-api | 1 | GitHub API endpoint parsing |
-| web-extracted | 242 | WebFetch with content extraction |
+| web-extracted | 255 | WebFetch with content extraction |
 | manual | 9 | Agent-synthesized from internal docs |
 | arxiv-pdfs | 2 | Downloaded PDF papers |
 
@@ -33,7 +33,7 @@ generator: "scripts/generate-architecture.js"
 
 | Status | Count | Description |
 |--------|-------|-------------|
-| auto | 233 | High-confidence sources, auto-trusted |
+| auto | 246 | High-confidence sources, auto-trusted |
 | needs-review | 0 | Should be periodically human-verified |
 | human-verified | 0 | Recently verified by human |
 
@@ -161,6 +161,7 @@ generator: "scripts/generate-architecture.js"
 | [Claude Haiku 5.5](../models/claude-haiku-5-5.md) | web-extracted | 0.85 |
 | [Claude Sonnet 5.5](../models/claude-sonnet-5-5.md) | web-extracted | 0.85 |
 | [Claude Fable 5.2 and Claude Mythos 5.2](../models/claude-fable-5-2-mythos-5-2.md) | web-extracted | 0.85 |
+| [Claude Opus 5.6 and Claude Sonnet 5.6](../models/claude-opus-5-6-sonnet-5-6.md) | web-extracted | 0.85 |
 
 ### news
 
@@ -240,6 +241,12 @@ generator: "scripts/generate-architecture.js"
 | [More details on Fable 5’s cyber safeguards and our jailbreak framework](../news/fable-safeguards-jailbreak-framework.md) | web-extracted | 0.85 |
 | [Project Deal: our Claude-run marketplace experiment](../news/project-deal.md) | web-extracted | 0.85 |
 | [Apply for Anthropic’s AI for Science rare disease research grants](../news/rare-disease-research-grants.md) | web-extracted | 0.85 |
+| [Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine](../news/disrupting-deceptive-recruitment-russia.md) | web-extracted | 0.85 |
+| [Expanding our safeguards on AI research](../news/expanding-safeguards-ai-research.md) | web-extracted | 0.85 |
+| [Advancing the Model Hardware Standard with Arm](../news/model-hardware-standard-arm.md) | web-extracted | 0.85 |
+| [Piloting a speed limit on AI self-improvement](../news/piloting-a-speed-limit.md) | web-extracted | 0.85 |
+| [Policy principles for embedding independent evaluators in frontier AI companies](../news/policy-principles-embedded-evaluators.md) | web-extracted | 0.85 |
+| [Updating Claude’s constitution](../news/updating-claudes-constitution.md) | web-extracted | 0.85 |
 
 ### release-notes
 
@@ -340,6 +347,12 @@ generator: "scripts/generate-architecture.js"
 | [LLMs are making formal software verification feasible at a much larger scale](../research/formal-verification.md) | web-extracted | 0.85 |
 | [When AI builds itself](../research/recursive-self-improvement.md) | web-extracted | 0.85 |
 | [Evaluating and mitigating the growing risk of LLM-discovered 0-days](../research/zero-days.md) | web-extracted | 0.85 |
+| [How AI is changing AI research](../research/ai-changing-ai-research.md) | web-extracted | 0.85 |
+| [Sharing our current approach to aligning Claude](../research/aligning-claude.md) | web-extracted | 0.85 |
+| [Using Claude to reduce the attack surface of code](../research/attack-surface-reduction.md) | web-extracted | 0.85 |
+| [Discovering and exploiting vulnerabilities in critical, real-world software with Claude](../research/discovering-vulnerabilities-with-claude.md) | web-extracted | 0.85 |
+| [Finding logic bugs without general-purpose bug oracles](../research/finding-logic-bugs.md) | web-extracted | 0.85 |
+| [Progress on FlashProve: New features and improved efficiency](../research/progress-on-flashprove.md) | web-extracted | 0.85 |
 
 ### sdks
 
@@ -469,7 +482,8 @@ anthropic-docs-local/
 │   ├── claude-opus-5-5.md
 │   ├── claude-haiku-5-5.md
 │   ├── claude-sonnet-5-5.md
-│   └── claude-fable-5-2-mythos-5-2.md
+│   ├── claude-fable-5-2-mythos-5-2.md
+│   └── claude-opus-5-6-sonnet-5-6.md
 ├── news/
 │   ├── claude-code-security.md
 │   ├── detecting-distillation-attacks.md
@@ -544,7 +558,13 @@ anthropic-docs-local/
 │   ├── anthropic-nec.md
 │   ├── fable-safeguards-jailbreak-framework.md
 │   ├── project-deal.md
-│   └── rare-disease-research-grants.md
+│   ├── rare-disease-research-grants.md
+│   ├── disrupting-deceptive-recruitment-russia.md
+│   ├── expanding-safeguards-ai-research.md
+│   ├── model-hardware-standard-arm.md
+│   ├── piloting-a-speed-limit.md
+│   ├── policy-principles-embedded-evaluators.md
+│   └── updating-claudes-constitution.md
 ├── release-notes/
 │   ├── platform.md
 │   ├── api.md
@@ -636,7 +656,13 @@ anthropic-docs-local/
 │   ├── server-firmware-vulnerability.md
 │   ├── formal-verification.md
 │   ├── recursive-self-improvement.md
-│   └── zero-days.md
+│   ├── zero-days.md
+│   ├── ai-changing-ai-research.md
+│   ├── aligning-claude.md
+│   ├── attack-surface-reduction.md
+│   ├── discovering-vulnerabilities-with-claude.md
+│   ├── finding-logic-bugs.md
+│   └── progress-on-flashprove.md
 ├── sdks/
 │   ├── README.md
 │   ├── CHANGELOG.md

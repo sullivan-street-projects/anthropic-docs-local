@@ -2,7 +2,7 @@
 title: "Python SDK README"
 source_url: "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/README.md"
 source_type: "github-raw"
-fetched_at: "2026-12-07T00:00:00Z"
+fetched_at: "2026-12-22T00:00:00Z"
 category: "sdks"
 ---
 # Anthropic SDK for Python
@@ -41,7 +41,7 @@ message = client.messages.create(
             "content": "Hello, Claude",
         }
     ],
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
 )
 print(message.content)
 ```

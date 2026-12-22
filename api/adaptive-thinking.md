@@ -2,15 +2,17 @@
 title: "Adaptive Thinking"
 source_url: "https://platform.claude.com/docs/en/docs/build-with-claude/adaptive-thinking"
 source_type: "web-extracted"
-fetched_at: "2026-12-15T00:00:00Z"
+fetched_at: "2026-12-22T00:00:00Z"
 category: "api"
 ---
 
 # Adaptive Thinking
 
-> **Live page note:** the live docs now split this topic: the "Thinking" overview page covers turning thinking on, reading thinking output, per-model support, `display`, streaming and encryption, while the "Steering thinking" page (formerly Adaptive thinking) covers how Claude decides when to think, effort levels, prompt-based steering, caching, cost and pricing. Sections here on models, display and encryption are retained from the earlier combined page; steering and mechanics sections were updated from the live Steering thinking page.
+> **Live page note (2026-12-22):** the live page is titled "Adaptive thinking" again (URL `build-with-claude/thinking/adaptive`) and was rewritten as a short guide: when to adjust adaptive thinking, what it does, setting effort, steering from the prompt, checking `thinking_tokens`, best practices, considerations, and an availability table. Turning thinking on, `display`, streaming, encryption and per-model defaults live on the "Thinking" overview and "Thinking configuration" reference pages. Sections here on models, display, encryption, caching and pricing are retained from earlier versions of the page; the intro, steering, best-practice, consideration and availability sections reflect the live page.
 
-Claude's thinking is adaptive: the model evaluates each request and determines whether to think and how much. Adaptive thinking is the recommended way to use extended thinking on current models (Claude Fable 5.x, Mythos 5.x, Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 5.5, Sonnet 5, Sonnet 4.6, and Haiku 5.5), and the only thinking mode on Claude Fable 5.x and Claude Mythos 5.x. Instead of manually setting a thinking token budget, adaptive thinking lets Claude dynamically determine when and how much to use extended thinking based on the complexity of each request. Per-model defaults and restrictions are listed under [Supported models](#supported-models).
+Claude's thinking is adaptive: the model evaluates each request and determines whether to think and how much. Adaptive thinking is the recommended way to use extended thinking on current models (Claude Fable 5.x, Mythos 5.x, Opus 5.6, Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 5.6, Sonnet 5.5, Sonnet 5, Sonnet 4.6, and Haiku 5.5), and the only thinking mode on Claude Fable 5.x and Claude Mythos 5.x. Instead of manually setting a thinking token budget, adaptive thinking lets Claude dynamically determine when and how much to use extended thinking based on the complexity of each request. Per-model defaults and restrictions are listed under [Supported models](#supported-models).
+
+You set no token budget, so hard requests get the reasoning they need and routine ones stay fast. It suits traffic that mixes both, and agent work where the need changes from step to step.
 
 > **Tip:** Adaptive thinking can drive better performance than extended thinking with a fixed `budget_tokens` for many workloads, especially bimodal tasks and long-horizon agentic workflows. No beta header is required.
 >
@@ -18,7 +20,7 @@ Claude's thinking is adaptive: the model evaluates each request and determines w
 
 ## Supported Models
 
-Adaptive thinking is supported on the following models. Models numbered 4.7 and higher (for example Opus 5.5, Sonnet 5.5, Fable 5.2 and Fable 5.1, and Haiku 5.5) reject manual `thinking: {type: "enabled"}` with a 400 error; Claude Opus 5.5 and Claude Haiku 5.5 default to `medium` effort (other models default to `high`). The per-model list below was written before the 5.1/5.2/5.5 releases and was not re-extracted for them (see the live Thinking page's per-model table).
+Adaptive thinking is supported on (live page `supportedModels`): `claude-fable-5-2`, `claude-mythos-5-2`, `claude-fable-5-1`, `claude-mythos-5-1`, `claude-fable-5`, `claude-mythos-5`, `claude-mythos-preview`, `claude-opus-5-6`, `claude-opus-5-5`, `claude-opus-5`, `claude-sonnet-5-6`, `claude-sonnet-5-5`, `claude-sonnet-5`, `claude-haiku-5-5`, `claude-opus-4-8`, `claude-opus-4-7`, `claude-opus-4-6`, and `claude-sonnet-4-6`. Models numbered 4.7 and higher reject manual `thinking: {type: "enabled"}` with a 400 error; Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.6, and Claude Haiku 5.5 default to `medium` effort (other models default to `high`). On Claude Opus 5.6 and Claude Sonnet 5.6, adaptive thinking is always on (per the effort page, `thinking: {"type": "disabled"}` returns a 400 error at every effort level, as does `"between_tools"` on Sonnet 5.6). The per-model list below was written before the 5.1/5.2/5.5/5.6 releases and was not re-extracted for them (see the live Thinking configuration reference for each model's default).
 
 - Claude Fable 5.2 (`claude-fable-5-2`), Claude Fable 5.1, Claude Fable 5 (`claude-fable-5`), Claude Mythos 5.x and Claude Mythos 5 (`claude-mythos-5`), adaptive thinking is always on; `thinking: {type: "disabled"}` is not supported. Neither model is available under [zero data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements).
 - Claude Mythos Preview (`claude-mythos-preview`), adaptive thinking is the default; `thinking: {type: "disabled"}` is not supported, and manual `{type: "enabled", budget_tokens: N}` is still accepted.
@@ -36,11 +38,17 @@ Adaptive thinking is supported on the following models. Models numbered 4.7 and 
 
 In adaptive mode, thinking is optional for the model. Claude evaluates the complexity of each request and determines whether and how much to use extended thinking. At the default effort level (`high`), Claude almost always thinks. At lower effort levels, Claude may skip thinking for simpler problems.
 
+With adaptive thinking, Claude weighs how complex the input is and whether reasoning would improve the answer. A factual question can get no thinking block at all, and a multistep problem gets a long one. In one test at the default effort, a question about a capital city took 0–6 thinking tokens; a pricing problem with two options took 90–163.
+
+Adaptive thinking starts over for every request. In a tool loop, Claude can think before the first call, after any result, or not at all, so your code has to handle responses with and without thinking blocks.
+
+**When to adjust adaptive thinking:** when you see long reasoning on requests that don't need it, get a fast, shallow answer to a request that needed care, have a conversation where only some turns are hard, or call a model that answers without thinking unless you ask. By default, Claude thinks as much as the request and the model's default effort call for; keep that until your own tests show too much or too little thinking. Use per-message effort when the right depth changes partway through a cached conversation.
+
 Adaptive thinking also automatically enables interleaved thinking. This means Claude can think between tool calls, making it especially effective for agentic workflows.
 
 ## How to Use Adaptive Thinking
 
-Set `thinking.type` to `"adaptive"` in your API request:
+Set `thinking.type` to `"adaptive"` in your API request. The same request then works on models that think by default and on models that think only when asked (the live examples use `claude-opus-5-6` with `anthropic-version: 2026-10-21`):
 
 ```python
 import anthropic
@@ -101,7 +109,7 @@ Effort is the primary steering lever for thinking. The primary control over whet
 | `max`                                                      | Claude thinks the most readily and at the greatest depth, with no constraint on thinking length. |
 | `xhigh`                                                    | Claude thinks more readily and at greater depth than at `high`, suited to extended exploration.  |
 | `high` (default on most models)                            | Claude thinks on most requests that benefit from it. Provides deep reasoning on complex tasks.   |
-| `medium` (default on Claude Opus 5.5 and Claude Haiku 5.5) | Claude uses moderate thinking. Might skip thinking for simple queries.                           |
+| `medium` (default on Claude Opus 5.6, Opus 5.5, Sonnet 5.6, and Haiku 5.5) | Claude uses moderate thinking. Might skip thinking for simple queries.                           |
 | `low`                                                      | Claude minimizes thinking. Skips thinking for simple tasks where speed matters most.             |
 
 At every level, Claude determines for each request whether to think. In a tool-use loop, the first request after new user input typically carries most of the reasoning, and follow-up requests that only process tool results can skip thinking, including at `xhigh` and `max`. Thinking per request also tends to decrease as a conversation grows longer. No level guarantees a thinking block on every request. Effort is set at `output_config.effort`, not inside the `thinking` object, and level availability varies by model (the effort page is the authority).
@@ -249,11 +257,30 @@ To encourage thinking instead:
 This task involves multistep reasoning. Think carefully before responding.
 ```
 
+On Claude Fable 5.2, Claude Sonnet 5.5, and Claude Haiku 5.5, a prompt doesn't reliably reduce thinking; lower effort instead.
+
+**Model-specific notes (live page):**
+
+- When you ask for only a number at `low` or `medium` effort, Claude Opus 5.6 occasionally skips steps and miscalculates. To prevent that, have the model work out calculations (see Prompting Claude Opus 5.6, "quick calculations").
+- On Claude Sonnet 5.6, asking for a direct answer can cause mistakes in multistep calculations. To reduce that model's thinking, start the conversation with the system prompt text from its prompting guide (Prompting Claude Sonnet 5.6, "migrate from thinking off").
+
 Steering effectiveness can be sensitive to exact wording; if one phrasing doesn't work, try a more direct variant.
 
 **Per-message steering:** appending `"Please think hard before responding."` to a user message encourages Claude to think on that turn; `"Answer directly without deliberating."` discourages it. This is useful when only some requests warrant extended reasoning (for example, an agent harness can append the encouraging phrase on planning steps without touching the system prompt). On Claude Haiku 5.5 and Claude Fable 5.2 the discouraging phrase doesn't reliably reduce thinking; where your platform supports it, use a per-message effort change (beta) instead, which also keeps the prompt cache.
 
 **Verify steering on your workload:** treat prompt-based steering like any prompt change. Compare how often thinking triggers, output token usage, latency, and answer quality with and without the guidance. Steering Claude to think less often might reduce quality on tasks that benefit from reasoning; lowering effort is usually the better first lever because it is a calibrated control.
+
+### Best Practices (live page)
+
+- **Measure before you ship:** Run the same requests with and without a change. Compare how often Claude thinks, output tokens, latency, and answer quality.
+- **Prefer effort to wording:** Effort levels are calibrated, and prompts are sensitive to exact words. If one phrasing has no effect, use a more direct one. Asking for less thinking can lower quality on tasks that need it.
+- **Leave room in the output limit:** At `high` effort and higher, Claude is more likely to use all of `max_tokens`.
+- **Expect less thinking in long conversations:** Thinking for each request tends to drop as a conversation grows, so steer a late, hard turn from the prompt.
+
+### Fixed Budgets and Forced Tool Calls
+
+- **Fixed budgets:** Adaptive thinking takes no `budget_tokens`. To move code that sets one, follow the Extended thinking migration guide.
+- **Forced tool calls:** When `tool_choice` forces a call, the response starts with the call and has no thinking. Some models reject forced tool use.
 
 ### Cost Control
 
@@ -291,3 +318,20 @@ To see how many billed output tokens were spent on internal reasoning, read `usa
 ```
 
 `output_tokens` remains the inclusive, authoritative total used for billing; `output_tokens_details` is a read-only breakdown for observability, always less than or equal to `output_tokens`. When streaming, this breakdown appears only on the final `message_delta` event.
+
+## Availability
+
+Adaptive thinking is available on select models and eligible for zero data retention (restrictions apply to Covered Models) and HIPAA readiness. Applicable endpoint: `/v1/messages`.
+
+- **Messages API:** On by default. `thinking: {"type": "disabled"}` turns it off on models that accept that value. Where it is off by default, set `thinking` to `adaptive`. For each model's default, see Thinking configuration.
+- **Managed Agents:** Always on.
+
+| Platform | Models (Messages API) |
+| :-- | :-- |
+| Claude API | Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Mythos Preview, Opus 5.6, Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 5.6, Sonnet 5.5, Sonnet 5, Sonnet 4.6, Haiku 5.5 (same list for Managed Agents) |
+| Amazon Bedrock | Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Sonnet 5.5, Sonnet 5, Haiku 5.5 |
+| Amazon Bedrock (bedrock-runtime) | Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Fable 5, Opus 5.6, Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 5.6, Sonnet 5.5, Sonnet 5, Sonnet 4.6, Haiku 5.5 |
+| Claude Platform on AWS | Fable 5.2, Fable 5.1, Fable 5, Opus 5.6, Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 5.6, Sonnet 5.5, Sonnet 5, Sonnet 4.6, Haiku 5.5 (also Managed Agents) |
+| Claude Models on Google Cloud (Anthropic managed) | Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Opus 5.6, Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 5.6, Sonnet 5.5, Sonnet 5, Sonnet 4.6, Haiku 5.5 (also Managed Agents) |
+| Claude Models on Google Cloud (Google managed), Microsoft Foundry (hosted on Anthropic) | Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Opus 5.6, Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 5.6, Sonnet 5.5, Sonnet 5, Sonnet 4.6, Haiku 5.5 |
+| Microsoft Foundry (hosted on Azure) | Opus 5.5, Opus 5, Opus 4.8, Sonnet 5.6, Sonnet 5.5, Sonnet 5, Haiku 5.5 |

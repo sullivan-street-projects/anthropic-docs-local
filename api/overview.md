@@ -2,7 +2,7 @@
 title: "API Overview"
 source_url: "https://platform.claude.com/docs/en/api/overview"
 source_type: "web-extracted"
-fetched_at: "2026-12-15T00:00:00Z"
+fetched_at: "2026-12-22T00:00:00Z"
 category: "api"
 ---
 
@@ -44,8 +44,8 @@ For the complete API reference with all endpoints, parameters, and response sche
 
 Choose how to authenticate by where your code runs:
 
-- **On your own computer:** [Sign in with the CLI](https://platform.claude.com/docs/en/manage-claude/authentication#sign-in-with-the-cli) by running `ant auth login`.
-- **In CI or on a server with an identity provider:** Use [Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation).
+- **On your own computer:** [Sign in with the CLI](https://platform.claude.com/docs/en/manage-claude/authentication#sign-in-with-the-cli) by running `ant auth login`. For a direct HTTP request, that section of the Authentication page shows how to get an access token and send it.
+- **In CI or on a server with an identity provider:** Use [Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation). For a direct HTTP request, that page's [Construct the SDK client](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation#construct-the-sdk-client) section shows how to get an access token and send it.
 - **Anywhere else:** For other methods, such as App Attest for an iOS or macOS app or a Developer API key, see [Authentication](https://platform.claude.com/docs/en/manage-claude/authentication). To create a key, see [Get your Claude API key](https://platform.claude.com/docs/en/get-api-key).
 
 To manage an organization through the Admin API or the Compliance API, see [Admin API keys and tokens](https://platform.claude.com/docs/en/manage-claude/admin-api-keys).
@@ -56,7 +56,7 @@ For direct HTTP requests that call Claude, send these headers:
 | ------------------------ | ------------------------------------------------------------------------------------------------ | --------------------------------------------------- |
 | `Authorization`          | `Bearer <token>`, where `<token>` is an access token or a Developer API key                      | Yes, unless `x-api-key` is set                      |
 | `x-api-key`              | A Developer API key. Legacy fallback for `Authorization`. Access tokens don't go in this header. | No                                                  |
-| `anthropic-workspace-id` | ID of the workspace the request runs in (for example, `wrkspc_01AbCdEfGhJkLmNpQrStUvWx`)         | With a Developer API key scoped to the organization |
+| `anthropic-workspace-id` | ID of the workspace the request runs in (for example, `wrkspc_01AbCdEfGhJkLmNpQrStUvWx`). See [Select a workspace](https://platform.claude.com/docs/en/manage-claude/api-keys#select-a-workspace) | With a Developer API key scoped to the organization |
 | `anthropic-version`      | API version (for example, `2026-10-21`)                                                          | Yes                                                 |
 | `content-type`           | `application/json`                                                                               | Yes                                                 |
 
@@ -127,11 +127,11 @@ If you exceed these limits, you'll receive a 413 `request_too_large` error.
 
 The Claude API includes the following headers in its responses:
 
-- `request-id`: A globally unique identifier for the request (for example, `req_018EeWyXxfu5pfWkrYcMdjWG`)
+- `request-id`: A globally unique identifier for the request (for example, `req_018EeWyXxfu5pfWkrYcMdjWG`). Include it when you contact support about a specific request. See [Request ID](https://platform.claude.com/docs/en/api/errors#request-id)
 - `anthropic-organization-id`: The ID of the organization that the request's credential belongs to
 - `anthropic-workspace-id`: The ID of the workspace that the request's credential resolved to, such as `wrkspc_01AbCdEfGhJkLmNpQrStUvWx`. Present even when the workspace is your organization's default workspace
 
-For the rate limit headers, see [Response headers](https://platform.claude.com/docs/en/api/rate-limits#response-headers) in Rate limits.
+For the rate limit headers, see [Response headers](https://platform.claude.com/docs/en/api/rate-limits#response-headers) in Rate limits. For examples that read a response header by name with each SDK, see [Identify the workspace behind an API response](https://platform.claude.com/docs/en/manage-claude/workspaces#identify-the-workspace-behind-an-api-response) on the Workspaces page.
 
 > Claude Platform on AWS adds an AWS request ID (`x-amzn-requestid`) alongside the standard `request-id` header. See [Request IDs](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws#request-ids) for the dual-ID handling pattern.
 

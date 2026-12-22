@@ -2,7 +2,7 @@
 title: "Best Practices: MCP Server Credential Management & Access Control"
 source_url: "https://code.claude.com/docs/en/mcp"
 source_type: "manual"
-fetched_at: "2026-12-15T00:00:00Z"
+fetched_at: "2026-12-22T00:00:00Z"
 category: "claude-code"
 ---
 
@@ -734,7 +734,7 @@ See [claude-code/hooks.md](../claude-code/hooks.md) for the full `Elicitation` a
 
 ### Automatic Reconnection
 
-If an HTTP or SSE server disconnects mid-session, Claude Code automatically reconnects with exponential backoff: up to five attempts, starting at one second and doubling each time. The server appears as pending in `/mcp` while reconnection is in progress. After five failed attempts the server is marked as failed (or as needing authentication) and a notice says whether Claude Code is still retrying in the background (up to about a day); you can reconnect manually from `/mcp`, or run `/mcp reconnect all` to retry every failed or unauthenticated server (v2.1.284+). In `claude -p` and Agent SDK runs the run continues without the server's tools while HTTP/SSE servers keep retrying in the background after transient errors.
+If an HTTP or SSE server disconnects mid-session, Claude Code automatically reconnects with exponential backoff: up to five attempts, starting at one second and doubling each time. The server appears as pending in `/mcp` while reconnection is in progress. After five failed attempts the server is marked as failed (or as needing authentication) and a notice says whether Claude Code is still retrying in the background (up to about a day); you can reconnect manually from `/mcp`, or run `/mcp reconnect all` to retry every failed or unauthenticated server (v2.1.284+). In `claude -p` and Agent SDK runs the run continues without the server's tools while HTTP/SSE servers keep retrying in the background after transient errors (about half an hour, or about a day for some servers); a server that needs sign-in reports `needs-auth` in the SDK, so run `claude mcp login <name>` and start again.
 
 Initial HTTP/SSE connections also retry up to three times on transient errors (5xx, connection refused, timeout). Authentication and not-found errors are not retried, except when a `headersHelper` is the only source of the `Authorization` header (it re-runs and may pick up a fresh credential).
 
@@ -742,7 +742,7 @@ A remote server you've used before can show a `cached` status in `/mcp` (tool li
 
 As of v2.1.191, capability discovery requests (`tools/list`, `prompts/list`, `resources/list`) also retry transient errors up to three times with short backoff.
 
-Stdio servers are local processes and are not reconnected automatically.
+Stdio servers are local processes and are not reconnected automatically in an interactive session: an exited or failed stdio server is marked failed until you select **Reconnect** in `/mcp`. In `claude -p` and Agent SDK sessions, a stdio server that exited mid-session is started again on the next call to one of its tools; one that failed to start is skipped for the run (a failing plugin-provided server is skipped by new runs for 15 minutes).
 
 ### Idle Timeout
 

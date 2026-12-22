@@ -2,7 +2,7 @@
 title: "Vision API"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/vision"
 source_type: "web-extracted"
-fetched_at: "2026-12-15T00:00:00Z"
+fetched_at: "2026-12-22T00:00:00Z"
 category: "api"
 ---
 
@@ -57,7 +57,7 @@ with open("image.jpg", "rb") as f:
     image_data = base64.standard_b64encode(f.read()).decode("utf-8")
 
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[
         {
@@ -91,7 +91,7 @@ const client = new Anthropic();
 const imageData = fs.readFileSync("image.jpg").toString("base64");
 
 const message = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [
     {
@@ -143,7 +143,7 @@ Provide a publicly accessible URL. Anthropic fetches the image server-side:
 
 ```python
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[
         {
@@ -228,7 +228,7 @@ The following table shows the visual-token cost for several image sizes on each 
 | 2000x1500 px (3 MP)    | 1269x952 px                 | 1564            | Not resized                 | 3888            |
 | 3840x2160 px (8.29 MP) | 1456x819 px                 | 1560            | 2576x1449 px                | 4784            |
 
-To estimate cost, multiply the token count by the model's per-token price. Example from the live page: at Claude Haiku 4.5's $1 per million input tokens (standard tier), the 1000x1000 image costs about $1.30 per thousand images; at Claude Opus 5.5's $4 per million (high-resolution tier), the same image costs about $5.18 per thousand and the 4K image about $19.14 per thousand.
+To estimate cost, multiply the token count by the model's per-token price. Example from the live page: at Claude Haiku 4.5's $1 per million input tokens (standard tier), the 1000x1000 image costs about $1.30 per thousand images; at Claude Opus 5.6's $4 per million (high-resolution tier), the same image costs about $5.18 per thousand and the 4K image about $19.14 per thousand.
 
 High-resolution images can use up to roughly three times more visual tokens than the same image on a standard-tier model. If you don't need the additional fidelity (computer use, screenshot understanding, dense documents), downsample images before sending to control token costs. To minimize latency and simplify coordinate-based workflows, prefer resizing images before uploading them.
 
@@ -238,7 +238,7 @@ Send multiple images in a single request by including multiple image content blo
 
 ```python
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[
         {
@@ -292,12 +292,22 @@ For bounding boxes, points, and pixel coordinates, see [Coordinates and bounding
 - **Healthcare**: Not a substitute for professional medical image interpretation or diagnosis. Although Claude can analyze general medical images, it is not designed to interpret complex diagnostic scans such as CTs or MRIs.
 - **Image generation**: Claude cannot generate, edit, create, or modify images. It is an image understanding model only.
 
+## Turn Off Images and PDFs by URL
+
+An organization admin can turn off **Allow images and PDFs by URL** on the [Capabilities](https://platform.claude.com/settings/capabilities) page of the Claude Console. The setting is on by default, and a change can take up to an hour to apply. With the setting off:
+
+- A Messages API request that includes an image or PDF with a `url` source fails with the error code `organization_media_urls_disabled`.
+- In a message batch, each such request gets an `errored` result.
+- In a Claude Managed Agents session, the agent continues without any image or PDF that has a `url` source, including one sent before the setting was turned off. The agent doesn't get a dropped file back when the setting is turned on again, so send it again in a new message.
+
+Base64-encoded and `file_id` sources keep working. The setting is available only on the Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed). The **Capabilities** page has separate settings for web search, web fetch, and the MCP connector.
+
 ## FAQ
 
 | Question                              | Answer                                                                                                                        |
 | :------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------- |
 | What file types are supported?        | JPEG, PNG, GIF, WebP                                                                                                          |
-| Can Claude read images from URLs?     | Yes, via `"source": {"type": "url", "url": "..."}`                                                                            |
+| Can Claude read images from URLs?     | Yes, via `"source": {"type": "url", "url": "..."}`. An organization admin can turn off images by URL                         |
 | What are the size limits?             | API: 10 MB per image (5 MB on Bedrock). claude.ai: 10 MB per image                                                            |
 | How many images can I send?           | API: up to 600 per request (100 for 200k-token context models). claude.ai: up to 20 per turn                                  |
 | Does Claude receive image metadata?   | No. EXIF data and other metadata are stripped and not processed                                                               |

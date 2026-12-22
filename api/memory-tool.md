@@ -2,7 +2,7 @@
 title: "Memory Tool"
 source_url: "https://platform.claude.com/docs/en/docs/agents-and-tools/tool-use/memory-tool"
 source_type: "web-extracted"
-fetched_at: "2026-12-15T00:00:00Z"
+fetched_at: "2026-12-22T00:00:00Z"
 category: "api"
 ---
 
@@ -16,7 +16,7 @@ The memory tool operates client-side: Claude requests file operations, and your 
 
 This feature is eligible for Zero Data Retention (ZDR; excludes Covered Models, see the API and data retention page) and for HIPAA readiness. When your organization has a ZDR arrangement, data sent through this feature is not stored after the API response is returned. Memory storage is client-side, so you control data retention.
 
-The memory tool is generally available on every model (Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 and earlier supported models) on the Claude API, Amazon Bedrock, Claude Platform on AWS, Claude Models on Google Cloud, and Microsoft Foundry.
+The memory tool is generally available on every model (the live page's supported models include Claude Fable 5.2, Mythos 5.2, Opus 5.6, Sonnet 5.6, Opus 5.5, Sonnet 5.5, Haiku 5.5 and earlier models back to Opus 4.5 and Haiku 4.5) on the Claude API, Amazon Bedrock (including bedrock-runtime), Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed and Google managed), and Microsoft Foundry.
 
 ## Use Cases
 
@@ -119,7 +119,7 @@ curl https://api.anthropic.com/v1/messages \
   -H anthropic-version: 2026-10-21 \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 2048,
     "messages": [
       {
@@ -140,7 +140,7 @@ curl https://api.anthropic.com/v1/messages \
 client = anthropic.Anthropic()
 
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=2048,
     messages=[
         {
@@ -160,7 +160,7 @@ print(message)
 const anthropic = new Anthropic();
 
 const message = await anthropic.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 2048,
   messages: [
     {
@@ -190,7 +190,7 @@ client = anthropic.Anthropic()
 memory = BetaLocalFilesystemMemoryTool(base_path="./memory")
 
 runner = client.beta.messages.tool_runner(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[
         {
@@ -218,7 +218,7 @@ const backend = await BetaLocalFilesystemMemoryTool.init("./memory");
 const memory = betaMemoryTool(backend);
 
 const runner = client.beta.messages.toolRunner({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [
     {
@@ -271,7 +271,7 @@ Use human-readable sizes (for example `5.5K`, `1.2M`), exclude hidden items (fil
 
 **For files:** Return file contents with a header and line numbers. Line numbers should be 6 characters wide, right-aligned with space padding, tab-separated from content, 1-indexed. Files with more than 999,999 lines should return an error: `"File {path} exceeds maximum line limit of 999,999 lines."`. The header is `Here's the content of {path} with line numbers:`.
 
-The first `view` of `/memories` on an empty store is not an error. The SDKs' local-filesystem memory tools create the memory root before Claude's first call and return the listing header followed by a single size-and-path line for the empty directory itself.
+The first `view` of `/memories` on an empty store is not an error. Where your SDK ships a local-filesystem memory tool (`BetaLocalFilesystemMemoryTool`), it creates the memory root before Claude's first call and returns the listing header followed by a single size-and-path line for the empty directory itself.
 
 Claude's tool description also says that `view` displays image files (`.jpg`, `.jpeg`, and `.png`) and truncates the text view of files longer than 16,000 characters.
 

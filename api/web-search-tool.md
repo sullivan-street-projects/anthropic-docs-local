@@ -2,7 +2,7 @@
 title: "Web Search Tool"
 source_url: "https://platform.claude.com/docs/en/docs/agents-and-tools/tool-use/web-search-tool"
 source_type: "web-extracted"
-fetched_at: "2026-12-15T00:00:00Z"
+fetched_at: "2026-12-22T00:00:00Z"
 category: "api"
 ---
 
@@ -28,7 +28,7 @@ For web search's Zero Data Retention eligibility and the related `allowed_caller
 
 ## Supported Models
 
-Web search is available on every model. The live page's supported-model list: Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Mythos Preview, Opus 5.5, Opus 5, Sonnet 5.5, Sonnet 5, Haiku 5.5, Haiku 4.5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 4.6, Opus 4.5. For model support, the live page now points to the Tool reference.
+Web search is available on every model. The live page's supported-model list: Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Mythos Preview, Opus 5.6, Opus 5.5, Opus 5, Sonnet 5.6, Sonnet 5.5, Sonnet 5, Haiku 5.5, Haiku 4.5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 4.6, Opus 4.5. For model support, the live page now points to the Tool reference.
 
 To check whether a model accepts web search before you send a request, read its `capabilities.server_tools.web_search.supported` value from the Models API.
 
@@ -72,6 +72,8 @@ Zero Data Retention and HIPAA readiness: `web_search_20260209` and later version
 
 ## Usage
 
+> **Note:** Web search is enabled for your organization unless an administrator has disabled it in the Claude Console (Settings > Capabilities), where they can also restrict which domains it searches. If it's disabled, a Messages API request that includes the tool fails with a 400 `invalid_request_error` that says web search is not enabled, rather than an error code inside a search result. For how your organization's web search settings apply in Claude Managed Agents sessions, see Restrict web search and web fetch domains.
+
 ### Basic Web Search
 
 **cURL:**
@@ -82,7 +84,7 @@ curl https://api.anthropic.com/v1/messages \
     --header "anthropic-version: 2026-10-21" \
     --header "content-type: application/json" \
     --data '{
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
         "max_tokens": 1024,
         "messages": [
             {
@@ -104,7 +106,7 @@ curl https://api.anthropic.com/v1/messages \
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "What's the weather in NYC?"}],
     tools=[{"type": "web_search_20250305", "name": "web_search", "max_uses": 5}],
@@ -118,7 +120,7 @@ print(response)
 const client = new Anthropic();
 
 const response = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [
     {
@@ -144,7 +146,7 @@ console.log(response);
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     messages=[
         {
