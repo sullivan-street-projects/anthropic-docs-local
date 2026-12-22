@@ -2,7 +2,7 @@
 title: "Claude Code Features"
 source_url: "https://code.claude.com/docs/en/features-overview"
 source_type: "manual"
-fetched_at: "2026-12-15T00:00:00Z"
+fetched_at: "2026-12-22T00:00:00Z"
 category: "claude-code"
 ---
 
@@ -134,7 +134,7 @@ Every feature you add consumes context; too much can also add noise that makes C
 
 | Feature               | When It Loads                                   | What Loads                                                                                | Context Cost                                 |
 | --------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------- | -------------------------------------------- |
-| **CLAUDE.md**         | Session start                                   | Full content                                                                              | Every request                                |
+| **CLAUDE.md**         | Session start                                   | Content of each file that loads at session start (managed, user, project levels)          | Every request                                |
 | **Output styles**     | Session start, and again when you switch styles | The active style's full instructions; nothing for the Default style                       | Every request                                |
 | **Skills**            | Session start + when used                       | Descriptions at start, full content when used                                             | Low (descriptions every request)*            |
 | **MCP servers**       | Session start                                   | Tool names and server instructions; full schemas on demand (tool search is on by default) | Low until a tool is used                     |

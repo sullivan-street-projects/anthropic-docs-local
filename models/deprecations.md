@@ -2,7 +2,7 @@
 title: "Model Deprecations"
 source_url: "https://platform.claude.com/docs/en/about-claude/model-deprecations"
 source_type: "web-extracted"
-fetched_at: "2026-12-15T00:00:00Z"
+fetched_at: "2026-12-22T00:00:00Z"
 category: "models"
 ---
 
@@ -48,7 +48,7 @@ To identify usage of deprecated models:
 
 ## Model Status
 
-**Note:** Claude Mythos Preview (`claude-mythos-preview`) is deprecated. To migrate to Claude Mythos 5 (`claude-mythos-5`), see the migration guide.
+Current and recently retired models are listed in the following table with their status:
 
 | API Model Name               | Current State | Deprecated         | Tentative Retirement Date          |
 | :--------------------------- | :------------ | :----------------- | :--------------------------------- |
@@ -59,6 +59,7 @@ To identify usage of deprecated models:
 | `claude-fable-5`             | Active        | N/A                | Not sooner than June 9, 2027       |
 | `claude-mythos-5`            | Active        | N/A                | Not sooner than June 9, 2027       |
 | `claude-mythos-preview`      | Deprecated    | June 9, 2026       | To be announced                    |
+| `claude-opus-5-6`            | Active        | N/A                | Not sooner than December 21, 2027  |
 | `claude-opus-5-5`            | Active        | N/A                | Not sooner than September 22, 2027 |
 | `claude-opus-5`              | Active        | N/A                | Not sooner than July 24, 2027      |
 | `claude-opus-4-8`            | Active        | N/A                | Not sooner than May 28, 2027       |
@@ -67,6 +68,7 @@ To identify usage of deprecated models:
 | `claude-opus-4-5-20251101`   | Deprecated    | November 23, 2026  | January 22, 2027                   |
 | `claude-opus-4-1-20250805`   | Retired       | June 5, 2026       | August 5, 2026                     |
 | `claude-opus-4-20250514`     | Retired       | April 14, 2026     | June 15, 2026                      |
+| `claude-sonnet-5-6`          | Active        | N/A                | Not sooner than December 21, 2027  |
 | `claude-sonnet-5-5`          | Active        | N/A                | Not sooner than September 28, 2027 |
 | `claude-sonnet-5`            | Active        | N/A                | Not sooner than June 30, 2027      |
 | `claude-sonnet-4-6`          | Active        | N/A                | Not sooner than February 17, 2027  |
@@ -84,11 +86,13 @@ To identify usage of deprecated models:
 
 On November 23, 2026, Anthropic notified developers using Claude Opus 4.5 of its upcoming retirement on the Claude API.
 
-| Retirement Date  | Deprecated Model           | Recommended Replacement |
-| :--------------- | :------------------------- | :---------------------- |
-| January 22, 2027 | `claude-opus-4-5-20251101` | `claude-opus-5-5`       |
+| Retirement Date  | Deprecated Model           | Recommended Replacement                |
+| :--------------- | :------------------------- | :------------------------------------- |
+| January 22, 2027 | `claude-opus-4-5-20251101` | `claude-opus-5-6` or `claude-opus-5-5` |
 
-This retirement includes `claude-opus-4-5`, the same model's ID without a date. To migrate, see "Migrating from Claude Opus 4.5 or earlier" in the Claude Opus 5.5 migration guide.
+This retirement includes `claude-opus-4-5`, the same model's ID without a date.
+
+Move to Claude Opus 5.6. If your organization can't meet that model's [data retention requirement](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide?from-model=opus-4-5#data-retention), move to Claude Opus 5.5 instead. The [Claude Opus 5.6 migration guide](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#migrating-from-claude-opus-45) lists what to change; most of those changes also apply to Claude Opus 5.5. For how the two differ, see [What's new in Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6).
 
 ### 2026-09-30: Claude Sonnet 4.5 model
 
@@ -98,9 +102,9 @@ On September 30, 2026, Anthropic notified developers using Claude Sonnet 4.5 of 
 
 | Retirement Date   | Deprecated Model             | Recommended Replacement |
 | :---------------- | :--------------------------- | :---------------------- |
-| November 30, 2026 | `claude-sonnet-4-5-20250929` | `claude-sonnet-5-5`     |
+| November 30, 2026 | `claude-sonnet-4-5-20250929` | `claude-sonnet-5-6`     |
 
-This retirement includes `claude-sonnet-4-5`, the same model's ID without a date.
+This retirement includes `claude-sonnet-4-5`, the same model's ID without a date. To migrate, see the [Claude Sonnet 5.6 migration guide](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#migrating-from-sonnet-45).
 
 ### 2026-06-05: Claude Opus 4.1 model
 
@@ -169,7 +173,7 @@ On April 14, 2026, Anthropic notified developers using Claude Sonnet 4 and Claud
 
 ## API Parameter Deprecations
 
-Anthropic occasionally deprecates request parameters that no longer apply to current models. A new model can reject a deprecated parameter, and a new API version can remove it for every model. Most SDKs keep deprecated parameters in their request types so existing code continues to type-check. The Python SDK (v1.0 and later) removes `temperature`, `top_p`, and `top_k`, so passing them raises a `TypeError`.
+Anthropic occasionally deprecates request parameters that no longer apply to current models. A new model can reject a deprecated parameter, and a new API version can remove it for every model.
 
 | Parameter                       | Status                              | Behavior                                                                                                                                      | Recommended Replacement                         |
 | :------------------------------ | :---------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------- |

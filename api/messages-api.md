@@ -2,7 +2,7 @@
 title: "Messages API"
 source_url: "https://platform.claude.com/docs/en/api/messages"
 source_type: "web-extracted"
-fetched_at: "2026-12-15T00:00:00Z"
+fetched_at: "2026-12-22T00:00:00Z"
 category: "api"
 ---
 
@@ -56,6 +56,8 @@ The model to use for the response. Available models:
 
 | Model                 | Model ID                                                                                                                |
 | :-------------------- | :---------------------------------------------------------------------------------------------------------------------- |
+| Claude Opus 5.6       | `claude-opus-5-6`                                                                                                       |
+| Claude Sonnet 5.6     | `claude-sonnet-5-6`                                                                                                     |
 | Claude Fable 5.2      | `claude-fable-5-2`                                                                                                      |
 | Claude Mythos 5.2     | `claude-mythos-5-2`                                                                                                     |
 | Claude Opus 5.5       | `claude-opus-5-5`                                                                                                       |
@@ -185,6 +187,8 @@ Provided by the user after executing a tool:
 ```
 
 The `content` field can be a string or an array of content blocks (text, image).
+
+Optional `status` (`"running"`, `"completed"`, or `"failed"`) gives the state of the tool call after this result. `running` keeps the call open so later `user` messages can send more results for it; it works only for a custom tool the request defines, called directly by the model (not from code execution), and the request must then declare the `wait_20261101` tool. `failed` means the same as `is_error: true`; `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
 
 ### Thinking Block
 
@@ -359,8 +363,9 @@ Built-in tools are versioned and specified by `type` rather than `name` and `inp
 | Tool           | Type(s)                                                                                        | Description                                                                                                                              |
 | :------------- | :--------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------- |
 | Web Search     | `web_search_20260318` (also `web_search_20260209`, `web_search_20250305`)                      | Search the web. Options: `max_uses`, `allowed_domains`, `blocked_domains`, `user_location`, `response_inclusion` (`"full"`/`"excluded"`) |
-| Web Fetch      | `web_fetch_20260318` (also `web_fetch_20260309`, `web_fetch_20260209`, `web_fetch_20250910`)   | Fetch content from URLs. Options: `max_content_tokens`, `allowed_domains`, `blocked_domains`, `use_cache`                                |
+| Web Fetch      | `web_fetch_20260318` (also `web_fetch_20260309`, `web_fetch_20260209`, `web_fetch_20250910`)   | Fetch content from URLs. Options: `max_content_tokens`, `allowed_domains`, `blocked_domains`, `use_cache`, `citations`, `url_sources`     |
 | Code Execution | `code_execution_20260521` (REPL state persistence; also `_20260120`, `_20250825`, `_20250522`) | Sandboxed code execution environment                                                                                                     |
+| Wait           | `wait_20261101` (name `wait`)                                                                  | Called when the model has nothing to do until a `running` tool call has a result. Option: `max_wait_seconds` (1-86400; not enforced by the API) |
 | Text Editor    | `text_editor_20250728` (also `_20250429`, `_20250124`)                                         | File viewing and editing. Option: `max_characters`                                                                                       |
 | Bash           | `bash_20250124`                                                                                | Shell command tool                                                                                                                       |
 | Memory         | `memory_20250818`                                                                              | Memory tool                                                                                                                              |
@@ -401,7 +406,7 @@ Cache control can be applied to system prompts, messages, tool definitions, and 
   "id": "msg_013Zva2CMHLNnXjNJJKqJ2EF",
   "type": "message",
   "role": "assistant",
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "content": [{ "type": "text", "text": "Hello! How can I help you today?" }],
   "stop_reason": "end_turn",
   "stop_sequence": null,
@@ -440,6 +445,7 @@ Top-level response fields: `id`, `type` (`"message"`), `role` (`"assistant"`), `
 | `"pause_turn"`                    | Long-running turn paused; send the response back as-is to continue |
 | `"refusal"`                       | Policy violation handled by streaming classifiers                  |
 | `"model_context_window_exceeded"` | Exceeded the model's context window                                |
+| `"schema_enforcement_failed"`     | Output didn't match the schema of your output format or strict tool; discard the response and don't run its tool calls |
 
 ### Stop Details
 
@@ -484,7 +490,7 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
   -H 'anthropic-version: 2026-10-21' \
   -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "tools": [...],
     "messages": [...]
   }'
@@ -510,13 +516,13 @@ The token counting endpoint accepts the same request-shaping parameters as the M
 
 On the Messages API, some errors carry an `error.details.error_code` in the response body (on a streaming call these apply only to rejections before the stream starts). Examples by HTTP status:
 
-- 400: `available_tools_limit_exceeded`, `claude_code_version_too_old`, `claude_code_key_creator_not_member`, `cmek_key_disabled`, `cmek_key_network_blocked`, `compaction_*` (for example `compaction_block_misplaced`, `compaction_incomplete_turn`, `compaction_signature_invalid`), `image_dimensions_too_large`, `inference_geo_required` (no `inference_geo` and no usable workspace default), `media_download_failed` / `media_processing_failed` (image or document blocks that can't be downloaded or processed; `details.paths` lists them), `organization_on_hold`, `organization_url_fetch_disabled`, `request_body_encoding_invalid` / `request_body_encoding_unsupported`, `request_json_values_limit_exceeded` (too many JSON values in the body), `thread_*` (for example `thread_already_continued`, `thread_fingerprint_mismatch`), `tool_name_conflict`, `tool_reference_unresolved`, `user_profile_required`
+- 400: `available_tools_limit_exceeded`, `claude_code_version_too_old`, `claude_code_key_creator_not_member`, `cmek_key_disabled`, `cmek_key_network_blocked`, `cmek_not_approved` (Anthropic has not approved, or has paused or withdrawn approval of, customer-managed encryption keys for the organization, project, or user profile), `compaction_*` (for example `compaction_block_ambiguous`, `compaction_block_misplaced`, `compaction_content_mismatch`, `compaction_incomplete_turn`, `compaction_nothing_to_summarize`, `compaction_signature_invalid`, `compaction_too_many_tool_references`, `compaction_tool_changes_mismatch`), `image_dimensions_too_large`, `inference_geo_required` (no `inference_geo` and no usable workspace default), `media_download_failed` / `media_processing_failed` (image or document blocks that can't be downloaded or processed; `details.paths` lists them), `organization_on_hold`, `organization_url_fetch_disabled`, `request_body_encoding_invalid` / `request_body_encoding_unsupported`, `request_json_values_limit_exceeded` (too many JSON values in the body), `thread_*` (for example `thread_already_continued`, `thread_continue_in_flight`, `thread_fingerprint_mismatch`, `thread_unsupported_request`), `tool_name_conflict`, `tool_reference_unresolved`, `user_profile_required`
 - 402: `linked_organization_billing_unavailable`, `linked_organization_spend_limit_reached`
-- 403: `linked_billing_required` (organization may only send requests billed to a customer through Linked billing), `user_profile_billing_not_authorized`, `user_profile_not_billable`
+- 403: `linked_billing_required` (organization may only send requests billed to a customer through Linked billing), `organization_media_urls_disabled` (an admin turned off URL sources for images and documents in the Console), `user_profile_billing_not_authorized`, `user_profile_not_billable`
 - 404: `thread_not_found`
 - 409: `skill_read_blocked_undecryptable`
 - 413: `request_body_too_large_after_decoding`
-- 429: `contract_spend_limit_reached`, `enforced_spend_limit_reached`, `ramp_limit_exceeded`
+- 429: `contract_spend_limit_reached`, `enforced_spend_limit_reached`, `ramp_limit_exceeded`, `schema_compilation_rate_limit_exceeded` (JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit; retry after `retry-after`)
 - 503: `cmek_key_unreachable`, `storage_not_ready`
 - 529: `compaction_unavailable`
 

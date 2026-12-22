@@ -2,7 +2,7 @@
 title: "Help Center Release Notes"
 source_url: "https://claude.com/changelog"
 source_type: "web-extracted"
-fetched_at: "2026-12-15T00:00:00Z"
+fetched_at: "2026-12-22T00:00:00Z"
 category: "release-notes"
 ---
 
@@ -14,9 +14,74 @@ Updates to Claude consumer and business applications.
 
 ---
 
-> Note: the live Help Center page is now a changelog list. Entries from November 10 to December 14, 2026 below come from its first page and the changelog RSS feed (titles only where no summary was available; entries from December 8 onward use each entry page's summary line); entries between October 22 and November 9, 2026 were not retrievable from the first page or feed.
+> Note: the live Help Center page is now a changelog list. Entries from November 10 to December 21, 2026 below come from its first page and the changelog RSS feed (titles only where no summary was available; entries from December 8 onward use each entry page's summary line, dated by each entry's published date on the site); entries between October 22 and November 9, 2026 were not retrievable from the first page or feed.
 
 ## December 2026
+
+### December 21, 2026
+
+- You can now choose a model and effort level in Claude Duet: Pick a model and effort level for Claude Duet on Pro, Max, and Ultra plans and, where your organization allows it, on Team plans.
+- Better time estimates in Claude Opus 5.6 and Claude Sonnet 5.6: Claude Opus 5.6 and Claude Sonnet 5.6 now give more realistic estimates of how long their own work will take.
+- Structured outputs change on Claude Opus 5.6 and Claude Sonnet 5.6: Structured outputs no longer guarantee a schema match on Claude Opus 5.6 and Claude Sonnet 5.6, so update your app before you switch models.
+- Thinking summaries no longer stream on Claude Opus 5.6 and Claude Sonnet 5.6: On Claude Opus 5.6 and Claude Sonnet 5.6, each summary of Claude's thinking now arrives all at once.
+- Thinking is always on in Claude Sonnet 5.6: Claude Sonnet 5.6 always has thinking on, so update any requests that skip up-front thinking before you switch.
+- Claude Opus 5.6 requires data retention by default: If you have zero data retention (ZDR), check whether you're eligible to keep it before switching.
+- Introducing Claude 3D Builds, now in beta: Describe an object you want to make, and Claude designs a 3D model you can refine, test, and build.
+- Claude Opus 5.6 and Claude Sonnet 5.6: Claude Opus 5.6 and Claude Sonnet 5.6, smarter models for everyday coding and professional work, are now available.
+- Admin API now returns Claude Academy enrollments: Through the Admin API, eligible Claude Enterprise organizations can now read their current members' Claude Academy enrollments, status, and completion dates for courses that count toward the organization.
+
+### December 19, 2026
+
+- Also shipped this week: December 14–18: Developers can now use the keyboard to select text and open links in Claude Code's fullscreen mode and bring back older messages in VS Code, and admins can set up company sign-in for Claude Code through their LLM gateway.
+
+### December 18, 2026
+
+- Skills from MCP servers are now generally available: Skills that MCP servers deliver alongside their tools are now generally available, on by default for Pro, Max, and Ultra plans.
+- Privacy mode for Personal Finance is now available: You can now open Personal Finance, in beta, without showing your balances to everyone nearby.
+- The self-hosted Agent Proxy for Claude Code is now available in beta: The self-hosted Agent Proxy for Claude Code is now in beta, and it lets sessions on your self-hosted runners use your internal APIs and tools without being given your services' credentials.
+- Saved logins for Claude's browser tasks: You can now save a login once, and on later visits Claude's cloud browser can sign in to that site for you.
+- Auto mode changes on February 16, 2027: Update your Claude products and check any gateway you use before February 16, 2027, to keep using auto mode.
+- Have Claude find verification codes on Team plans: On Team plans, Claude can now find a two-step verification code during a browser task and fill it once you give your OK.
+- Transfer files with connectors: Now generally available, you can ask Claude to send your files to supported connected apps and save files from those apps.
+- Claude can now see images returned through the MCP connector: In beta on the Messages API, Claude now gets the actual image when a tool on a remote MCP server returns one, instead of a line of text.
+- Project tags is now generally available: Project tags is now generally available for eligible Claude Enterprise organizations, so you can tag projects, chats, and sessions with codes your organization already uses and see most of their spend by tag.
+- You can now enter PINs and API keys in a secure form: During a browser task, you can now enter PINs and API keys in a secure form instead of the chat.
+
+### December 17, 2026
+
+- Usage and estimated spend views are now available in Claude for Government: Organization Owners in Claude for Government can now see usage and estimated spend, and pull the same figures through the Analytics API, both in beta.
+- Claude Data certified queries and live sharing now generally available: Certified queries and live sharing in Claude Data are now out of beta.
+- Claude Whiteboards is now generally available: Claude Whiteboards, where your team brainstorms with Claude on a shared board, is now generally available.
+- Smart Reports MCP is now available in beta: Smart Reports MCP lets Claude Enterprise admins ask Claude in a chat how their organization uses Claude.
+- Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers: Companies building products on Claude can now offer their eligible customers zero data retention with Enterprise Frontier Safeguards, now in beta.
+- More voice and dictation languages: Voice mode and dictation now work in more languages, in beta on all plans.
+- Claude can now translate conversations out loud: With live translation, now in beta, you and someone who speaks another language can share one phone, and Claude translates out loud for both of you.
+- Dictate with quick write: Quick write, now rolling out in beta, lets you dictate with Claude in other apps on macOS, Windows, and Linux (X11), and what you say is typed where your cursor is.
+- Claude Sheets is now generally available: Ask for a tracker, budget, or financial model, and Claude builds a working sheet that you, your team, and Claude can edit together.
+- Claude Motion is now generally available: Claude Motion is now generally available on Team and Enterprise plans: animate your charts, text, shapes, and images, then change any word, number, or timing.
+
+### December 16, 2026
+
+- Web search turns on by default: On January 15, 2027, web search turns on for existing Enterprise organizations that haven't saved a setting for it.
+- Connect multiple Google accounts: You can now connect more than one Gmail, Google Calendar, or Google Drive account, so you can search all your inboxes or find a time that works across your calendars in a single chat.
+- Sign in to plugins with your Claude account: Now in beta: sign up for or sign in to supported plugins with your Claude account, so you have one less login to manage.
+- Claude for PowerPoint now builds slides in parallel: Claude for PowerPoint now builds several slides at once, so you can get a full deck back sooner.
+- MCP tunnels are now generally available on Claude Enterprise: Connect Claude to MCP servers inside your private network with MCP tunnels, now generally available on Claude Enterprise.
+- You can now send and save files with managed MCP servers: In Claude Desktop on third-party (3P), you can now send files to the HTTP servers among your managed Model Context Protocol (MCP) servers and save the files they return.
+- Claude for Word now lists its redlines in one place: Claude for Word now lists its edits to a counterparty's markup as tracked changes in one place, so you can accept or reject each one.
+- OpenTelemetry for the Claude Platform is generally available: OpenTelemetry for the Claude Platform is now generally available, so you can trace Claude requests in the observability platform you already use.
+- Rust SDK for the Claude API is now available: The Rust SDK for the Claude API is now available in public beta, so you can build with Claude in Rust using typed requests and responses.
+- Security center now covers Claude for Microsoft 365: Claude Enterprise admins can now review the security controls for Claude in Excel, Word, PowerPoint, and Outlook in the security center.
+
+### December 15, 2026
+
+- Claude profiles now available on Max plans: Claude profiles and usernames, in beta, now come with Max plans as well as Ultra, so Max subscribers can set up their own profile.
+- /buddy is back: Now hatching on Pro, Max, and Ultra accounts through Jan 3.
+- Voice conversations in Claude Code: You can now have a voice conversation with Claude in Claude Code on web and desktop, in beta on Pro, Max, Ultra, and Team plans.
+- Design and Slides are now generally available in Claude Desktop on 3P: Design and Slides, for making designs and slide decks with Claude, are now generally available in Claude Desktop on third-party (3P).
+- Salesforce in Claude is now generally available: Salesforce in Claude is now generally available on Team and Enterprise plans, with new skills for Marketing, Revenue Cloud, and B2B Commerce.
+- SSH sessions in Claude Desktop are now generally available: SSH sessions in Claude Desktop's Code tab are now generally available, so you can run Claude Code on a remote machine you manage.
+- MCP events are now in beta in Claude Code: We’re testing a way for Claude Code to react to events from MCP servers, and we’d like your feedback.
 
 ### December 14, 2026
 
@@ -30,6 +95,10 @@ Updates to Claude consumer and business applications.
 - Model router now available in beta: Admins at eligible Claude Enterprise organizations can now turn on Auto, a model router in beta that picks the model and effort level for each new chat in the unified Claude experience.
 - Ask Claude for a Home Screen widget: In the Claude app for iPhone, iPad, and Android, you can now ask Claude for a personal Home Screen widget, in beta on Pro, Max, and Ultra plans.
 - Ask about your VS Code terminal: You can now ask Claude why a build failed in VS Code without copying the terminal output into your prompt.
+- Your library is now available: Your library now keeps chats and artifacts together on Free, Pro, Max, and Ultra plans, on the web and Claude Desktop.
+- Claude Docs links can now open without an account: Most new Claude Docs you share by link can now open for people who don't have a Claude account.
+- Claude Design is now built into Claude: You can now go from an idea to a design in the same Claude conversation, so we closed the separate site at claude.ai/design on December 14, 2026.
+- Tune code review with /eval-builder: /eval-builder, now in beta in Claude Code, shows which of your past bugs /code-review would have caught, so you can tune its rules.
 
 ### December 13, 2026
 

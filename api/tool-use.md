@@ -2,13 +2,13 @@
 title: "Tool Use Guide"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
 source_type: "web-extracted"
-fetched_at: "2026-12-15T00:00:00Z"
+fetched_at: "2026-12-22T00:00:00Z"
 category: "api"
 ---
 
 # Tool Use with Claude
 
-Tool use lets Claude call functions that you define or that Anthropic provides. Claude determines when to call a tool based on the user's request and the tool's description. It then returns a structured call that your application executes (client tools) or that Anthropic executes (server tools).
+Tool use (also called function calling) lets Claude call functions that you define or that Anthropic provides. Claude determines when to call a tool based on the user's request and the tool's description. It then returns a structured call that your application executes (client tools) or that Anthropic executes (server tools).
 
 ## Tool Types
 
@@ -145,7 +145,7 @@ tools = [
 
 # Step 1: Send the initial request
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=tools,
     messages=[{"role": "user", "content": "What's the weather in San Francisco?"}]
@@ -160,7 +160,7 @@ if response.stop_reason == "tool_use":
 
     # Step 4: Send tool result back to Claude
     final_response = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         tools=tools,
         messages=[
@@ -207,7 +207,7 @@ const tools: Anthropic.Tool[] = [
 
 // Step 1: Send the initial request
 const response = await client.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   tools,
   messages: [{ role: "user", content: "What's the weather in San Francisco?" }],
@@ -222,7 +222,7 @@ if (response.stop_reason === "tool_use") {
 
   // Step 4: Send tool result back
   const finalResponse = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     tools,
     messages: [
@@ -363,6 +363,7 @@ When you use `tools`, the API automatically includes a special system prompt tha
 
 | Model                                                             | auto / none | any / tool   |
 | :---------------------------------------------------------------- | :---------- | :----------- |
+| Claude Opus 5.6                                                   | 285 tokens  | (not listed) |
 | Claude Opus 5.5                                                   | 286 tokens  | (not listed) |
 | Claude Opus 5                                                     | 286 tokens  | 406 tokens   |
 | Claude Opus 4.8                                                   | 290 tokens  | 410 tokens   |
@@ -370,6 +371,7 @@ When you use `tools`, the API automatically includes a special system prompt tha
 | Claude Opus 4.6                                                   | 497 tokens  | 589 tokens   |
 | Claude Opus 4.5                                                   | 496 tokens  | 588 tokens   |
 | Claude Opus 4.1 / Opus 4 (retired except on some cloud platforms) | 313 tokens  | 315 tokens   |
+| Claude Sonnet 5.6                                                 | 285 tokens  | (not listed) |
 | Claude Sonnet 5.5                                                 | 286 tokens  | (not listed) |
 | Claude Sonnet 5                                                   | 354 tokens  | 474 tokens   |
 | Claude Sonnet 4.6                                                 | 497 tokens  | 589 tokens   |

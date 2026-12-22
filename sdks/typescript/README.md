@@ -2,7 +2,7 @@
 title: "TypeScript SDK README"
 source_url: "https://raw.githubusercontent.com/anthropics/anthropic-sdk-typescript/main/README.md"
 source_type: "github-raw"
-fetched_at: "2026-12-07T00:00:00Z"
+fetched_at: "2026-12-22T00:00:00Z"
 category: "sdks"
 ---
 # <img src=".github/logo.svg" alt="" width="32"> Anthropic SDK for TypeScript
@@ -33,7 +33,7 @@ const client = new Anthropic({
 const message = await client.messages.create({
   max_tokens: 1024,
   messages: [{ role: 'user', content: 'Hello, Claude' }],
-  model: 'claude-opus-5-5',
+  model: 'claude-opus-5-6',
 });
 
 console.log(message.content);

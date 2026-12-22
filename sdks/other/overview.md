@@ -2,18 +2,18 @@
 title: "CLI, SDKs, and Libraries"
 source_url: "https://platform.claude.com/docs/en/api/client-sdks"
 source_type: "web-extracted"
-fetched_at: "2026-12-15T00:00:00Z"
+fetched_at: "2026-12-22T00:00:00Z"
 category: "sdks"
 ---
 
 # CLI, SDKs, and Libraries
 
-Official tools for building with the Claude API: client SDKs in seven languages, the ant CLI, the Terraform provider, and framework-specific libraries.
+Official tools for building with the Claude API: client SDKs in eight languages (Rust in beta), the ant CLI, the Terraform provider, and framework-specific libraries.
 
 Anthropic provides four kinds of official tooling for building with the Claude API:
 
 - **CLI:** The `ant` command-line tool for shell scripting and interactive use.
-- **Client SDKs:** General-purpose Messages API clients for Python, TypeScript, C#, Go, Java, PHP, and Ruby. They also cover Claude Managed Agents and most of the Admin API. Each SDK provides idiomatic interfaces, type safety, and built-in support for streaming, retries, error handling, and OpenTelemetry tracing.
+- **Client SDKs:** General-purpose Messages API clients for Python, TypeScript, C#, Go, Java, PHP, Ruby, and Rust (in beta). They also cover Claude Managed Agents and most of the Admin API. Each SDK provides idiomatic interfaces, type safety, and built-in support for streaming, retries, error handling, and OpenTelemetry tracing.
 - **Terraform provider:** The `anthropics/anthropic` Terraform provider for managing Claude Platform resources, such as workspaces and agents, as code.
 - **Libraries and integrations:** Packages and compatibility layers that expose Claude inside another framework's API surface rather than the Messages API directly.
 
@@ -35,6 +35,7 @@ Anthropic provides four kinds of official tooling for building with the Claude A
 | [Java](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/java)             | Builder pattern, CompletableFuture async       |
 | [PHP](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/php)               | Value objects, builder pattern                 |
 | [Ruby](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/ruby)             | Sorbet types, streaming helpers                |
+| [Rust (beta)](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/rust)      | Async client, typed requests and errors        |
 
 Each major version of a client SDK sends one API version by default. To move to a new API version, upgrade to a new major version. For `2026-10-21`, see the "Switch to 2026-10-21" migration guide.
 
@@ -42,14 +43,14 @@ Each major version of a client SDK sends one API version by default. To move to 
 
 | Tool       | Latest version | Package                                     |
 | :--------- | :------------- | :------------------------------------------ |
-| ant CLI    | `2.20.0`       | `github.com/anthropics/anthropic-cli`       |
-| Python     | `2.21.0`       | `anthropic` on PyPI                         |
-| TypeScript | `1.21.0`       | `@anthropic-ai/sdk`                         |
-| C#         | `13.21.0`      | `Anthropic` on NuGet                        |
-| Go         | `2.22.0`       | `github.com/anthropics/anthropic-sdk-go/v2` |
-| Java       | `3.22.0`       | `com.anthropic:anthropic-java`              |
-| PHP        | `1.21.0`       | `anthropic-ai/sdk` on Packagist             |
-| Ruby       | `2.21.0`       | `anthropic` on RubyGems                     |
+| ant CLI    | `2.23.0`       | `github.com/anthropics/anthropic-cli`       |
+| Python     | `2.24.0`       | `anthropic` on PyPI                         |
+| TypeScript | `1.24.0`       | `@anthropic-ai/sdk`                         |
+| C#         | `13.24.0`      | `Anthropic` on NuGet                        |
+| Go         | `2.26.0`       | `github.com/anthropics/anthropic-sdk-go/v2` |
+| Java       | `3.26.0`       | `com.anthropic:anthropic-java`              |
+| PHP        | `1.24.0`       | `anthropic-ai/sdk` on Packagist             |
+| Ruby       | `2.24.0`       | `anthropic` on RubyGems                     |
 
 The same versions are available as JSON at `https://platform.claude.com/docs/sdk-versions.json`.
 

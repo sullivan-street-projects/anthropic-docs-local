@@ -2,7 +2,7 @@
 title: "Best Practices: /loop Command & Scheduling in Claude Code"
 source_url: "https://code.claude.com/docs/en/cli-usage"
 source_type: "manual"
-fetched_at: "2026-12-15T00:00:00Z"
+fetched_at: "2026-12-22T00:00:00Z"
 category: "claude-code"
 ---
 
@@ -173,7 +173,7 @@ Key CLI flags for non-interactive cron usage (verified from [CLI Reference](http
 | `--allowedTools "Tool(args)"`              | Restrict which tools the agent may use; supports pattern matching                                                                                                                                                             |
 | `--disallowedTools "Tool(args)"`           | Deny rules; a bare tool name removes tools from context, a scoped rule denies only matching calls                                                                                                                             |
 | `--tools "Bash,Edit,Read"`                 | Restrict which built-in tools Claude can use (use `""` to disable all, `"default"` for the default set, which leaves out `Glob` and `Grep` on macOS/Linux/WSL); doesn't affect MCP tools (use `--disallowedTools "mcp__*"`)                                                                                                                                   |
-| `--max-budget-usd N`                       | Stop once estimated API spend reaches this amount (print mode only; client-side estimate, subagent spend counts, spend can pass the cap so leave headroom; v2.1.217+ fails new subagent spawns with `Budget limit reached` and stops running background subagents at the cap)                         |
+| `--max-budget-usd N`                       | Stop once estimated API spend reaches this amount (print mode only; client-side estimate, subagent spend counts, spend can pass the cap so leave headroom; totals restored from earlier runs via `--continue`/`--resume` don't count; v2.1.217+ fails new subagent spawns with `Budget limit reached` and stops running background subagents at the cap)                         |
 | `--fallback-model <model>`                 | Enable automatic fallback model(s) when the primary is overloaded or unavailable (e.g. a retired model); accepts comma-separated list tried in order                                                                          |
 | `--effort <level>`                         | Set effort level: `low`, `medium`, `high`, `xhigh`, `max`, or `ultracode` (v2.1.203+; requests `xhigh` with ultracode on); available levels depend on model                                                                   |
 | `--bare`                                   | Minimal mode: skip auto-discovery of hooks, skills, commands, subagents, MCP, auto memory, CLAUDE.md for faster startup (Bash, file read and edit tools stay available; `--add-dir` skills still load)                        |
@@ -196,7 +196,7 @@ Key CLI flags for non-interactive cron usage (verified from [CLI Reference](http
 | `--name`, `-n`                             | Set a display name for the session; resume it later with `claude --resume <name>`                                                                                                                                             |
 | `--agent <name>`                           | Specify an agent for the current session                                                                                                                                                                                      |
 | `--agents <json>`                          | Define custom subagents dynamically via JSON                                                                                                                                                                                  |
-| `--advisor <model>`                        | Enable the server-side advisor tool with a model alias (`fable`, `opus`, `sonnet`) or full model ID; `fable` requires Fable access                                                                                            |
+| `--advisor <model>`                        | **Deprecated; turns off starting in January 2027.** Enable the server-side advisor tool with a model alias (`fable`, `opus`, `sonnet`) or full model ID; `fable` requires Fable access                                                                                            |
 | `--verbose`                                | Enable verbose logging; shows full turn-by-turn output                                                                                                                                                                        |
 | `--debug`                                  | Enable debug mode with optional category filtering                                                                                                                                                                            |
 | `--init`                                   | Run Setup hooks with the `init` matcher before the session (print mode only)                                                                                                                                                  |

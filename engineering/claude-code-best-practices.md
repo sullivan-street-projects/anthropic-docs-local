@@ -2,7 +2,7 @@
 title: "Claude Code: Best Practices for Agentic Coding"
 source_url: "https://code.claude.com/docs/en/best-practices"
 source_type: "web-extracted"
-fetched_at: "2026-12-15T00:00:00Z"
+fetched_at: "2026-12-22T00:00:00Z"
 category: "engineering"
 ---
 
@@ -14,7 +14,7 @@ category: "engineering"
 Claude Code is built so that, in most cases, a first plain prompt in a fresh session already does the right thing:
 
 - New terminal and VS Code sessions start in [auto mode](https://code.claude.com/docs/en/permission-modes.md#eliminate-prompts-with-auto-mode), so commands run without per-command approval.
-- Claude delegates independent work to subagents and checks in only when it has to.
+- Claude can delegate independent work to [subagents](https://code.claude.com/docs/en/sub-agents.md), keeping the main conversation focused.
 - The conversation is compacted automatically before the context window fills.
 
 This guidance is for when the defaults aren't enough, usually because the project has knowledge, rules, or constraints Claude can't see from the code (a deploy process in someone's head, a file that must never be read, a check that must pass, a budget). When a session goes wrong, it's almost always one of:
@@ -89,10 +89,11 @@ When you don't know what you want yet, ask Claude to interview you: "Interview m
 - Integration tests need DATABASE_URL set, see .env.example
 ```
 
-- Run `/context all` to confirm the file loaded.
+- Run `/context all` in a new session with Remote Control off to confirm the file loaded (look for `CLAUDE.md` under **Memory files**).
 - List the typecheck *command* so Claude can check its work; to *enforce* it, use a [`Stop` hook](#enforce-the-check-with-a-stop-hook).
 - `/init` generates a starting version (then mostly remove lines; the memory guide recommends staying under 200). `/doctor` suggests cuts for things derivable from code; `/doctor prompt-audit` flags instructions written for older models, pointing at missing files, or contradicting each other.
 - Personal preferences go in `CLAUDE.local.md` (add to `.gitignore`).
+- If the repo already has an `AGENTS.md`, Claude [reads it](https://code.claude.com/docs/en/memory.md#agents-md) until you add a `CLAUDE.md` or `CLAUDE.local.md`; to have Claude read both, [import `AGENTS.md`](https://code.claude.com/docs/en/memory#share-one-file-with-other-coding-tools) into the file you add.
 - If Claude ignores a line, adding IMPORTANT probably won't help: the file is too long or the rule belongs in a hook.
 
 ### Scope Rules to One Part of the Codebase
@@ -178,7 +179,7 @@ Keep the enforced set small; at forty hooks/deny rules, most are probably prefer
 
 ## Change a Default
 
-Leave defaults alone until a task costs too much time, tokens, or interruptions; then run `/usage` to see where it went. A new session by default: starts interactive terminal/VS Code sessions in auto mode; runs **Claude Opus 5.5 at medium effort** on most plans and providers; delegates to subagents when it sees a reason; compacts as the conversation grows.
+Leave defaults alone until a task costs too much time, tokens, or interruptions; then run `/usage` to see where it went. A new session by default: starts interactive terminal/VS Code sessions in auto mode; runs **[Claude Opus at medium effort](https://code.claude.com/docs/en/model-config.md#default-model-setting)** on most plans and providers; delegates to subagents when it sees a reason; compacts as the conversation grows.
 
 ### Change the Permission Mode
 
@@ -194,18 +195,18 @@ If the classifier keeps blocking routine actions, add entries to `autoMode.allow
 
 ### Change the Model and Effort
 
-[Effort](https://code.claude.com/docs/en/model-config.md#adjust-effort-level) is the main control for how long Claude thinks. Claude Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5 default to `medium`. Change with `/effort`:
+[Effort](https://code.claude.com/docs/en/model-config.md#adjust-effort-level) is the main control for how long Claude thinks. On most plans and providers the default Opus runs at `medium`, plenty for everyday feature work with a clear scope. Change with `/effort`:
 
 - `high` / `xhigh` — when correctness hinges on easily overlooked cases (unfamiliar code, flaky tests, schema changes with many readers).
 - `low` — fast back-and-forth you review anyway (brainstorming, first sketch, small renames).
 - `max` — hard unattended problems (e.g. security vulnerability hunting); tends to overthink ordinary tasks.
 - `ultrathink` in a single prompt — deeper reasoning for one turn without changing the setting.
 
-Model: default Opus 5.5 handles most coding; Sonnet costs less on routine work; `/model fable` for Claude Fable 5.2; Haiku suits simple subagent jobs.
+Model: the default Opus handles most coding; Sonnet costs less on routine work; `/model fable` for Claude Fable 5.2; Haiku suits simple subagent jobs.
 
 ### Know What Subagents Cost
 
-Claude delegates on its own: broad searches go to the built-in Explore agent, side tasks get forked while fork mode is on (default), and subagents run in the background by default. They pay off for parallel independent work, keeping long output out of the main conversation, an independent reviewer, or a reduced toolset. Costs: tokens (same usage pool) and sometimes time (a fresh subagent must regather context). By default it's the same or a smaller model — parallelism or fresh eyes, not a smarter answer.
+Claude delegates on its own: broad searches go to the built-in Explore agent, side tasks get forked while fork mode is on (default), and subagents run in the background by default. They pay off for parallel independent work, keeping long output out of the main conversation, an independent reviewer, or a reduced toolset. Costs: tokens (same usage pool) and sometimes time (a fresh subagent must regather context). By default it's the same or a smaller model — parallelism or fresh eyes, not a smarter answer. If Claude does the work itself and you wanted a subagent, ask for one in your prompt.
 
 To spend less: set `model: haiku` for simple subagents; ask for short summaries; check `/usage` per subagent type; give a custom reviewer in `.claude/agents/` only `tools: Read, Grep, Glob` (harness-enforced read-only).
 
@@ -217,14 +218,14 @@ With a 1M-token window on most current models and auto-compaction, running out i
 - `/compact` with a focus; note `/compact` is itself a big request, especially after cache expiry.
 - Watch background work: `/loop`, a goal's per-turn check, and subagents keep sending requests.
 
-The prompt cache lasts about **an hour on a subscription** and **five minutes** on an API key, cloud provider, or usage credits; subagents get five minutes unless changed. On the one-hour cache, an idle session past ~200K tokens is compacted shortly before the cache expires.
+The prompt cache lasts about **an hour on a subscription** and **five minutes** on an API key, cloud provider, or usage credits; subagents get five minutes unless changed. On the one-hour cache, Claude Code can [compact an idle session](https://code.claude.com/docs/en/settings-reference.md#idlecompaction) holding ~200K tokens or more, so you continue from a summary; if you don't need the history, a fresh session still costs less.
 
 ## Steer the Session
 
 Watch the first minute, press `Esc` the moment Claude drifts, and after two failed corrections run `/clear` and write a better prompt.
 
-- `Esc` — stop mid-action, keep work so far.
-- `/rewind` (or `Esc` twice on an empty prompt) — roll code, conversation, or both back to an earlier prompt; can also summarize stale parts.
+- `Esc` — stop the current turn, keep work so far. Background subagents have their own [stop shortcut](https://code.claude.com/docs/en/interactive-mode.md#general-controls).
+- `/rewind` (or `Esc` twice on an empty prompt), in a local terminal session — roll code, conversation, or both back to an earlier prompt; can also summarize stale parts.
 - `/clear` — start over with one new prompt folding in what you learned.
 
 Checkpoints cover files edited with Claude's own file tools in the main conversation; Bash-only changes aren't restored. Use alongside git. Also: `/btw` answers a side question without adding to history; `/rename oauth-migration` then `claude --resume oauth-migration` picks up multi-day work (checkpoints included); `claude --continue` resumes the most recent session.
@@ -257,19 +258,19 @@ for file in $(cat files.txt); do
 done
 ```
 
-Try on three files first. Auto mode works with `-p` via `--permission-mode auto`: a classifier block denies that one action and Claude carries on; repeated blocks don't pause a non-interactive run.
+A run that hits the turn limit exits with an error instead of replying. Try on three files first. Auto mode works with `-p` via `--permission-mode auto`: a classifier block denies that one action and Claude carries on; repeated blocks don't pause a non-interactive run (see [repeated block thresholds](https://code.claude.com/docs/en/permission-modes.md#repeated-block-thresholds)).
 
 ### Start Runs on a Schedule or an Event
 
-Inside a session, [`/loop`](https://code.claude.com/docs/en/scheduled-tasks#run-a-prompt-repeatedly-with-%2Floop) repeats a prompt on an interval (`/loop 15m check CI on this branch, and if it's red ... fix it and push`); each run is another turn in the same session. For work while your laptop is closed, [`/schedule`](https://code.claude.com/docs/en/routines#create-from-the-cli) creates a [cloud scheduled task](https://code.claude.com/docs/en/routines.md) (needs a claude.ai login, not an API key); add a GitHub-event trigger by asking Claude, or an API trigger at claude.ai/code/routines. Protect `main` with a branch rule the task can't bypass, and watch the first few runs.
+Inside a session, [`/loop`](https://code.claude.com/docs/en/scheduled-tasks#run-a-prompt-repeatedly-with-%2Floop) repeats a prompt on an interval (`/loop 15m check CI on this branch, and if it's red ... fix it and push`); each run is another turn in the same session, so don't leave one going in a long conversation. For work while your laptop is closed, [`/schedule`](https://code.claude.com/docs/en/routines#create-from-the-cli) creates a [cloud scheduled task](https://code.claude.com/docs/en/routines.md) (needs a claude.ai login, not an API key); add a GitHub-event trigger by asking Claude, or an API trigger at claude.ai/code/routines. Protect `main` with a branch rule the task can't bypass, and watch the first few runs.
 
 ### Run Sessions in Parallel
 
-- [`claude -w feature-auth`](https://code.claude.com/docs/en/worktrees#start-claude-in-a-worktree) starts a session in a new worktree; the desktop app runs several side by side; cloud sessions run them remotely.
-- Worktrees are fresh checkouts: list needed gitignored files (e.g. `.env`) in `.worktreeinclude` (gitignore syntax; copied, so keep it small). For large dirs use `worktree.symlinkDirectories`, or keep the install command in `CLAUDE.md`.
+- [`claude -w feature-auth`](https://code.claude.com/docs/en/worktrees#start-claude-in-a-worktree) starts a session in a new worktree; the desktop app does the same with its **Worktree** option; each Anthropic-hosted cloud session gets its own checkout.
+- Worktrees are fresh checkouts: list needed gitignored files (e.g. `.env`) in `.worktreeinclude` (gitignore syntax; copied, so keep it to small files, not `node_modules`). For dependencies, keep the install command in `CLAUDE.md`.
 - Cleanup: on exiting an unnamed worktree session, Claude Code can remove a worktree it created if `git status` is clean with no new commits (otherwise, or if named with `-n`/`/rename`, it asks). Leftover subagent/background worktrees are auto-removed once older than `cleanupPeriodDays` and holding no work. `claude -p --worktree` runs must be cleaned up manually (`git worktree remove <path>`, `git worktree unlock <path>` if locked).
-- `/batch <instruction>` splits a large mechanical change into 5 to 30 units, shows the plan, then gives each unit its own worktree and PR. [`claude agents`](https://code.claude.com/docs/en/agent-view) (research preview) shows everything running in the background on your machine.
-- A second session is an easy independent reviewer (same idea as `/code-review`).
+- `/batch <instruction>` splits a large mechanical change into 5 to 30 units, shows the plan, then gives each unit its own worktree, and each opens a PR or reports what happened. [`claude agents`](https://code.claude.com/docs/en/agent-view) (research preview) gives you one screen for your background sessions.
+- A second session in the same checkout is an easy independent reviewer; paste its findings into the first session, or ask it to [send them](https://code.claude.com/docs/en/cross-session-messaging.md).
 
 ## What You Can Stop Doing
 

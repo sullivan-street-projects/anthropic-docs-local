@@ -2,13 +2,11 @@
 title: "Context Windows"
 source_url: "https://platform.claude.com/docs/en/docs/build-with-claude/context-windows"
 source_type: "web-extracted"
-fetched_at: "2026-12-15T00:00:00Z"
+fetched_at: "2026-12-22T00:00:00Z"
 category: "api"
 ---
 
 # Context Windows
-
-This feature is eligible for Zero Data Retention (ZDR). When your organization has a ZDR arrangement, data sent through this feature is not stored after the API response is returned.
 
 As conversations grow, you'll eventually approach context window limits. For long-running conversations and agentic workflows, [server-side compaction](https://platform.claude.com/docs/en/build-with-claude/compaction) is the primary strategy for context management.
 
@@ -26,23 +24,12 @@ Everything in the request counts toward the context window: the system prompt, e
 
 ## Context Window Sizes by Model
 
-These models have a 1M-token context window:
+Most Claude models have a 1M-token context window. To find your model's context window and output limit, see the [All models](https://platform.claude.com/docs/en/models/overview#all-models) table.
 
-- Claude Fable 5.2, Claude Fable 5.1, and Claude Fable 5
-- Claude Mythos 5.2, Claude Mythos 5.1, Claude Mythos 5, and Claude Mythos Preview
-- Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, and Claude Opus 4.6
-- Claude Sonnet 5.5, Claude Sonnet 5, and Claude Sonnet 4.6
-- Claude Haiku 5.5
+Before you send a long request, consider its price and size:
 
-Other Claude models have a 200k-token context window.
-
-A single Messages API request to a model with a 1M-token context window can generate up to 128k output tokens (`max_tokens`).
-
-For every model with a 1M-token context window, 1M is the default: you don't need a beta header, and long-context requests are billed at standard pricing, except on Claude Haiku 5.5, where prompts over 100,000 tokens cost more.
-
-A single request can include up to 600 images or PDF pages (100 for models with a 200k-token context window). If you send many images or large documents, you might reach request size limits before the token limit.
-
-See the model comparison table for a list of context window sizes by model.
+- **Price:** Long-context requests are billed at standard pricing, except on Claude Haiku 5.5, where prompts over 100,000 tokens cost more.
+- **Size:** A single request can include up to 600 images or PDF pages (100 for models with a 200k-token context window). If you send many images or large documents, you might reach request size limits before the token limit.
 
 ## The Context Window with Thinking
 
@@ -60,7 +47,7 @@ The API keeps previous thinking blocks by default on these models, where those b
 - Claude Fable 5.2, Claude Fable 5.1, and Claude Fable 5
 - Claude Mythos 5.2, Claude Mythos 5.1, Claude Mythos 5, and Claude Mythos Preview
 
-On earlier Opus and Sonnet models and all Haiku models through Claude Haiku 4.5, the API automatically strips previous thinking blocks from the conversation history when you pass them back. This preserves token capacity for conversation content. To override the default in either direction, use thinking block clearing (context editing).
+On earlier Opus and Sonnet models and all Haiku models through Claude Haiku 4.5, the API automatically strips previous thinking blocks from the conversation history when you pass them back. This preserves token capacity for conversation content. For the per-model defaults, see [blocks kept by model](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/context-and-caching#blocks-kept-by-model). To override the default in either direction, use thinking block clearing (context editing).
 
 - **Stripping thinking blocks:** On models that strip previous thinking blocks, thinking blocks are generated during each turn's output phase but are not carried forward as input tokens for subsequent turns. You do not need to strip the thinking blocks yourself: if you pass them back, the Claude API strips them automatically.
 - **Billing:** Thinking tokens are billed as output tokens once, when they are generated. On models that keep previous thinking blocks, the kept blocks are then part of later requests' input and are billed as input tokens, like the rest of the conversation history.
@@ -80,7 +67,9 @@ Considerations for tool use with thinking:
 - When you post tool results, include the entire unmodified thinking block that accompanies that tool request, including its signature.
 - The API uses cryptographic signatures to verify thinking block authenticity.
 
-Interleaved thinking lets Claude think between tool calls, including after it receives tool results. It is automatic when a request uses adaptive thinking. With manual extended thinking, support depends on the model: see Interleaved thinking in manual mode on the extended thinking page.
+Interleaved thinking lets Claude think between tool calls, including after it receives tool results. It is automatic when a request uses adaptive thinking. With manual extended thinking, support depends on the model: see [Interleaving by model](https://platform.claude.com/docs/en/build-with-claude/extended-thinking/reference#interleaving-by-model).
+
+For more information about using tools with thinking, see [Thinking with tool use](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/tool-use).
 
 To reduce the context consumed by the tool definitions themselves, see [Manage tool context](https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context), or defer tool definitions with the [tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool).
 
