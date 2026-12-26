@@ -744,6 +744,29 @@ function validateMetaSynthesis() {
 
   ok(`${memoryOk}/${memoryFiles.length} memory files present and non-empty`);
 
+  // Staff notes: summaries only (transcripts are copyrighted), each used by the
+  // combined best-practices page.
+  const staffDir = path.join(ROOT, "claude-code/staff");
+  const staffPage = path.join(ROOT, "docs/best-practices-from-staff.md");
+  if (fs.existsSync(staffDir)) {
+    const page = fs.existsSync(staffPage) ? fs.readFileSync(staffPage, "utf-8") : "";
+    const notes = fs.readdirSync(staffDir).filter((f) => f.endsWith(".md"));
+    let staffProblems = 0;
+    for (const f of notes) {
+      const text = fs.readFileSync(path.join(staffDir, f), "utf-8");
+      const words = text.split(/\s+/).length;
+      if (words > 2000 || /WEBVTT|\d\d:\d\d\.\d{3} -->/.test(text)) {
+        error(`claude-code/staff/${f} looks like a transcript (${words} words); write a summary instead`);
+        staffProblems++;
+      }
+      if (!page.includes(`claude-code/staff/${f}`)) {
+        warn(`claude-code/staff/${f} is not linked from docs/best-practices-from-staff.md`);
+        staffProblems++;
+      }
+    }
+    if (staffProblems === 0) ok(`${notes.length} staff notes are summaries and linked from the staff best-practices page`);
+  }
+
   // Check optimization plan exists
   const planPath = path.join(ROOT, "docs/plans/meta-analysis-optimizations.md");
   if (!fs.existsSync(planPath)) {

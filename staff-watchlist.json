@@ -1,0 +1,15 @@
+{
+  "description": "People and feeds the weekly refresh checks for practices shared by Anthropic staff. Owner-approved: the unattended refresh must not add, remove or change entries.",
+  "x_accounts": [
+    { "handle": "bcherny", "name": "Boris Cherny", "role": "Creator of Claude Code" },
+    { "handle": "_catwu", "name": "Cat Wu", "role": "Head of Product, Claude Code" }
+  ],
+  "feeds": [
+    { "id": "lennys-podcast", "name": "Lenny's Podcast", "type": "podcast", "url": "https://api.substack.com/feed/podcast/10845.rss" },
+    { "id": "pragmatic-engineer", "name": "The Pragmatic Engineer", "type": "newsletter", "url": "https://newsletter.pragmaticengineer.com/feed" },
+    { "id": "latent-space", "name": "Latent Space", "type": "newsletter", "url": "https://www.latent.space/feed" },
+    { "id": "youtube-anthropic", "name": "Anthropic on YouTube", "type": "youtube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCrDwWp7EBBv4NwvScIpBDOA" }
+  ],
+  "match": ["anthropic", "claude", "boris cherny", "cat wu"],
+  "limits": { "notes_per_run": 5, "lookback_days": 365, "apify_usd_per_day": 0.5, "apify_usd_per_video": 0.05 }
+}

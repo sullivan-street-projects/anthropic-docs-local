@@ -70,6 +70,16 @@ The refresh runs without the owner. Do not push to `master` (the git guard refus
 
 Only a `claude/**` branch that itself carries a commit with that exact subject from the last 3 days is merged automatically; later pushes to the same branch (meta-synthesis, summary) merge the same way. The merged result must pass both its own validator and master's copy. Any other change still goes through a pull request that the owner merges.
 
+### Staff Interviews and Threads
+
+The weekly refresh also looks for practices shared by Anthropic staff in podcasts, newsletters, videos and X threads (Phase 2.6 of `/update-anthropic-docs`).
+
+- `staff-watchlist.json`: the people and feeds to check, and the spending cap. Only the owner changes it.
+- `scripts/staff-check.js`: finds new items and fetches their text into `.staff-cache/` (never committed). It contacts the feeds in the watchlist, `api.fxtwitter.com`, and `api.apify.com` for YouTube captions (paid, uses `APIFY_TOKEN`).
+- `tasks/staff-queue.json`: items waiting for a note, and items dismissed.
+- `claude-code/staff/`: one summary per interview or thread. Never full transcripts.
+- `docs/best-practices-from-staff.md`: the practices by topic, each checked against the official docs.
+
 ### Source Types
 
 | Type | Method | Confidence |

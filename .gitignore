@@ -16,3 +16,6 @@
 
 # Archive
 .archive/
+
+# Interview transcripts and threads fetched by scripts/staff-check.js (copyrighted, never commit)
+.staff-cache/

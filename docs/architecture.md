@@ -1,18 +1,18 @@
 ---
 title: "Architecture Overview"
-generated_at: "2026-12-22T14:14:41.697Z"
+generated_at: "2026-12-26T23:38:42.841Z"
 generator: "scripts/generate-architecture.js"
 ---
 
 # Anthropic Docs Local - Architecture
 
-> Auto-generated from manifest.json on 2026-12-22
+> Auto-generated from manifest.json on 2026-12-26
 
 ## Overview
 
 | Metric | Value |
 |--------|-------|
-| Total Sources | 275 |
+| Total Sources | 277 |
 | Research Papers | 14 |
 | Categories | 12 |
 | Schema Version | 1.0.0 |
@@ -25,7 +25,7 @@ generator: "scripts/generate-architecture.js"
 |------|-------|-------------|
 | github-raw | 8 | Direct fetch from GitHub raw URLs |
 | github-api | 1 | GitHub API endpoint parsing |
-| web-extracted | 255 | WebFetch with content extraction |
+| web-extracted | 257 | WebFetch with content extraction |
 | manual | 9 | Agent-synthesized from internal docs |
 | arxiv-pdfs | 2 | Downloaded PDF papers |
 
@@ -33,7 +33,7 @@ generator: "scripts/generate-architecture.js"
 
 | Status | Count | Description |
 |--------|-------|-------------|
-| auto | 246 | High-confidence sources, auto-trusted |
+| auto | 248 | High-confidence sources, auto-trusted |
 | needs-review | 0 | Should be periodically human-verified |
 | human-verified | 0 | Recently verified by human |
 
@@ -91,6 +91,8 @@ generator: "scripts/generate-architecture.js"
 | [The Making of Claude Code](../claude-code/making-of-claude-code.md) | web-extracted | 0.8 |
 | [Claude Code Plugin Evals](../claude-code/plugin-evals.md) | web-extracted | 0.9 |
 | [Claude Code What's New (Weekly Digest)](../claude-code/whats-new.md) | web-extracted | 0.9 |
+| [Boris Cherny: How I use Claude Code today (Dec 23, 2026)](../claude-code/staff/boris-cherny-how-i-use-claude-code-2026-12.md) | web-extracted | 0.85 |
+| [Boris Cherny on Lenny's Podcast (Feb 19, 2026)](../claude-code/staff/boris-cherny-lennys-podcast-2026-02.md) | web-extracted | 0.85 |
 
 ### cookbooks
 
@@ -428,7 +430,9 @@ anthropic-docs-local/
 │   ├── how-anthropic-teams-use-claude-code.pdf
 │   ├── making-of-claude-code.md
 │   ├── plugin-evals.md
-│   └── whats-new.md
+│   ├── whats-new.md
+│   ├── boris-cherny-how-i-use-claude-code-2026-12.md
+│   └── boris-cherny-lennys-podcast-2026-02.md
 ├── cookbooks/
 │   └── index.md
 ├── engineering/
