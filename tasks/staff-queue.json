@@ -1,0 +1,145 @@
+{
+  "pending": [
+    {
+      "url": "https://www.youtube.com/watch?v=mY9lemOtqmU",
+      "title": "The latest from our biology team",
+      "date": "2026-12-17",
+      "feed": "youtube-anthropic",
+      "transcript": "apify"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=1I5ty4lQl2c",
+      "title": "What could AI help us discover?",
+      "date": "2026-12-16",
+      "feed": "youtube-anthropic",
+      "transcript": "apify"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=eog15BLdmh4",
+      "title": "What could AI help us discover?",
+      "date": "2026-12-11",
+      "feed": "youtube-anthropic",
+      "transcript": "apify"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=RgXOg5SzkWM",
+      "title": "Welcome to Anthropic",
+      "date": "2026-12-11",
+      "feed": "youtube-anthropic",
+      "transcript": "apify"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=qLA1x2ytak8",
+      "title": "Inside Anthropic: Our new podcast",
+      "date": "2026-12-11",
+      "feed": "youtube-anthropic",
+      "transcript": "apify"
+    },
+    {
+      "url": "https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in",
+      "title": "How Anthropic builds software in 2026 with Katelyn Lesse",
+      "date": "2026-11-25",
+      "feed": "pragmatic-engineer",
+      "transcript": null
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=sof3vW4mHTs",
+      "title": "The making of Anthropic",
+      "date": "2026-11-19",
+      "feed": "youtube-anthropic",
+      "transcript": "apify"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=JDsFHmq9hlA",
+      "title": "What we make of this moment, will make this moment.",
+      "date": "2026-11-19",
+      "feed": "youtube-anthropic",
+      "transcript": "apify"
+    },
+    {
+      "url": "https://www.lennysnewsletter.com/p/a-mind-expanding-conversation-on",
+      "title": "Inside the black box of AI: How AI models actually think | Emmanuel Ameisen (Anthropic)",
+      "date": "2026-10-18",
+      "feed": "lennys-podcast",
+      "transcript": "https://api.substack.com/feed/podcast/transcript/219139599/eac1b934e9c10d720aa04f139b17728a.vtt"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=DdCEmlAydcw",
+      "title": "Inside Anthropic's molecular biology lab",
+      "date": "2026-09-23",
+      "feed": "youtube-anthropic",
+      "transcript": "apify"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=UxJZrCFzTHY",
+      "title": "Model Hardware Standard: AI operating physical equipment",
+      "date": "2026-08-28",
+      "feed": "youtube-anthropic",
+      "transcript": "apify"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=djVUCj5i4sw",
+      "title": "We're building a way for AI models to connect to any device and run real experiments.",
+      "date": "2026-08-27",
+      "feed": "youtube-anthropic",
+      "transcript": "apify"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=P1zBiAQU1IA",
+      "title": "AI models can now help run physical science experiments",
+      "date": "2026-08-27",
+      "feed": "youtube-anthropic",
+      "transcript": "apify"
+    },
+    {
+      "url": "https://www.lennysnewsletter.com/p/anthropics-first-technical-pm-on",
+      "title": "Anthropic’s first technical PM on token maxing, the jagged edge, and living in the future | Dianne Penn",
+      "date": "2026-07-26",
+      "feed": "lennys-podcast",
+      "transcript": "https://api.substack.com/feed/podcast/transcript/207214207/64f72730fd8fafb08edb3e708bed050a.vtt"
+    },
+    {
+      "url": "https://www.lennysnewsletter.com/p/building-the-most-ai-pilled-engineering",
+      "title": "What happens after coding is solved? | Fiona Fung (Manager of the Claude Code and Cowork Teams)",
+      "date": "2026-06-21",
+      "feed": "lennys-podcast",
+      "transcript": "https://api.substack.com/feed/podcast/transcript/201226747/269c287c1192cfb926804f620bfece60.vtt"
+    },
+    {
+      "url": "https://www.lennysnewsletter.com/p/how-anthropics-product-team-moves",
+      "title": "How Anthropic’s product team moves faster than anyone else | Cat Wu (Head of Product, Claude Code)",
+      "date": "2026-04-23",
+      "feed": "lennys-podcast",
+      "transcript": "https://api.substack.com/feed/podcast/transcript/194236002/cc2fe14bc3de427d9baa704d02fa1841.vtt"
+    },
+    {
+      "url": "https://www.lennysnewsletter.com/p/anthropics-1b-to-19b-growth-run",
+      "title": "Head of Growth (Anthropic): “Claude is growing itself at this point” | Amol Avasare",
+      "date": "2026-04-05",
+      "feed": "lennys-podcast",
+      "transcript": "https://api.substack.com/feed/podcast/transcript/192660974/70d9372c6f6b524b08ab294fbb153150.vtt"
+    },
+    {
+      "url": "https://www.lennysnewsletter.com/p/the-design-process-is-dead",
+      "title": "The design process is dead. Here’s what’s replacing it. | Jenny Wen (head of design at Claude)",
+      "date": "2026-03-01",
+      "feed": "lennys-podcast",
+      "transcript": "https://api.substack.com/feed/podcast/transcript/188846384/82301fc115c539c4185bcc6b50b843a5.vtt"
+    }
+  ],
+  "dismissed": {
+    "https://latent.space/p/ainews-agent-oversight/": "news roundup, no staff practices",
+    "https://latent.space/p/ainews-claude-opus-sonnet-5-6/": "news roundup, no staff practices",
+    "https://latent.space/p/ainews-claude-conjectures/": "news roundup, no staff practices",
+    "https://newsletter.pragmaticengineer.com/p/the-pulse-anthropic-and-microsoft": "news roundup, no staff practices",
+    "https://newsletter.pragmaticengineer.com/p/the-pulse-is-amazons-writing-culture": "news roundup, no staff practices",
+    "https://www.youtube.com/watch?v=1tyywaRhWck": "launch announcement",
+    "https://www.youtube.com/watch?v=uVS88gnaxcg": "launch announcement",
+    "https://www.youtube.com/watch?v=ROF2Nv_KjOM": "launch announcement",
+    "https://www.youtube.com/watch?v=iF5IWjOWcA4": "public opinion on AI, not staff practices"
+  },
+  "apify_spend": {
+    "date": "2026-12-26",
+    "reserved_usd": 0.05
+  }
+}

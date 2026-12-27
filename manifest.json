@@ -3414,6 +3414,30 @@
       "review_status": "auto",
       "confidence": 0.85,
       "sha256": "8f70b08258a1c46ab2502061e61fc90779d80d389c13067c39964753380b7eb0"
+    },
+    {
+      "id": "staff-boris-cherny-how-i-use-claude-code-2026-12",
+      "name": "Boris Cherny: How I use Claude Code today (Dec 23, 2026)",
+      "category": "claude-code",
+      "local_path": "claude-code/staff/boris-cherny-how-i-use-claude-code-2026-12.md",
+      "source_url": "https://x.com/bcherny/status/2135821781680509089",
+      "source_type": "web-extracted",
+      "last_fetched": "2026-12-26T00:00:00Z",
+      "review_status": "auto",
+      "confidence": 0.85,
+      "sha256": "93f06e0ff85ea44cfa2bc427b0606af1f8b79454e96b735db111d33acb23df7b"
+    },
+    {
+      "id": "staff-boris-cherny-lennys-podcast-2026-02",
+      "name": "Boris Cherny on Lenny's Podcast (Feb 19, 2026)",
+      "category": "claude-code",
+      "local_path": "claude-code/staff/boris-cherny-lennys-podcast-2026-02.md",
+      "source_url": "https://www.lennysnewsletter.com/p/head-of-claude-code-what-happens",
+      "source_type": "web-extracted",
+      "last_fetched": "2026-12-26T00:00:00Z",
+      "review_status": "auto",
+      "confidence": 0.85,
+      "sha256": "55ce534e1b9fd9dfde97f93689477a25e9599a3f9c60d2632ec42bb642dd65af"
     }
   ],
   "last_discovery_run": "2026-12-22T00:00:00Z",
