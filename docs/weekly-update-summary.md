@@ -1,74 +1,57 @@
-# Weekly Update Summary - 2026-12-22
+# Weekly Update Summary - 2026-12-29
 
-**Claude Opus 5.6 and Claude Sonnet 5.6 launched on Dec 21.** Claude Code went from 2.1.347 to 2.1.355, the Python SDK to 2.24.0 and the TypeScript SDK to 1.24.0. 13 sources were added: the launch page, 9 posts from Dec 15-21 and 3 older posts that earlier scans missed. 29 of the 35 docs-site pages had changed upstream.
+A quiet holiday week: no new model, no deprecations, no pricing changes. The main news is the **Resumable Messages beta** (SDKs, API docs and release notes all changed for it) and a **Claude Code deprecation date**: the experimental advisor turns off on January 5, 2027.
 
 ## What Changed
 
-**models**
-- `claude-opus-5-6-sonnet-5-6.md`: **new**, the launch post (benchmarks, tester reports, safeguards, availability)
-- `overview.md`: Opus 5.6 is now the "start with" model. The current lineup is Fable 5.2 / Opus 5.6 / Sonnet 5.6 / Haiku 5.5. Opus 5.5 and Sonnet 5.5 moved to legacy. New migration section.
-- `deprecations.md`: Active rows for `claude-opus-5-6` and `claude-sonnet-5-6` (retire not sooner than Dec 21, 2027). Opus 4.5 replacement is now Opus 5.6, or Opus 5.5 if you can't meet the data-retention requirement.
+**SDKs** (content refresh)
+- `sdks/python/CHANGELOG.md`: 2.24.0 → 2.25.0
+- `sdks/typescript/CHANGELOG.md`: 1.24.0 → 1.25.0
+- `sdks/other/overview.md`: every SDK and the `ant` CLI up one minor version (CLI 2.24.0, Go 2.27.0, Java 3.27.0, C# 13.25.0, PHP 1.25.0, Ruby 2.25.0)
 
-**api**
-- `models-overview.md`: the same model changes, in this file's format
-- `errors.md`: new validation errors ("thinking cannot be disabled", `between_tools` not supported, data retention required), `schema_compilation_rate_limit_exceeded` (429), `schema_enforcement_failed` behaviour, TLS P-384 / future TLS 1.3 requirement
-- `messages-api.md`: 5.6 model IDs, `schema_enforcement_failed` stop reason, new `wait_20261101` server tool with `tool_result.status`, new error codes
-- `effort-parameter.md`, `adaptive-thinking.md` (rewritten into a short guide), `extended-thinking.md` (now a short legacy page): 5.6 defaults and constraints
-- `streaming.md`: thinking `display: "titles"` (beta). On models after 5.5, partial structured or strict-tool output must be discarded and the request resent.
-- `vision.md`: admins can turn off images and PDFs sent by URL (`organization_media_urls_disabled`)
-- `context-windows.md`, `tool-use.md`, `memory-tool.md`, `web-search-tool.md`, `overview.md`, `migration-guide.md` (now links the 5.6 guides): content refresh
+**API** (content refresh)
+- `api/streaming.md`, `api/errors.md`: Resumable Messages; new `server_timeout` stop reason; "models later than Claude 5.5" caveats removed from the structured-output notes
+- `api/messages-api.md`: new error codes (400: `access_transparency_not_approved`, `human_review_exemption_not_approved`, `storage_not_approved`; 503: `authorization_check_inconclusive`, `authorization_check_unavailable`)
+- `api/web-search-tool.md`: `max_uses` and `pause_turn` behaviour with resumption
 
-**sdks**
-- `python/CHANGELOG.md` (2.21.0 → 2.24.0), `typescript/CHANGELOG.md` (→ 1.24.0): content refresh
-- `python/README.md`, `typescript/README.md`: example model is now `claude-opus-5-6`
-- `other/overview.md`: new **Rust SDK (beta)**, latest versions updated
+**Release notes** (content refresh)
+- `release-notes/platform.md`, `release-notes/api.md`: Dec 22 entries, plus Nov 24 and Dec 3 entries that weren't mirrored before
+- `release-notes/help-center.md`: Dec 22 (advisor turning off, telemetry destinations, projects messaging each other)
 
-**claude-code**
-- `CHANGELOG.md`: 2.1.348 → **2.1.355** (8 releases, ~630 lines)
-- `hooks.md`: `model` / `context_window` input fields, `UserPromptSubmit` attachments, rules for deferring several tool calls, `SubagentHandback` notes
-- `mcp-servers.md`: MCP events (public beta); MCP skills on cloud sessions; MCP skills **on by default for Team/Enterprise from Jan 21, 2027**; scanned-skill limit raised to 16 MiB / 512 files
-- `scheduled-tasks.md`: tasks run in the host's time zone; expiry wording
-- `plugin-evals.md`, `features.md`, `plugins.md` (verified, no change), `whats-new.md` (unchanged)
+**Claude Code** (content refresh)
+- `claude-code/CHANGELOG.md`: 2.1.355 → 2.1.358 (one Windows auto-mode fix; the rest are bug fixes)
+- `claude-code/hooks.md`: WorktreeCreate triggers and path rules, new WorktreeRemove section, `is_interrupt` in PostToolUseFailure
+- `claude-code/mcp-servers.md`, `docs/best-practices-mcp-credentials.md`: only the v2 client runtime since 2.1.323 (stricter OAuth issuer/token-endpoint checks), per-server `discoveryCache: false`, MCP skills out of beta, sign-out/revocation steps
+- `docs/best-practices-loop-scheduling.md`: new `--allow-account-switch` flag; `--max-turns`, `--tools` and `--restricted` details
+- `claude-code/features.md`, `plugins.md`, `scheduled-tasks.md`, `plugin-evals.md`, `engineering/claude-code-best-practices.md`, `agent-sdk/README.md`: small wording and link updates
 
-**docs / skills / engineering**
-- `best-practices-loop-scheduling.md`: `--advisor` deprecated (off in January 2027); `--max-budget-usd` resume note
-- `best-practices-mcp-credentials.md`: corrected. In `-p` and SDK runs, a stdio server that exits mid-session is restarted on the next tool call.
-- `skills/claude-code-skills.md`: synced-skill naming simplified; connector skills need v2.1.347+
-- `engineering/claude-code-best-practices.md`: default model is now "Claude Opus" with no version number; AGENTS.md note; worktree changes
+**Research** (new content)
+- `research/oss-scanner-dec-2026.md`: "OSS Scanner: Early results and updates" (Dec 22)
+- `research/will-claude-discover-dark-matter.md` (Dec 22, guest post)
+- `research/tools-for-a-golden-library.md` (Dec 23, guest post on formalising mathematics in Lean)
 
-**release-notes**
-- `platform.md`, `api.md`: Dec 15-21 entries
-- `help-center.md`: 57 entries from Dec 14-21
+**Staff practices** (new content)
+- 4 notes in `claude-code/staff/`: Katelyn Lesse (Pragmatic Engineer; written from the host's takeaways because the full transcript wasn't read), Dianne Penn, Fiona Fung and Cat Wu (Lenny's Podcast)
+- `docs/best-practices-from-staff.md`: about 24 new practices and two new sections ("Keeping up with new models", "Running a team")
+- 12 queue items dismissed (a news roundup and 11 YouTube launch/brand clips). Still queued: Emmanuel Ameisen, Amol Avasare, Jenny Wen
 
-**news / research (new)**
-- news: piloting-a-speed-limit, updating-claudes-constitution, expanding-safeguards-ai-research, model-hardware-standard-arm, disrupting-deceptive-recruitment-russia, policy-principles-embedded-evaluators
-- research: ai-changing-ai-research, aligning-claude, progress-on-flashprove, plus backlog finding-logic-bugs, discovering-vulnerabilities-with-claude, attack-surface-reduction
-
-**Not refreshed:** `github-repos/index.md` (the org API returns 403 in this scoped session). No new Anthropic-authored arXiv papers.
+**Repo tooling**
+- New `scripts/discover-posts.js`: finds untracked anthropic.com posts from the sitemap
 
 ## So What - Why It Matters
 
-- **New default models.** Opus 5.6 ($4/$20 per Mtok) and Sonnet 5.6 ($2/$10) both have 1M context and 128K max output, with an Oct 2026 knowledge cutoff. Claude Code now uses them by default on most plans and providers. On Enterprise plans an admin must turn them on first.
-- **Thinking can't be turned off on the 5.6 models.** Adaptive thinking is always on: `thinking: {"type": "disabled"}` returns a 400, and on Sonnet 5.6 so does `between_tools`. Default effort is `medium`, and an effort level saved for 5.5 does not carry over.
-- **Structured outputs no longer guarantee a match.** On models after 5.5, output that never matches your schema usually comes back as a 200 with `stop_reason: "schema_enforcement_failed"`. Code that assumed a guaranteed match needs to handle this.
-- **Data retention.** Opus 5.6 requires 30-day data retention unless your organization qualifies under Legacy ZDR. Opus 5.5 is the fallback for zero-data-retention workspaces.
-- **SDK breaking changes.**
-  - Many deprecated beta header values were deleted. Pass `files-api-2025-04-14` and `skills-2025-10-02` as plain strings until you migrate.
-  - `mcp_tool_result` content can now include images (`mcp-client-2026-11-21`), so code that assumes text must check each item's type.
-  - The Python agent toolset now refuses absolute symlinks, and `BashSession()` should be replaced with `BashSession.start()`.
-- **Claude Code breaking or behaviour changes:**
-  - `sonnet` and `opusplan` now point to Sonnet 5.6 on Bedrock, which turns the to-do list off.
-  - Microsoft Foundry now defaults to Sonnet 5.6.
-  - The self-hosted runner has several breaking changes (log text, `EnterWorktree`, split index).
-  - Cloud sessions can no longer reach DSA-only SSH servers on or after Jan 4, 2027.
-- **Policy and research.** The new posts cover a pilot "speed limit" on AI self-improvement, an updated constitution, new limits on AI-research help (`frontier_llm` refusals now include adjacent research), and alignment training and evaluation reports.
+- **Resumable Messages (beta, `resumption-2026-10-08`)**: a response that stops at `max_tokens`, at the server timeout or with `pause_turn` can return a resumption token, and Claude continues from where it stopped. With the beta on, a server time-limit `timeout_error` becomes a 200 with `stop_reason: "server_timeout"`. SDKs 2.25.0 / 1.25.0 add `server_timeout_minutes` and auto-resume middleware.
+- **Beta type change**: in the beta types, `stop_details` is now a union, so check its type before you read a refusal's fields. Beta `content_block_stop` can carry an incomplete block.
+- **Claude Code advisor turns off on Jan 5, 2027** in the CLI, Desktop and VS Code on Anthropic's own API and apps. An environment variable turns it back on for now; the suggested replacement is a subagent that uses a stronger model.
+- **MCP OAuth is stricter**: since 2.1.323 only the v2 client runtime is used, and it checks OAuth issuers and token endpoints. `MCP_SDK_GENERATION=v1` now means a compatibility mode that weakens those checks.
+- **Enterprise analytics**: cost and usage reports can now contain `null` in `model`, `product` and `context_window` (data from Nov 1). They also show some costs during the month, so November and December totals can be higher than in rows you saved earlier.
+- **Discovery gap closed**: the OSS Scanner post was missing from the /research index page and was found only through the sitemap. The sitemap also lists 322 older untracked posts.
 
 ## Action Items
 
-- **Anything that sets `thinking: disabled` or `between_tools`** (including `CLAUDE_CODE_EXTRA_BODY`) will fail on the 5.6 models. Remove the setting, or pin the 5.5 models.
-- **Anything that relies on strict structured outputs**: handle `schema_enforcement_failed`, and discard and resend structured or strict-tool streams that are interrupted.
-- **ZDR workspaces**: Opus 5.6 is refused without 30-day retention. Stay on Opus 5.5 or check Legacy ZDR eligibility.
-- **Old beta headers in our code**: search for `prompt-caching-2024-07-31`, `token-efficient-tools-2025-02-19`, `extended-cache-ttl-2025-04-11` and the others in the list, and remove them.
-- **Team/Enterprise**: MCP skills turn on by default on **Jan 21, 2027**. Opt out before then if needed. `--advisor` stops working in January 2027.
-- **Open owner decisions** (unchanged): two same-post duplicate pairs flagged by the validator (effective-context-engineering, claude-opus-4-8). The Opus 5.6 / Sonnet 5.6 system card PDF (23.6 MB) has not been ingested yet.
-- **Docs disagree with each other**: the deprecations page still lists Opus 5.5 and Sonnet 5.5 as Active while both overviews call them legacy. The Messages API enum still points Opus 4.5 users to Opus 5.5. Both are mirrored as published.
+- **Code on the beta Messages types**: update any code that reads `stop_details` as a refusal object directly. It's a union in Python SDK 2.25.0 and TypeScript SDK 1.25.0.
+- **Claude Code advisor users**: plan for January 5, 2027. Switch to a subagent that uses a stronger model, or set the environment variable to keep the advisor for now (it then counts toward usage limits or is billed).
+- **Custom MCP servers with OAuth**: check that the issuer and token endpoint match the server. Don't rely on `MCP_SDK_GENERATION=v1` as a workaround, because it weakens security.
+- **Saved Enterprise usage/cost reports**: request November and December 2026 again, and accept `null` values.
+- **Not refreshed this run**: `github-repos/index.md` (GitHub org API refused in this scoped session, as in earlier runs). X accounts @bcherny and @_catwu were NOT CHECKED by the staff script. No new Anthropic-authored arXiv papers.
+- **Owner decision (optional)**: optimization #30, triage of the 322-post sitemap backlog.
