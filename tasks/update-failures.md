@@ -260,3 +260,21 @@ Track source-specific failures with resolutions. Review at session start to avoi
 - **source_id**: research-papers-index
 - **error**: export.arxiv.org API returned 429
 - **resolution**: used the arxiv.org HTML search listing instead; no Anthropic-authored papers found, index left at its real date.
+
+### 2026-12-29 - github-repos-index not refreshed (scoped session)
+
+- **source_id**: github-repos-index
+- **error**: `api.github.com/orgs/anthropics/repos` returns 403 (session scoped to this repository)
+- **resolution**: skipped; `fetched_at` left at 2026-12-07.
+
+### 2026-12-29 - arXiv API rate-limited
+
+- **source_id**: research-papers-index
+- **error**: export.arxiv.org API returned 429
+- **resolution**: used the arxiv.org HTML search listing (50 newest); no Anthropic-authored papers, index left at its real date.
+
+### 2026-12-29 - Release notes: whole-page replace would have rewritten condensed history
+
+- **source_id**: release-notes-platform, release-notes-api
+- **error**: converting the full live page produced a ~700-line diff, because entries before November 20, 2026 are condensed locally.
+- **resolution**: reverted; spliced only the live section from the newest date down to November 20, 2026 (bullets `*` -> `-`), which gave a 27-line diff.

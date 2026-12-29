@@ -132,7 +132,8 @@ Launch up to 3 parallel agents to maximize throughput. Each agent MUST use the W
 
 Launch 1 agent in parallel with Phase 2 to:
 
-1. **Scan index pages** — WebFetch these 3 pages and extract all article/post links:
+0. **Run `node scripts/discover-posts.js`** — lists untracked posts from the anthropic.com sitemap (every post, with `lastmod`), deduped by slug across /news /research /engineering /features /institute. Default window is 14 days; `--since YYYY-MM-DD` widens it. `lastmod` also moves on edits, so confirm each page's published date.
+1. **Scan index pages** (cross-check) — WebFetch these 3 pages and extract all article/post links:
    - `https://www.anthropic.com/news`
    - `https://www.anthropic.com/engineering`
    - `https://www.anthropic.com/research`
