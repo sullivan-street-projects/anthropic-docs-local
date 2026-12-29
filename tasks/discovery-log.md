@@ -306,3 +306,13 @@ Track new sources found per discovery run. Prevents re-discovering or missing so
 - **Not new**: /features/claude-on-mars (tracked news-claude-on-mars at /mars, which 307-redirects there; temporary redirect, source_url left).
 - **arXiv**: no new Anthropic-authored papers (Dec 2026 hits are third-party papers about Claude; API search 429, used the HTML listing).
 - **Not checked**: github-api (org API 403).
+
+### 2026-12-29 - Discovery Run (Phase 2.5, weekly refresh)
+
+- **Added (3 new, Dec 22-23)**: research: oss-scanner-dec-2026 ("OSS Scanner: Early results and updates", Dec 22, Frontier Red Team), will-claude-discover-dark-matter (Dec 22, guest post), tools-for-a-golden-library (Dec 23, guest post on formalising mathematics in Lean). All 200; HTML converted with pandoc.
+- **Method**: sitemap.xml `lastmod` plus the three index pages. oss-scanner-dec-2026 was only in the sitemap.
+- **Not added (not post paths)**: /constitution and /constitution/v1, /conjectures, /physical-ai and six partner pages, /economic-index, /podcast/the-latest-from-our-biology-team, /research/working-papers/2026-05, legal pages. Worth a look in a full --discover run.
+- **Backlog**: `node scripts/discover-posts.js --all` lists 322 untracked older posts (optimization #30).
+- **arXiv**: no new Anthropic-authored papers (API 429; HTML listing checked).
+- **Not checked**: github-api (org API 403).
+

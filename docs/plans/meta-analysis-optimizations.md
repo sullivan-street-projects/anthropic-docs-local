@@ -320,11 +320,21 @@ Phase 0: Plan (always runs)
 
 **Fix (MEDIUM effort):** have `--record` write the normalised page to a committed `upstream/<id>.md` (about 2.5 MB, mostly the 1.3 MB Messages reference; could gzip or skip that one) and add `--diff <id>` to print the unified diff against the live page. Exclude `upstream/` from frontmatter/orphan checks in validate.js.
 
-### 29. Scripted anthropic.com index discovery (from the 2026-12-22 refresh)
+### 29. Scripted anthropic.com index discovery (from the 2026-12-22 refresh) — DONE 2026-12-29
 
 **Lesson:** this run's discovery found 3 posts from Oct 20 - Dec 2 that earlier weekly scans missed, besides the 9 new ones. Each run re-writes the link extraction and slug/title dedupe by hand.
 
 **Fix (MEDIUM effort):** `scripts/discover-posts.js`: curl /news, /research, /engineering, /institute, extract post links, normalise slugs across /news /research /engineering /features /institute, compare with manifest URLs and names, and print untracked candidates with HTTP status and date.
+
+**Done (2026-12-29):** `scripts/discover-posts.js` reads `www.anthropic.com/sitemap.xml` instead of the index pages, since the sitemap lists every post with `<lastmod>`. It found `/research/oss-scanner-dec-2026`, which was not on the /research index. Title-based dedupe is still manual.
+
+---
+
+### 30. Triage the sitemap backlog of untracked posts (from the 2026-12-29 refresh)
+
+**Lesson:** `node scripts/discover-posts.js --all` lists 322 anthropic.com posts under /news, /research, /engineering, /features and /institute that the manifest does not track. Most are older posts from before the repo started. Some are customer stories and corporate items that discovery has rejected before.
+
+**Fix (MEDIUM effort):** sort the 322 into add / reject, record rejects in a file the script reads (e.g. `tasks/discovery-rejects.json`) so they stop being listed, and add the rest in batches over several weekly runs.
 
 ---
 

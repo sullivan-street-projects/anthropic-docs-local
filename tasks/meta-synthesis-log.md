@@ -29,15 +29,37 @@ Improvements deferred: N
 
 ## Trends (auto-generated)
 
-Total cycles logged: 16
-Total improvements applied: 15 (this cycle: validate.js warns when an SDK CHANGELOG adds a model ID that the model pages lack)
-Total improvements deferred: 12 (new MEDIUM items #28 stored upstream text for diffs, #29 scripted post discovery)
+Total cycles logged: 17
+Total improvements applied: 16 (this cycle: scripts/discover-posts.js reads the anthropic.com sitemap)
+Total improvements deferred: 13 (new MEDIUM item #30 sitemap backlog triage; #28 reinforced; #29 done)
 Most-improved infrastructure: scripts/validate.js (truncation detection -> PDF-integrity coverage -> model-lineup consistency -> metadata timestamp consistency -> github-repos index self-consistency) / tasks/lessons.md (agent-stall recovery, model-launch cascade, fetch methods)
 Most-informative category: api + models (Fable 5.2 / Mythos 5.2, API version 2026-10-21, thinking/compaction pages split, 128 MB request limit); claude-code (hooks 34 events, MCP skills/tasks, plugin docs split, plugin evals)
 Staleness alerts: agent-sdk-typescript-v2 (github.com/anthropics/agent-sdk) confirmed 404 again (~15th cycle, 246 days stale); threat-intelligence-report-september-2026.md still flagged truncated
-Last cycle: 2026-12-22 - weekly refresh (Opus 5.6 / Sonnet 5.6 launch cascade, CC 2.1.348-355, SDKs py 2.24.0 / ts 1.24.0, 29 docs pages changed upstream, 13 new sources); 1 applied, 2 deferred. Previous: 2026-12-15 - weekly refresh; 3 applied, 1 deferred
+Last cycle: 2026-12-29 - weekly refresh (quiet week: SDKs py 2.25.0 / ts 1.25.0 with Resumable Messages beta, CC 2.1.356-358, 18 docs pages changed upstream, 3 new research posts, 4 staff notes); 1 applied, 2 deferred.
 
 ## Entries
+
+### 2026-12-29 - Update: all (Weekly refresh)
+
+Content changes analyzed: 33 files (3 CHANGELOGs, 18 docs-site pages, 3 release-notes files, 3 new research posts, 4 staff notes, staff best-practices page)
+Improvements identified: 3
+Improvements applied: 1
+Improvements deferred: 2
+
+**Applied:**
+
+- [discovery: /research/oss-scanner-dec-2026 (Dec 22) was in www.anthropic.com/sitemap.xml but not on the /research index page] -> `scripts/discover-posts.js` lists untracked posts from the sitemap by `lastmod`, deduped by slug; the skill's Phase 2.5 runs it first -> closes optimization #29
+
+**Deferred:**
+
+- [discover-posts.js --all lists 322 untracked older posts] -> triage add/reject with a rejects file the script reads -> MEDIUM -> optimization #30
+- [hooks/MCP agent: "no earlier copy of the live pages was saved, so some additions may have been on the page before this week"] -> reinforces #28 (store normalised upstream text so the next run can diff) -> still MEDIUM
+
+**Already aligned:**
+
+- Resumable Messages (SDK 2.25.0 / 1.25.0, streaming and errors docs): resume from a token instead of restarting. Our pipeline already checkpoints: commit finished files per agent and re-run the single-writer reconcile, so an interrupted run resumes from disk.
+- MCP docs: the client now refuses OAuth issuers and token endpoints that don't match the server (v2.1.323). Matches our rule of verifying from disk rather than trusting an agent's report.
+
 
 ### 2026-12-22 - Update: all (Weekly refresh)
 
