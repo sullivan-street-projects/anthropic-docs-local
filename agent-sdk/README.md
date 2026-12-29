@@ -2,7 +2,7 @@
 title: "Claude Agent SDK"
 source_url: "https://platform.claude.com/docs/en/agent-sdk/overview"
 source_type: "manual"
-fetched_at: "2026-12-22T00:00:00Z"
+fetched_at: "2026-12-29T00:00:00Z"
 category: "agent-sdk"
 ---
 
@@ -163,7 +163,7 @@ These load automatically from your project's `.claude/` and from `~/.claude/`, s
 | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------- |
 | [Skills](https://code.claude.com/docs/en/agent-sdk/skills)                   | Specialized capabilities Claude uses automatically or you invoke with `/name` | `.claude/skills/*/SKILL.md`        |
 | [Commands](https://code.claude.com/docs/en/agent-sdk/skills#commands-in-agent-sdk-sessions) | Custom commands in the legacy format. Use skills for new custom commands      | `.claude/commands/*.md`            |
-| [Memory](https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts) | Project context and instructions                                              | `CLAUDE.md` or `.claude/CLAUDE.md` |
+| [Memory](https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts#claude-md-files-for-project-level-instructions) | Project context and instructions                                              | `CLAUDE.md` or `.claude/CLAUDE.md` |
 | [Plugins](https://code.claude.com/docs/en/agent-sdk/plugins)                 | Package skills, agents, hooks, and MCP servers, and load them by local path   | Programmatic via `plugins` option  |
 
 ## Permission Modes
@@ -185,8 +185,8 @@ The Agent SDK, the CLI, the Client SDK, and Managed Agents differ in who runs th
 | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Embed Claude Code's agent in your own Python or TypeScript application, in a process you operate | **Agent SDK**                                                                     | A library that runs the Claude Code binary, with Claude Code's capabilities, such as built-in tools, permissions, sessions, and hooks.                                                                                                                                                                       |
 | Do interactive development or run one-off tasks from a terminal                                  | [**Claude Code CLI**](https://code.claude.com/docs/en/overview)                   | The terminal interface, built for daily interactive use.                                                                                                                                                                                                                                                     |
-| Call the Claude API directly from your own code                                                  | **Client SDK**                                                                    | Direct access to the Claude API from any of the client SDK languages. You write the tool loop yourself, or let the client SDK's beta [tool runner](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner) drive it.                                                                      |
-| Have Anthropic host the agent, configured through the Claude API                                 | [**Managed Agents**](https://platform.claude.com/docs/en/managed-agents/overview) | A hosted agent harness that runs the agent loop, with sessions in an Anthropic-managed cloud sandbox or a [self-hosted sandbox](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes) on your own infrastructure. Use it from the SDK for your language, the `ant` CLI, or the REST API. |
+| Call the Claude API directly from your own code                                                  | [**Client SDK**](https://platform.claude.com/docs/en/cli-sdks-libraries/overview) | Direct access to the Claude API from any of the client SDK languages. You write the tool loop yourself, or let the client SDK's beta [tool runner](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner) drive it.                                                                      |
+| Have Anthropic host the agent, configured through the Claude API                                 | [**Managed Agents**](https://platform.claude.com/docs/en/managed-agents/overview) | A hosted agent harness that runs the agent loop, with sessions in an Anthropic-managed cloud sandbox or a [self-hosted sandbox](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes) on your own infrastructure. Use it from the [SDK for your language](https://platform.claude.com/docs/en/managed-agents/quickstart#install-the-sdk), the `ant` CLI, or the REST API. |
 
 To drive the same agent loop from a language other than Python or TypeScript, [run the CLI as a subprocess](https://code.claude.com/docs/en/headless) with the `-p` flag and `--output-format json`.
 

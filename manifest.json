@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "last_full_update": "2026-12-22T00:00:00Z",
+  "last_full_update": "2026-12-29T00:00:00Z",
   "sources": [
     {
       "id": "claude-code-readme",
@@ -21,10 +21,10 @@
       "local_path": "claude-code/CHANGELOG.md",
       "source_url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
       "source_type": "github-raw",
-      "last_fetched": "2026-12-22T00:00:00Z",
+      "last_fetched": "2026-12-29T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.95,
-      "sha256": "cd5df6fe005d322f2cc2e466d50dc94be1a589251e33024e1a9a7b9261952d5f"
+      "sha256": "68ea3ff5a48e9428b7057f39bdd3fa9fbfa8be0a9b2a14b2ad56c57e73a43fb5"
     },
     {
       "id": "claude-code-features",
@@ -33,11 +33,11 @@
       "local_path": "claude-code/features.md",
       "source_url": "https://code.claude.com/docs/en/features-overview",
       "source_type": "manual",
-      "last_fetched": "2026-12-22T00:00:00Z",
+      "last_fetched": "2026-12-29T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "86fbc436dbd65666871a75656450e108317f65a55659519a1d8003e0a9f83c1c",
-      "upstream_sha256": "27c7fb92b8a3c5ecb7974320c47b8f6cc08ec7f0d5cd50f4702cdfeb737dbe73"
+      "sha256": "9d4e29b251a8afb4958a0ea619bc786c76a6efb139556a6fde9cf3475da29821",
+      "upstream_sha256": "6308664820e49b4ee436b6cdd8a729910c8b3bf9122f3bfd19dbb0fc70d648c6"
     },
     {
       "id": "claude-code-hooks",
@@ -46,11 +46,11 @@
       "local_path": "claude-code/hooks.md",
       "source_url": "https://code.claude.com/docs/en/hooks",
       "source_type": "manual",
-      "last_fetched": "2026-12-22T00:00:00Z",
+      "last_fetched": "2026-12-29T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "84bf90b66154e177f41b4e58f4a660f1df0fc0a7ee793405aee7cd4fa4a90f9b",
-      "upstream_sha256": "100fdc6aa69806b782ef65f54db173c378a9832497aa93693c2aa32c8db7d79b"
+      "sha256": "8ca23ca1a26a6de1b2060fb88870b207e48a0fd94fc77f3eef9e8a39dcb2f66c",
+      "upstream_sha256": "6dbaa775fd50af8da63fe024c32a7ab49ff16b052d579bae87c028d68fbb80d0"
     },
     {
       "id": "claude-code-mcp",
@@ -59,11 +59,11 @@
       "local_path": "claude-code/mcp-servers.md",
       "source_url": "https://code.claude.com/docs/en/mcp",
       "source_type": "manual",
-      "last_fetched": "2026-12-22T00:00:00Z",
+      "last_fetched": "2026-12-29T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "b0ae394d1bd4ad72e6782a8098e1d3184b1c0b8919b300f299b8b16e00712494",
-      "upstream_sha256": "f5097cc5ec1ecba95b432d0d58dd6c731926ae22dba4be4c23f32de7e5f9799a"
+      "sha256": "9cf0a5bbc46dea1c70ff4b067167b886fcc48640f29c8c426631192fa1e24de2",
+      "upstream_sha256": "8e23f67377bbad480a970c42a3bcb57ef661563f7371e76d30f593bfdcd4a0f8"
     },
     {
       "id": "claude-code-plugins",
@@ -72,11 +72,11 @@
       "local_path": "claude-code/plugins.md",
       "source_url": "https://code.claude.com/docs/en/plugins",
       "source_type": "manual",
-      "last_fetched": "2026-12-22T00:00:00Z",
+      "last_fetched": "2026-12-29T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "380bad3c0fcb0d6726003291bfc5dc2b9c77516e711b24b5981fc59ad045f7b2",
-      "upstream_sha256": "51fbe84a45038030c4ffa64cadb4201c3bfe8efb0a3751678487f765caeeaa96"
+      "sha256": "bf93464db11703c5e3ea7238ef0277dc5935e137b1bb786a692c87dbc74f4cda",
+      "upstream_sha256": "2118717e501e85106b39d8f32c0fc1d360dfaf6f4d0d3600683e1e539f2c8345"
     },
     {
       "id": "claude-code-best-practices",
@@ -145,10 +145,10 @@
       "local_path": "sdks/python/CHANGELOG.md",
       "source_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/CHANGELOG.md",
       "source_type": "github-raw",
-      "last_fetched": "2026-12-22T00:00:00Z",
+      "last_fetched": "2026-12-29T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.95,
-      "sha256": "4172900c27b0aa531ee54c4d72057a35f4bdcdc376c8ca66428db7e680555cbb"
+      "sha256": "53964d5e22c1b10f89ca13c6add19861415395da8149f44200a74d766b182545"
     },
     {
       "id": "typescript-sdk-readme",
@@ -169,10 +169,10 @@
       "local_path": "sdks/typescript/CHANGELOG.md",
       "source_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-typescript/main/CHANGELOG.md",
       "source_type": "github-raw",
-      "last_fetched": "2026-12-22T00:00:00Z",
+      "last_fetched": "2026-12-29T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.95,
-      "sha256": "4712d81adf6fb39d8cdea10736754f38e42495aa99931b17ddcd4c19dc1dbccf"
+      "sha256": "2d6fe132953cf6f963134a3d9ec5de66b69bceb684fa58df210ce3a035de7a13"
     },
     {
       "id": "other-sdks-overview",
@@ -181,11 +181,11 @@
       "local_path": "sdks/other/overview.md",
       "source_url": "https://platform.claude.com/docs/en/api/client-sdks",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-22T00:00:00Z",
+      "last_fetched": "2026-12-29T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "5e9fddaaaefb53a8a4149f880958f788f27effac70722700bcb8e06f7d6d2736",
-      "upstream_sha256": "1d1a493de2a311e03cdc5259c78c89ab53265ca030bbeb9e9a6b274925dd014a"
+      "sha256": "7502b52c86a46c1659331c0803132f464a6220f32889b14551825912df5f46e5",
+      "upstream_sha256": "19f8be4e47075ec620e2f29cbfba590b037481267c14e24ec6c4e18f7cc658e8"
     },
     {
       "id": "skills-readme",
@@ -256,11 +256,11 @@
       "local_path": "release-notes/platform.md",
       "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-22T00:00:00Z",
+      "last_fetched": "2026-12-29T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "9054e7748fb31b7766269b5f3e4fa7c918eb52e01010960452b991f862619f4e",
-      "upstream_sha256": "bd9f5d84cb50ebb7048256ebd4b2ccdd8da81e4148da17c1b271fce2b9e2a72c"
+      "sha256": "fe8e58a8c237bb04dad58c3af532f4465a663c6a221a6be9df6e064d4063fb84",
+      "upstream_sha256": "d8a03e2a69c9c3ddbe824ee00fd8e2fa6f3d19fb722c2b0123344ee6bc92f354"
     },
     {
       "id": "release-notes-api",
@@ -269,11 +269,11 @@
       "local_path": "release-notes/api.md",
       "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-22T00:00:00Z",
+      "last_fetched": "2026-12-29T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "b11ff942f708c7ddc06229158b98b1f72b253bd1c6568fc78b9a61e23122437b",
-      "upstream_sha256": "bd9f5d84cb50ebb7048256ebd4b2ccdd8da81e4148da17c1b271fce2b9e2a72c"
+      "sha256": "3825afc9483e45e8432ca68bc8992b1a65df98e316443fe06d9d103c9075da69",
+      "upstream_sha256": "d8a03e2a69c9c3ddbe824ee00fd8e2fa6f3d19fb722c2b0123344ee6bc92f354"
     },
     {
       "id": "release-notes-help-center",
@@ -282,10 +282,10 @@
       "local_path": "release-notes/help-center.md",
       "source_url": "https://claude.com/changelog",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-22T00:00:00Z",
+      "last_fetched": "2026-12-29T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "be6229146549defd463de00013665f7d593ea1edd040d02c3c488cae32ece2a5"
+      "sha256": "9d85ef083edd65d14a38d12dc6fcaccc8b12ea9b045c21fa8d768ca2a206ebd5"
     },
     {
       "id": "api-overview",
@@ -307,11 +307,11 @@
       "local_path": "api/messages-api.md",
       "source_url": "https://platform.claude.com/docs/en/api/messages",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-22T00:00:00Z",
+      "last_fetched": "2026-12-29T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "2bc5bf1bd5feb11d4e274f17e88a2cee9fca62f07026506808159d49869200e1",
-      "upstream_sha256": "0fe3c41f85e7bb035d3ffea32fcc05309bd8ed66912096070148ff36999d97b4"
+      "sha256": "f3ba692497ee239dc92dba4e6840ef41e237ddc8b499efe97d9683114ce22bfe",
+      "upstream_sha256": "360c1e400c4eda3bcf634f306d2f01b3575eb104a2bd4ad009a78e69461537bd"
     },
     {
       "id": "api-tool-use",
@@ -346,11 +346,11 @@
       "local_path": "api/streaming.md",
       "source_url": "https://platform.claude.com/docs/en/api/streaming",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-22T00:00:00Z",
+      "last_fetched": "2026-12-29T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "24d71b0f01a96413bacc2410b94616fdaaa525d40fceebbc7e00ba83978c5dbb",
-      "upstream_sha256": "923d864952f46b3a4e75c716bb0b587016c507f5c9286835f7d04b31dc8eb283"
+      "sha256": "4b238bcbc1f352915d296e4bf12b6ddc05b2e066091e8741a57f43c7c7f6a1fc",
+      "upstream_sha256": "1c8a68abcaf1ac1b53cf9e3204e19c08dd052afc12563c5485d2f48f2a39c884"
     },
     {
       "id": "api-errors",
@@ -359,11 +359,11 @@
       "local_path": "api/errors.md",
       "source_url": "https://platform.claude.com/docs/en/api/errors",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-22T00:00:00Z",
+      "last_fetched": "2026-12-29T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "ef742ade4df079968a300e7457d84a60d976f48878cfbc7618b4a68b0f792c26",
-      "upstream_sha256": "3267759a8e3ce4562375d537c0684760a70054fcf73496650ca273bf571d90fc"
+      "sha256": "07d219c79bb7d3b75772d405495e4a175afd9571b6b306b2d7668f1b235a85ca",
+      "upstream_sha256": "ef4e72e56e77b99b833181be654c2a908cf16bb8e859f7064eab52ca0c1e32f0"
     },
     {
       "id": "models-overview",
@@ -446,11 +446,11 @@
       "local_path": "agent-sdk/README.md",
       "source_url": "https://code.claude.com/docs/en/agent-sdk/overview",
       "source_type": "manual",
-      "last_fetched": "2026-12-22T00:00:00Z",
+      "last_fetched": "2026-12-29T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "82c59b66f8595c102f66aad208cc795254fc6eb667b46e603fc41990f3634847",
-      "upstream_sha256": "3da7609eb203aa88627f3140bcfac7e667397e2275d9eb46ac95b6108a230659"
+      "sha256": "06f4dd3d630b6ead4f4325c470730dd1486e263f092381ca7192f17b8b9fe546",
+      "upstream_sha256": "e65d3ecdfbcdc807b0a0ad21e9ff2cda8bbf7ca33409f8fec8ea2f3ae2de62d1"
     },
     {
       "id": "agent-sdk-quickstart",
@@ -472,11 +472,11 @@
       "local_path": "agent-sdk/examples.md",
       "source_url": "https://code.claude.com/docs/en/agent-sdk/overview",
       "source_type": "manual",
-      "last_fetched": "2026-12-22T00:00:00Z",
+      "last_fetched": "2026-12-29T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
-      "sha256": "cd50959e74b80545d32e242407753d5c4bcfc6afd5c0594a83aa8812db1bc790",
-      "upstream_sha256": "3da7609eb203aa88627f3140bcfac7e667397e2275d9eb46ac95b6108a230659"
+      "sha256": "b1e20e9ed96e943d311560ed464df04c978a6e041ec930a19b81599c4640120c",
+      "upstream_sha256": "e65d3ecdfbcdc807b0a0ad21e9ff2cda8bbf7ca33409f8fec8ea2f3ae2de62d1"
     },
     {
       "id": "cookbooks-index",
@@ -963,11 +963,11 @@
       "local_path": "api/web-search-tool.md",
       "source_url": "https://platform.claude.com/docs/en/docs/agents-and-tools/tool-use/web-search-tool",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-22T00:00:00Z",
+      "last_fetched": "2026-12-29T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "8408fd7dfadf136709a738eb2aba7792a87fabe23f0ac26a8919ed1b95ef7b98",
-      "upstream_sha256": "0280a24e7a0bc7bb1bd17016a619c75edf0ae6b98d06d0bbcc12614ded1c4314"
+      "sha256": "233e59b996dafbf5af65c38ae0896020590b183772e5ca420c9692f82a6eecc1",
+      "upstream_sha256": "7d05c76caf7fdd77ce2bb5002d83a01b7c4c1bcd148d29ae6ffe3db5e801249d"
     },
     {
       "id": "best-practices-loop-scheduling",
@@ -976,11 +976,11 @@
       "local_path": "docs/best-practices-loop-scheduling.md",
       "source_url": "https://code.claude.com/docs/en/cli-usage",
       "source_type": "manual",
-      "last_fetched": "2026-12-22T00:00:00Z",
+      "last_fetched": "2026-12-29T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "4e51babbe0d16ab75a359d5e849b98b12530ec5a05a9b26499068ae7264c7fae",
-      "upstream_sha256": "4db45c834ed093d59899f0e146a6f3f73dee63dd7ebf1ccebfe34b3b273f6594"
+      "sha256": "cbd283340139c6969b8b12febe2b3197b03ea9a249d00518c07eab99984a0092",
+      "upstream_sha256": "0cdd0449069bfe8466bcda50912a806bf4c53b1303bb6cc9fd90bf79913ecd3e"
     },
     {
       "id": "best-practices-mcp-credentials",
@@ -989,11 +989,11 @@
       "local_path": "docs/best-practices-mcp-credentials.md",
       "source_url": "https://code.claude.com/docs/en/mcp",
       "source_type": "manual",
-      "last_fetched": "2026-12-22T00:00:00Z",
+      "last_fetched": "2026-12-29T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "1c87fdf06f8ce008ff36f3cb6ba1035006cc4e7454f87f23b8332ab61521bd15",
-      "upstream_sha256": "f5097cc5ec1ecba95b432d0d58dd6c731926ae22dba4be4c23f32de7e5f9799a"
+      "sha256": "1aa034ae5bf3d01a9d5d675fda11fda30aa508294b74a49ff7f33db982b7e7bd",
+      "upstream_sha256": "8e23f67377bbad480a970c42a3bcb57ef661563f7371e76d30f593bfdcd4a0f8"
     },
     {
       "id": "research-opendev-coding-agents",
@@ -1015,11 +1015,11 @@
       "local_path": "claude-code/scheduled-tasks.md",
       "source_url": "https://code.claude.com/docs/en/scheduled-tasks",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-22T00:00:00Z",
+      "last_fetched": "2026-12-29T00:00:00Z",
       "review_status": "verified",
       "confidence": 0.9,
-      "sha256": "e5d7e9573aa0031cbaf765d1dd1e54eeb87d2d470d3fbf649d0c07b3f8fe62bf",
-      "upstream_sha256": "9831c1dc29b36f8248d4d6488f37db890a3a627dde70245db4912956fa1b4a13"
+      "sha256": "0c66951eb5f121bc20233b9375bd0a00eb381151979ec9622bf080630127d7d7",
+      "upstream_sha256": "bb6766576530cbbb71cff3f619d2a9c4767892f20ac362c1adb3c83ea8a8c577"
     },
     {
       "id": "claude-code-context-engineering",
@@ -1546,12 +1546,12 @@
       "local_path": "engineering/claude-code-best-practices.md",
       "source_url": "https://code.claude.com/docs/en/best-practices",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-22T00:00:00Z",
+      "last_fetched": "2026-12-29T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.85,
       "notes": "Source 308-redirects to https://code.claude.com/docs/en/best-practices (maintained current version).",
-      "sha256": "a4854963f545ed6b3107c9fc3989806857c2001399cc9b532cda4bfb8fe845c4",
-      "upstream_sha256": "4f609b9ddc79e0407b3cd232dd3a812d9100736fab979364da8db0c01a5aa3be"
+      "sha256": "2211a922f93aaf012bc361c8b1c33042593ed4ed72bcecc9beb509bacf024dcf",
+      "upstream_sha256": "641e80537e4278357f7728dabe8596bb53b339de71a88f42142005607fa31152"
     },
     {
       "id": "equipping-agents-agent-skills",
@@ -2518,11 +2518,11 @@
       "local_path": "claude-code/plugin-evals.md",
       "source_url": "https://code.claude.com/docs/en/plugin-evals",
       "source_type": "web-extracted",
-      "last_fetched": "2026-12-22T00:00:00Z",
+      "last_fetched": "2026-12-29T00:00:00Z",
       "review_status": "auto",
       "confidence": 0.9,
-      "sha256": "a530b6c2340bc44e2eaa7563822b80a9ae05e30e6bfd35fad0cc4bf11f0d7c2b",
-      "upstream_sha256": "0a8f5ae3c1a9a9c8ca8e83b2600438a6aa3c84992add7f14055b9528a0e1fb56"
+      "sha256": "7b2fd984c30d313aeece16e5c5a57dfecbb74b1ead710f003ae519c682feef6a",
+      "upstream_sha256": "e2b33a96ca905c22438a4ceb19c0870b351af1891525f3a18914e1752f8c2c02"
     },
     {
       "id": "claude-code-skills-docs",
@@ -3438,11 +3438,95 @@
       "review_status": "auto",
       "confidence": 0.85,
       "sha256": "55ce534e1b9fd9dfde97f93689477a25e9599a3f9c60d2632ec42bb642dd65af"
+    },
+    {
+      "source_type": "web-extracted",
+      "review_status": "auto",
+      "confidence": 0.85,
+      "id": "research-oss-scanner-dec-2026",
+      "name": "OSS Scanner: Early results and updates",
+      "category": "research",
+      "local_path": "research/oss-scanner-dec-2026.md",
+      "source_url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+      "last_fetched": "2026-12-29T00:00:00Z",
+      "sha256": "f709a802673bba28c9a3af54d8011a428d51b863548dcf762501c7f79aabf448"
+    },
+    {
+      "source_type": "web-extracted",
+      "review_status": "auto",
+      "confidence": 0.85,
+      "id": "research-tools-for-a-golden-library",
+      "name": "Tools for building a golden library for all of mathematics",
+      "category": "research",
+      "local_path": "research/tools-for-a-golden-library.md",
+      "source_url": "https://www.anthropic.com/research/tools-for-a-golden-library",
+      "last_fetched": "2026-12-29T00:00:00Z",
+      "sha256": "05153e0917499788b1827600c9b068e911b6b3f8da12d86e592b2c4aa1664184"
+    },
+    {
+      "source_type": "web-extracted",
+      "review_status": "auto",
+      "confidence": 0.85,
+      "id": "research-will-claude-discover-dark-matter",
+      "name": "Will Claude discover dark matter? No, but it can help (a lot)",
+      "category": "research",
+      "local_path": "research/will-claude-discover-dark-matter.md",
+      "source_url": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
+      "last_fetched": "2026-12-29T00:00:00Z",
+      "sha256": "49d5a630d9c7ffc7e0e04370812c2618270417cb30a1d2eb7416aa8c33d56d8b"
+    },
+    {
+      "source_type": "web-extracted",
+      "review_status": "auto",
+      "confidence": 0.85,
+      "id": "staff-katelyn-lesse-pragmatic-engineer-2026-11",
+      "name": "Katelyn Lesse on The Pragmatic Engineer: How Anthropic builds software in 2026 (Nov 25, 2026)",
+      "category": "claude-code",
+      "local_path": "claude-code/staff/katelyn-lesse-pragmatic-engineer-2026-11.md",
+      "source_url": "https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in",
+      "last_fetched": "2026-12-29T00:00:00Z",
+      "sha256": "c848d99c0fe440b604ceef3e72416f9d5bab2c03bf008fc6c3bb1595428521f3"
+    },
+    {
+      "source_type": "web-extracted",
+      "review_status": "auto",
+      "confidence": 0.85,
+      "id": "staff-dianne-penn-lennys-podcast-2026-07",
+      "name": "Dianne Penn on Lenny's Podcast: Token maxing, the jagged edge, and living in the future (Jul 26, 2026)",
+      "category": "claude-code",
+      "local_path": "claude-code/staff/dianne-penn-lennys-podcast-2026-07.md",
+      "source_url": "https://www.lennysnewsletter.com/p/anthropics-first-technical-pm-on",
+      "last_fetched": "2026-12-29T00:00:00Z",
+      "sha256": "fddbf37e69c4a658e56ecc5f08df7910008822694669c9420bd10a9fff6be382"
+    },
+    {
+      "source_type": "web-extracted",
+      "review_status": "auto",
+      "confidence": 0.85,
+      "id": "staff-fiona-fung-lennys-podcast-2026-06",
+      "name": "Fiona Fung on Lenny's Podcast: What happens after coding is solved? (Jun 21, 2026)",
+      "category": "claude-code",
+      "local_path": "claude-code/staff/fiona-fung-lennys-podcast-2026-06.md",
+      "source_url": "https://www.lennysnewsletter.com/p/building-the-most-ai-pilled-engineering",
+      "last_fetched": "2026-12-29T00:00:00Z",
+      "sha256": "78d0cbb0c5b589f1947f8f639ab2d00dedbf76ae67022995ed71997caa46f9da"
+    },
+    {
+      "source_type": "web-extracted",
+      "review_status": "auto",
+      "confidence": 0.85,
+      "id": "staff-cat-wu-lennys-podcast-2026-04",
+      "name": "Cat Wu on Lenny's Podcast: How Anthropic's product team moves faster than anyone else (Apr 23, 2026)",
+      "category": "claude-code",
+      "local_path": "claude-code/staff/cat-wu-lennys-podcast-2026-04.md",
+      "source_url": "https://www.lennysnewsletter.com/p/how-anthropics-product-team-moves",
+      "last_fetched": "2026-12-29T00:00:00Z",
+      "sha256": "2266c3a864264fbd1b0baa98d41c4f74529927b1d4c01eb1e865622d18f0fc7a"
     }
   ],
-  "last_discovery_run": "2026-12-22T00:00:00Z",
+  "last_discovery_run": "2026-12-29T00:00:00Z",
   "metadata": {
-    "last_full_update": "2026-12-22T00:00:00Z",
-    "last_discovery_run": "2026-12-22T00:00:00Z"
+    "last_full_update": "2026-12-29T00:00:00Z",
+    "last_discovery_run": "2026-12-29T00:00:00Z"
   }
 }

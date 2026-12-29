@@ -2,7 +2,7 @@
 title: "Best Practices: /loop Command & Scheduling in Claude Code"
 source_url: "https://code.claude.com/docs/en/cli-usage"
 source_type: "manual"
-fetched_at: "2026-12-22T00:00:00Z"
+fetched_at: "2026-12-29T00:00:00Z"
 category: "claude-code"
 ---
 
@@ -41,7 +41,7 @@ category: "claude-code"
 
 **Implication:** `/loop` is ideal for _monitor-while-I-work_ tasks, not for 24/7 automation.
 
-**Resuming:** `claude --continue` skips sessions whose first prompt was `/loop` (as well as `-p` and Agent SDK sessions); `claude -p --continue` includes them. Use `--resume` to pick a `/loop` session explicitly.
+**Resuming:** `claude --continue` skips sessions whose first prompt was `/loop` (as well as `-p` and Agent SDK sessions); `claude -p --continue` includes them. Use `--resume` to pick a `/loop` session explicitly. If a `claude -p --continue`/`--resume` run stops with a `This session was started with` message, add `--allow-account-switch` (v2.1.341+) to continue on your current sign-in.
 
 ### Runs Inside the Agent Context
 
@@ -167,18 +167,19 @@ Key CLI flags for non-interactive cron usage (verified from [CLI Reference](http
 | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `-p "prompt"`                              | Non-interactive / print mode -- runs prompt and exits                                                                                                                                                                         |
 | `--output-format json`                     | Machine-readable output for logging/parsing (options: `text`, `json`, `stream-json`)                                                                                                                                          |
-| `--max-turns N`                            | Limit agent turns to prevent runaway execution (print mode only; no limit by default)                                                                                                                                                                               |
+| `--max-turns N`                            | Limit agent turns to prevent runaway execution (print mode only; no limit by default; with `--input-format stream-json`, a message still queued when the limit ends a turn stays queued and starts a new turn with its own limit)                                                                                                                                                                               |
 | `--permission-mode`                        | Control what the agent can do without human approval (options: `default`, `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions`; `manual` is an alias for `default`, v2.1.200+)                                       |
 | `--dangerously-skip-permissions`           | Equivalent to `--permission-mode bypassPermissions` -- **use with extreme caution**                                                                                                                                           |
 | `--allowedTools "Tool(args)"`              | Restrict which tools the agent may use; supports pattern matching                                                                                                                                                             |
-| `--disallowedTools "Tool(args)"`           | Deny rules; a bare tool name removes tools from context, a scoped rule denies only matching calls                                                                                                                             |
-| `--tools "Bash,Edit,Read"`                 | Restrict which built-in tools Claude can use (use `""` to disable all, `"default"` for the default set, which leaves out `Glob` and `Grep` on macOS/Linux/WSL); doesn't affect MCP tools (use `--disallowedTools "mcp__*"`)                                                                                                                                   |
+| `--disallowedTools "Tool(args)"`           | Deny rules; a bare tool name removes tools from context, a scoped rule denies only matching calls; a rule naming `EndConversation` can't remove it while any other tool remains                                                                                                                             |
+| `--tools "Bash,Edit,Read"`                 | Restrict which built-in tools Claude can use (use `""` to disable all, `"default"` for the default set, which leaves out `Glob` and `Grep` on macOS/Linux/WSL); doesn't affect MCP tools (use `--disallowedTools "mcp__*"`); a list that omits `EndConversation` doesn't remove it, and `""` removes it only when no MCP tools remain                                                                                                                                   |
 | `--max-budget-usd N`                       | Stop once estimated API spend reaches this amount (print mode only; client-side estimate, subagent spend counts, spend can pass the cap so leave headroom; totals restored from earlier runs via `--continue`/`--resume` don't count; v2.1.217+ fails new subagent spawns with `Budget limit reached` and stops running background subagents at the cap)                         |
 | `--fallback-model <model>`                 | Enable automatic fallback model(s) when the primary is overloaded or unavailable (e.g. a retired model); accepts comma-separated list tried in order                                                                          |
 | `--effort <level>`                         | Set effort level: `low`, `medium`, `high`, `xhigh`, `max`, or `ultracode` (v2.1.203+; requests `xhigh` with ultracode on); available levels depend on model                                                                   |
 | `--bare`                                   | Minimal mode: skip auto-discovery of hooks, skills, commands, subagents, MCP, auto memory, CLAUDE.md for faster startup (Bash, file read and edit tools stay available; `--add-dir` skills still load)                        |
 | `--safe-mode`                              | Start with customizations disabled to troubleshoot a broken configuration; auth, model selection, built-in tools and permissions work normally (unlike `--bare`), and some managed configuration stays on                     |
-| `--restricted`                             | Evaluation-harness mode (v2.1.248+): removes WebFetch and built-in tools that run commands or code, confines file tools to the working directories, loads only managed settings and `--settings`, refuses `bypassPermissions` |
+| `--restricted`                             | Evaluation-harness mode (v2.1.248+): removes WebFetch and built-in tools that run commands or code, confines file tools to the working directories, loads only managed settings and `--settings`, refuses `bypassPermissions` and new cloud sessions; hooks, plugins and MCP servers passed with flags can still run commands |
+| `--allow-account-switch`                   | If `claude -p` with `--resume`/`--continue` stops with a `This session was started with` message, continue on your current sign-in (v2.1.341+) |
 | `--no-session-persistence`                 | Disable session saving to disk (print mode only)                                                                                                                                                                              |
 | `--json-schema`                            | Get validated JSON output matching a schema (print mode only)                                                                                                                                                                 |
 | `--model <model>`                          | Set the model with an alias (`sonnet`, `opus`, `haiku`, `fable`) or full model name                                                                                                                                           |

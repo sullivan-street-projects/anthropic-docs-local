@@ -2,7 +2,7 @@
 title: "Claude Code: Best Practices for Agentic Coding"
 source_url: "https://code.claude.com/docs/en/best-practices"
 source_type: "web-extracted"
-fetched_at: "2026-12-22T00:00:00Z"
+fetched_at: "2026-12-29T00:00:00Z"
 category: "engineering"
 ---
 
@@ -33,7 +33,7 @@ Org-wide setup lives on a separate page: [Set up Claude Code for your organizati
 1. **Non-deterministic** — you write it, the model reads it and decides (prompt, `CLAUDE.md`, a skill). Usually followed, never guaranteed.
 2. **Deterministic** — you configure it, the harness must execute it (a hook, a deny rule, a managed setting).
 
-| | Non-deterministic (Claude decides) | Deterministic (Claude Code enforces) |
+| | Non-deterministic (Claude decides) | Deterministic (you configure) |
 |-|-|-|
 | What to do | Prompt, `CLAUDE.md`, skills Claude picks up itself | Hooks, skills only you can start |
 | What it can touch | Auto mode's classifier | Deny rules, the sandbox in strict mode, managed settings |
@@ -60,7 +60,7 @@ Name the file, describe the symptom, say what "fixed" looks like, and state any 
 
 Hand over what you have: `@path` to include a file, paste a screenshot, or pipe output (`cat error.log | claude -p "what's going on here"`).
 
-`think step by step` / `be thorough` are ordinary prompt text, not keywords; the main control for thinking is the [effort level](https://code.claude.com/docs/en/model-config.md#adjust-effort-level). One phrase that still helps is **`be ambitious`**: Claude reads requests conservatively, so say so when you want edge cases and natural follow-ons handled (that's scope, which only you know). Vague prompts are fine when exploring.
+`think step by step` / `be thorough` are ordinary prompt text, not keywords; the main control for thinking is the [effort level](https://code.claude.com/docs/en/model-config.md#adjust-effort-level). Such wording can nudge Claude within its effort setting but won't lift it past it. One phrase that still helps is **`be ambitious`**: Claude reads requests conservatively, so say so when you want edge cases and natural follow-ons handled (that's scope, which only you know). Vague prompts are fine when exploring.
 
 ### Brainstorm with Claude First
 

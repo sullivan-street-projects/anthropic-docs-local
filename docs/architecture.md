@@ -1,23 +1,23 @@
 ---
 title: "Architecture Overview"
-generated_at: "2026-12-26T23:38:42.841Z"
+generated_at: "2026-12-29T14:12:01.689Z"
 generator: "scripts/generate-architecture.js"
 ---
 
 # Anthropic Docs Local - Architecture
 
-> Auto-generated from manifest.json on 2026-12-26
+> Auto-generated from manifest.json on 2026-12-29
 
 ## Overview
 
 | Metric | Value |
 |--------|-------|
-| Total Sources | 277 |
+| Total Sources | 284 |
 | Research Papers | 14 |
 | Categories | 12 |
 | Schema Version | 1.0.0 |
-| Last Full Update | 2026-12-22T00:00:00Z |
-| Last Discovery Run | 2026-12-22T00:00:00Z |
+| Last Full Update | 2026-12-29T00:00:00Z |
+| Last Discovery Run | 2026-12-29T00:00:00Z |
 
 ## Source Types Distribution
 
@@ -25,7 +25,7 @@ generator: "scripts/generate-architecture.js"
 |------|-------|-------------|
 | github-raw | 8 | Direct fetch from GitHub raw URLs |
 | github-api | 1 | GitHub API endpoint parsing |
-| web-extracted | 257 | WebFetch with content extraction |
+| web-extracted | 264 | WebFetch with content extraction |
 | manual | 9 | Agent-synthesized from internal docs |
 | arxiv-pdfs | 2 | Downloaded PDF papers |
 
@@ -33,7 +33,7 @@ generator: "scripts/generate-architecture.js"
 
 | Status | Count | Description |
 |--------|-------|-------------|
-| auto | 248 | High-confidence sources, auto-trusted |
+| auto | 255 | High-confidence sources, auto-trusted |
 | needs-review | 0 | Should be periodically human-verified |
 | human-verified | 0 | Recently verified by human |
 
@@ -93,6 +93,10 @@ generator: "scripts/generate-architecture.js"
 | [Claude Code What's New (Weekly Digest)](../claude-code/whats-new.md) | web-extracted | 0.9 |
 | [Boris Cherny: How I use Claude Code today (Dec 23, 2026)](../claude-code/staff/boris-cherny-how-i-use-claude-code-2026-12.md) | web-extracted | 0.85 |
 | [Boris Cherny on Lenny's Podcast (Feb 19, 2026)](../claude-code/staff/boris-cherny-lennys-podcast-2026-02.md) | web-extracted | 0.85 |
+| [Katelyn Lesse on The Pragmatic Engineer: How Anthropic builds software in 2026 (Nov 25, 2026)](../claude-code/staff/katelyn-lesse-pragmatic-engineer-2026-11.md) | web-extracted | 0.85 |
+| [Dianne Penn on Lenny's Podcast: Token maxing, the jagged edge, and living in the future (Jul 26, 2026)](../claude-code/staff/dianne-penn-lennys-podcast-2026-07.md) | web-extracted | 0.85 |
+| [Fiona Fung on Lenny's Podcast: What happens after coding is solved? (Jun 21, 2026)](../claude-code/staff/fiona-fung-lennys-podcast-2026-06.md) | web-extracted | 0.85 |
+| [Cat Wu on Lenny's Podcast: How Anthropic's product team moves faster than anyone else (Apr 23, 2026)](../claude-code/staff/cat-wu-lennys-podcast-2026-04.md) | web-extracted | 0.85 |
 
 ### cookbooks
 
@@ -355,6 +359,9 @@ generator: "scripts/generate-architecture.js"
 | [Discovering and exploiting vulnerabilities in critical, real-world software with Claude](../research/discovering-vulnerabilities-with-claude.md) | web-extracted | 0.85 |
 | [Finding logic bugs without general-purpose bug oracles](../research/finding-logic-bugs.md) | web-extracted | 0.85 |
 | [Progress on FlashProve: New features and improved efficiency](../research/progress-on-flashprove.md) | web-extracted | 0.85 |
+| [OSS Scanner: Early results and updates](../research/oss-scanner-dec-2026.md) | web-extracted | 0.85 |
+| [Tools for building a golden library for all of mathematics](../research/tools-for-a-golden-library.md) | web-extracted | 0.85 |
+| [Will Claude discover dark matter? No, but it can help (a lot)](../research/will-claude-discover-dark-matter.md) | web-extracted | 0.85 |
 
 ### sdks
 
@@ -432,7 +439,11 @@ anthropic-docs-local/
 │   ├── plugin-evals.md
 │   ├── whats-new.md
 │   ├── boris-cherny-how-i-use-claude-code-2026-12.md
-│   └── boris-cherny-lennys-podcast-2026-02.md
+│   ├── boris-cherny-lennys-podcast-2026-02.md
+│   ├── katelyn-lesse-pragmatic-engineer-2026-11.md
+│   ├── dianne-penn-lennys-podcast-2026-07.md
+│   ├── fiona-fung-lennys-podcast-2026-06.md
+│   └── cat-wu-lennys-podcast-2026-04.md
 ├── cookbooks/
 │   └── index.md
 ├── engineering/
@@ -666,7 +677,10 @@ anthropic-docs-local/
 │   ├── attack-surface-reduction.md
 │   ├── discovering-vulnerabilities-with-claude.md
 │   ├── finding-logic-bugs.md
-│   └── progress-on-flashprove.md
+│   ├── progress-on-flashprove.md
+│   ├── oss-scanner-dec-2026.md
+│   ├── tools-for-a-golden-library.md
+│   └── will-claude-discover-dark-matter.md
 ├── sdks/
 │   ├── README.md
 │   ├── CHANGELOG.md

@@ -2,7 +2,7 @@
 title: "Help Center Release Notes"
 source_url: "https://claude.com/changelog"
 source_type: "web-extracted"
-fetched_at: "2026-12-22T00:00:00Z"
+fetched_at: "2026-12-29T00:00:00Z"
 category: "release-notes"
 ---
 
@@ -14,9 +14,15 @@ Updates to Claude consumer and business applications.
 
 ---
 
-> Note: the live Help Center page is now a changelog list. Entries from November 10 to December 21, 2026 below come from its first page and the changelog RSS feed (titles only where no summary was available; entries from December 8 onward use each entry page's summary line, dated by each entry's published date on the site); entries between October 22 and November 9, 2026 were not retrievable from the first page or feed.
+> Note: the live Help Center page is now a changelog list. Entries from November 10 to December 22, 2026 below come from its first page and the changelog RSS feed (titles only where no summary was available; entries from December 8 onward use each entry page's summary line, dated by each entry's published date on the site); entries between October 22 and November 9, 2026 were not retrievable from the first page or feed.
 
 ## December 2026
+
+### December 22, 2026
+
+- The experimental advisor in Claude Code turns off in January: Starting January 5, 2027, the experimental advisor feature turns off in the Claude Code CLI, Claude Desktop, and VS Code when you use Claude Code through Anthropic's own API and apps (except Claude Enterprise in AWS Marketplace). For now you can turn it back on with an environment variable; advisor calls then count toward plan usage limits or are billed.
+- Console API keys can now only view and test telemetry destinations: To add, change, or delete a telemetry destination, use the Console, an admin sign-in to the `ant` CLI, or a service account's admin token instead of a Console API key.
+- Projects can now message each other: You can now let one project message your other projects, in beta on Pro, Max, and Ultra plans.
 
 ### December 21, 2026
 

@@ -1,41 +1,6 @@
 {
   "pending": [
     {
-      "url": "https://www.youtube.com/watch?v=mY9lemOtqmU",
-      "title": "The latest from our biology team",
-      "date": "2026-12-17",
-      "feed": "youtube-anthropic",
-      "transcript": "apify"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=1I5ty4lQl2c",
-      "title": "What could AI help us discover?",
-      "date": "2026-12-16",
-      "feed": "youtube-anthropic",
-      "transcript": "apify"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=eog15BLdmh4",
-      "title": "What could AI help us discover?",
-      "date": "2026-12-11",
-      "feed": "youtube-anthropic",
-      "transcript": "apify"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=RgXOg5SzkWM",
-      "title": "Welcome to Anthropic",
-      "date": "2026-12-11",
-      "feed": "youtube-anthropic",
-      "transcript": "apify"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=qLA1x2ytak8",
-      "title": "Inside Anthropic: Our new podcast",
-      "date": "2026-12-11",
-      "feed": "youtube-anthropic",
-      "transcript": "apify"
-    },
-    {
       "url": "https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in",
       "title": "How Anthropic builds software in 2026 with Katelyn Lesse",
       "date": "2026-11-25",
@@ -43,53 +8,11 @@
       "transcript": null
     },
     {
-      "url": "https://www.youtube.com/watch?v=sof3vW4mHTs",
-      "title": "The making of Anthropic",
-      "date": "2026-11-19",
-      "feed": "youtube-anthropic",
-      "transcript": "apify"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=JDsFHmq9hlA",
-      "title": "What we make of this moment, will make this moment.",
-      "date": "2026-11-19",
-      "feed": "youtube-anthropic",
-      "transcript": "apify"
-    },
-    {
       "url": "https://www.lennysnewsletter.com/p/a-mind-expanding-conversation-on",
       "title": "Inside the black box of AI: How AI models actually think | Emmanuel Ameisen (Anthropic)",
       "date": "2026-10-18",
       "feed": "lennys-podcast",
       "transcript": "https://api.substack.com/feed/podcast/transcript/219139599/eac1b934e9c10d720aa04f139b17728a.vtt"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=DdCEmlAydcw",
-      "title": "Inside Anthropic's molecular biology lab",
-      "date": "2026-09-23",
-      "feed": "youtube-anthropic",
-      "transcript": "apify"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=UxJZrCFzTHY",
-      "title": "Model Hardware Standard: AI operating physical equipment",
-      "date": "2026-08-28",
-      "feed": "youtube-anthropic",
-      "transcript": "apify"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=djVUCj5i4sw",
-      "title": "We're building a way for AI models to connect to any device and run real experiments.",
-      "date": "2026-08-27",
-      "feed": "youtube-anthropic",
-      "transcript": "apify"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=P1zBiAQU1IA",
-      "title": "AI models can now help run physical science experiments",
-      "date": "2026-08-27",
-      "feed": "youtube-anthropic",
-      "transcript": "apify"
     },
     {
       "url": "https://www.lennysnewsletter.com/p/anthropics-first-technical-pm-on",
@@ -136,7 +59,19 @@
     "https://www.youtube.com/watch?v=1tyywaRhWck": "launch announcement",
     "https://www.youtube.com/watch?v=uVS88gnaxcg": "launch announcement",
     "https://www.youtube.com/watch?v=ROF2Nv_KjOM": "launch announcement",
-    "https://www.youtube.com/watch?v=iF5IWjOWcA4": "public opinion on AI, not staff practices"
+    "https://www.youtube.com/watch?v=iF5IWjOWcA4": "public opinion on AI, not staff practices",
+    "https://latent.space/p/ainews-declaude/": "news roundup, no staff practices",
+    "https://www.youtube.com/watch?v=mY9lemOtqmU": "biology lab clip, no working practices",
+    "https://www.youtube.com/watch?v=DdCEmlAydcw": "biology lab clip, no working practices",
+    "https://www.youtube.com/watch?v=1I5ty4lQl2c": "launch/brand clip, no working practices",
+    "https://www.youtube.com/watch?v=eog15BLdmh4": "launch/brand clip, no working practices",
+    "https://www.youtube.com/watch?v=RgXOg5SzkWM": "launch/brand clip, no working practices",
+    "https://www.youtube.com/watch?v=qLA1x2ytak8": "launch/brand clip, no working practices",
+    "https://www.youtube.com/watch?v=sof3vW4mHTs": "launch/brand clip, no working practices",
+    "https://www.youtube.com/watch?v=JDsFHmq9hlA": "launch/brand clip, no working practices",
+    "https://www.youtube.com/watch?v=UxJZrCFzTHY": "Model Hardware Standard / physical experiments clip, no working practices",
+    "https://www.youtube.com/watch?v=djVUCj5i4sw": "Model Hardware Standard / physical experiments clip, no working practices",
+    "https://www.youtube.com/watch?v=P1zBiAQU1IA": "Model Hardware Standard / physical experiments clip, no working practices"
   },
   "apify_spend": {
     "date": "2026-12-26",

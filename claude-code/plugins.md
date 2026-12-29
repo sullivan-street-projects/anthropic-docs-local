@@ -2,7 +2,7 @@
 title: "Claude Code Plugins"
 source_url: "https://code.claude.com/docs/en/plugins"
 source_type: "manual"
-fetched_at: "2026-12-22T00:00:00Z"
+fetched_at: "2026-12-29T00:00:00Z"
 category: "claude-code"
 ---
 
@@ -42,9 +42,9 @@ An enabled plugin is part of every session, not only the ones where you use it:
 
 - **Context and usage**: for each skill, agent, and command Claude can invoke on its own, the name and description sit in Claude's context on every turn, counting toward usage and leaving less room in the context window even when nothing from the plugin runs. Full text loads only when used. MCP servers follow MCP tool search.
 - **Processes**: the plugin's MCP servers run alongside each session where it's enabled, and its hooks fire at their events.
-- **Permissions**: what the plugin runs, it runs as you.
+- **Permissions**: what the plugin runs, it runs as you. Review it first per the `plugins/security` page.
 
-To check footprint: before installing, open the plugin from the **Marketplaces** tab in `/plugin` (official-marketplace plugins show a **Context cost** estimate); after installing, the **Installed** tab's **Not used recently** group lists plugins you could turn off; to stop one without uninstalling, disable it with `/plugin` or `claude plugin disable`.
+To check footprint: before installing, open the plugin from the **Marketplaces** tab in `/plugin` (official-marketplace plugins show a **Context cost** estimate); after installing, `plugins/measure` shows how to read a plugin's footprint and the **Installed** tab's **Not used recently** group lists plugins you could turn off; to stop one without uninstalling, disable it with `/plugin` or `claude plugin disable`.
 
 ### Get plugins from a marketplace
 
@@ -52,7 +52,9 @@ A marketplace is a repository or directory with a `.claude-plugin/marketplace.js
 
 Claude Code adds Anthropic's official marketplace the first time you start an interactive terminal session, unless a managed policy blocks it. It does not add the community marketplace on its own. Topic-specific and deprecated Anthropic marketplaces are listed on the `anthropic-marketplaces` page; you can also browse the official marketplace at claude.com/marketplace/plugins.
 
-A plugin is available in a session only when it is present at each layer: **Settings** (marketplaces added and plugins enabled), **Disk** (`~/.claude/plugins/` holds what was fetched and installed), and **Session** (plugins load at startup or on reload).
+While developing a plugin, load it straight from its folder with `--plugin-dir` instead of a marketplace.
+
+A plugin is available in a session only when it is present at each layer: **Settings** (marketplaces added and plugins enabled), **Disk** (`~/.claude/plugins/` holds what was fetched and installed), and **Session** (plugins load at startup or on reload). The `plugins/loading` reference covers the rules at each layer, including which settings file takes precedence and where the files are on disk.
 
 ### Marketplace tiers
 
