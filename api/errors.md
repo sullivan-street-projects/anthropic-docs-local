@@ -2,7 +2,7 @@
 title: "API Errors"
 source_url: "https://platform.claude.com/docs/en/api/errors"
 source_type: "web-extracted"
-fetched_at: "2026-12-22T00:00:00Z"
+fetched_at: "2026-12-29T00:00:00Z"
 category: "api"
 ---
 
@@ -14,20 +14,21 @@ To find the SDK error that an API error becomes, see [SDK error types](#sdk-erro
 
 The API follows a predictable HTTP error code format:
 
-- 400 - `invalid_request_error`: There's an issue with the format or content of your request. The API might also use this error type for other 4XX status codes not listed in this section. The API also returns a 400 when usage reaches an organization or workspace [spend limit you set](https://platform.claude.com/docs/en/api/rate-limits#setting-your-own-spend-limit); limits on the Claude Code workspace are the exception and can return a 429 instead. If the message names a problem with your request, look for it in [Common validation errors](#common-validation-errors).
-  - On [models later than Claude 5.5](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models), output that never matches your schema usually returns a 200 with `stop_reason: "schema_enforcement_failed"`. Some requests return an error instead. See [Where the result differs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches#where-the-result-differs).
-- 401 - `authentication_error`: There's an issue with your credential (for example, an API key that's malformed, revoked, or expired; see [Key expiration](https://platform.claude.com/docs/en/manage-claude/api-keys#key-expiration)). On Claude Platform on AWS, this can also indicate a problem with your AWS credentials or SigV4 signature; on Claude Models on Google Cloud (Anthropic managed), a problem with your Google Cloud credentials. For the credentials you can send, see [Authentication](https://platform.claude.com/docs/en/manage-claude/authentication).
+- 400 - `invalid_request_error`: There's an issue with the format or content of your request. The API might also use this error type for other 4XX status codes not listed in this section. The API also returns a 400 when usage reaches an organization or workspace [spend limit you set](https://platform.claude.com/docs/en/api/rate-limits#setting-your-own-spend-limit); limits on the [Claude Code workspace](https://platform.claude.com/docs/en/manage-claude/workspaces#claude-code-workspace) are the exception and can return a 429 instead. If the message names a problem with your request, look for it in [Common validation errors](#common-validation-errors).
+- 401 - `authentication_error`: There's an issue with your credential (for example, an API key that's malformed, revoked, or expired; see [Key expiration](https://platform.claude.com/docs/en/manage-claude/api-keys#key-expiration)). On Claude Platform on AWS, this can also indicate a problem with your AWS credentials or SigV4 signature; on Claude Models on Google Cloud (Anthropic managed), a problem with your [Google Cloud credentials](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#authentication). For the credentials you can send, see [Authentication](https://platform.claude.com/docs/en/manage-claude/authentication). To create a key, see [Get your Claude API key](https://platform.claude.com/docs/en/get-api-key).
   - A 401 whose message begins `CORS requests are not allowed for this Organization` is not a problem with your credential. The request includes an `Origin` header (which browsers add), and a setting on your organization or workspace blocks requests sent directly from a browser. The message continues `because of custom retention settings` (only for data retention arrangements, such as zero data retention) or `because of its settings` (every other setting that blocks browser requests). No change to the browser request fixes it. Send the request from your own back end; see [Browser-based applications](https://platform.claude.com/docs/en/manage-claude/authentication#browser-based-applications).
 - 402 - `billing_error`: There's an issue with your billing or payment information. Check your payment details in the Claude Console, or in AWS Marketplace if you're using Claude Platform on AWS.
-- 403 - `permission_error`: Your API key does not have permission to use the specified resource. Check your organization's access and workspace settings in the Claude Console. On Claude Models on Google Cloud (Anthropic managed), also check that `claude.googleapis.com` is enabled on your project and that the caller's IAM role allows the request; a 403 saying `Permission 'UNKNOWN' denied` means the request path isn't offered by Google Cloud, so no IAM role fixes it.
+- 403 - `permission_error`: Your API key does not have permission to use the specified resource. Check your organization's access and workspace settings in the Claude Console.
+  - In Claude Code and the Claude Agent SDK, continuing a conversation from another organization can cause a 403. For the fix, see [A 403 error for a conversation from another organization](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#another-organization-403).
+  - On Claude Models on Google Cloud (Anthropic managed), Google Cloud checks each request before forwarding it to Anthropic: check that `claude.googleapis.com` is enabled on your project and that the caller's [IAM role](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#iam-roles) allows the request; a 403 saying `Permission 'UNKNOWN' denied` means the request path isn't offered by Google Cloud, so no IAM role fixes it.
 - 404 - `not_found_error`: The requested resource was not found. Check the endpoint path and any resource IDs in the request URL.
 - 409 - `conflict_error`: The request conflicts with the current state of a resource. For example, the resource was modified concurrently, or a value that must be unique is already in use. Resolve the conflict, then retry the request.
 - 413 - `request_too_large`: Request exceeds the maximum allowed number of bytes. See [Request size limits](#request-size-limits) for per-endpoint maximums.
 - 429 - `rate_limit_error`: Your organization has hit a [rate limit](https://platform.claude.com/docs/en/api/rate-limits), reached its usage tier's monthly spend cap, or reached a spend limit on the Claude Code workspace. A tier spend-cap 429 has no `retry-after` header and keeps failing until access resumes (see [Reaching your spend cap](https://platform.claude.com/docs/en/api/rate-limits#reaching-your-spend-cap)). A sharp increase in usage can also cause a 429 even while you're under your rate limits; see [Ramp limits](https://platform.claude.com/docs/en/api/rate-limits#ramp-limits). To tell the spend cap from a rate limit in code, check the [error code](#error-codes).
-  - On models later than Claude 5.5, a 429 can have the error code `schema_compilation_rate_limit_exceeded`: your organization used up its share of the time to compile JSON output schemas. Retry later, or send fewer different schemas. See [Schema compilation](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#schema-compilation).
+  - A 429 can also have the error code `schema_compilation_rate_limit_exceeded`: your organization used up its share of the time to compile JSON output schemas. Retry later, or send fewer different schemas. See [Schema compilation](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#schema-compilation) in Structured outputs schema rules.
 - 500 - `api_error`: An unexpected error has occurred internal to Anthropic's systems. Don't retry if the response's `x-should-retry` header is `false` (see [Retries](#retries)). If the error persists, contact support with the [request ID](#request-id). If the error type is `timeout_error` instead, see the 504 entry.
 - 504 - `timeout_error`: The request timed out while processing. The API also returns `timeout_error` with other status codes, such as a 500 when a request reaches the server's time limit before the response starts. For long-running Messages API requests, use the [streaming Messages API](https://platform.claude.com/docs/en/build-with-claude/streaming). See [Long requests](#long-requests).
-- 529 - `overloaded_error`: The API is temporarily overloaded. A 529 can occur when the API experiences high traffic across all users. On models later than Claude 5.5, a 529 can also mean that the API can't compile your JSON output schema right now; retry later (see [Schema compilation](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#schema-compilation)).
+- 529 - `overloaded_error`: The API is temporarily overloaded. A 529 can occur when the API experiences high traffic across all users. A 529 can also mean that the API can't compile your JSON output schema right now; retry later (see [Schema compilation](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#schema-compilation) in Structured outputs schema rules).
 
 When receiving a [streaming](https://platform.claude.com/docs/en/build-with-claude/streaming) response over server-sent events (SSE), an error can occur after the API returns a 200 response. In that case, error handling doesn't follow these standard mechanisms. See [Error events](https://platform.claude.com/docs/en/build-with-claude/streaming#error-events) for the shape of mid-stream errors. The SDK doesn't retry an error in a stream; to catch one, see [Handle an error in a stream](https://platform.claude.com/docs/en/api/handle-errors#handle-an-error-in-a-stream).
 
@@ -40,7 +41,7 @@ For each failed attempt, the SDK determines two things:
 - **Whether the SDK retries:** If the response has an `x-should-retry` header (`true` or `false`), the SDK follows it. Otherwise, the SDK retries connection errors, timeouts, and the statuses 408, 409, 429, and 500 and above.
 - **How long the SDK waits:** If the response has a `retry-after` header, the SDK waits as long as the header says. Otherwise, it uses exponential backoff from 0.5 to 8 seconds.
 
-The Go SDK retries some create methods in fewer cases. Without the SDK, follow `x-should-retry` and `retry-after` in your own code and use backoff and a retry limit.
+The Go SDK retries some create methods in fewer cases; see [Retries for create methods in the Go SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/go#retries-for-create-methods). Without the SDK, follow `x-should-retry` and `retry-after` in your own code and use backoff and a retry limit.
 
 ## Request size limits
 
@@ -200,6 +201,8 @@ console.log(message.content);
 
 See [Streaming Messages](https://platform.claude.com/docs/en/build-with-claude/streaming#get-the-final-message-without-handling-events) for more details.
 
+If a request can reach the server's time limit, you can enable Resumable Messages, which are in beta. A request that reaches the limit then ends in a 200 response with `stop_reason: "server_timeout"` instead of a `timeout_error`. To enable them, see [Resumable Messages](https://platform.claude.com/docs/en/build-with-claude/resumption). For the limit and the exceptions, see [Server timeout](https://platform.claude.com/docs/en/build-with-claude/resumption-requests#server-timeout).
+
 ## Common validation errors
 
 ### Prefill not supported
@@ -246,7 +249,7 @@ Models that support only extended thinking (Claude 4.5 and earlier models) rejec
 adaptive thinking is not supported on this model
 ```
 
-Use `thinking: {"type": "enabled", "budget_tokens": N}` on these models; see [Extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking) for the configuration.
+Use `thinking: {"type": "enabled", "budget_tokens": N}` on these models; see [Extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking) for the configuration and the [symptom-first fix for the adaptive thinking error](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#error-thinking-type-adaptive) in Thinking troubleshooting.
 
 ### Thinking cannot be disabled
 

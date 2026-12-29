@@ -2,7 +2,7 @@
 title: "CLI, SDKs, and Libraries"
 source_url: "https://platform.claude.com/docs/en/api/client-sdks"
 source_type: "web-extracted"
-fetched_at: "2026-12-22T00:00:00Z"
+fetched_at: "2026-12-29T00:00:00Z"
 category: "sdks"
 ---
 
@@ -43,14 +43,14 @@ Each major version of a client SDK sends one API version by default. To move to 
 
 | Tool       | Latest version | Package                                     |
 | :--------- | :------------- | :------------------------------------------ |
-| ant CLI    | `2.23.0`       | `github.com/anthropics/anthropic-cli`       |
-| Python     | `2.24.0`       | `anthropic` on PyPI                         |
-| TypeScript | `1.24.0`       | `@anthropic-ai/sdk`                         |
-| C#         | `13.24.0`      | `Anthropic` on NuGet                        |
-| Go         | `2.26.0`       | `github.com/anthropics/anthropic-sdk-go/v2` |
-| Java       | `3.26.0`       | `com.anthropic:anthropic-java`              |
-| PHP        | `1.24.0`       | `anthropic-ai/sdk` on Packagist             |
-| Ruby       | `2.24.0`       | `anthropic` on RubyGems                     |
+| ant CLI    | `2.24.0`       | `github.com/anthropics/anthropic-cli`       |
+| Python     | `2.25.0`       | `anthropic` on PyPI                         |
+| TypeScript | `1.25.0`       | `@anthropic-ai/sdk`                         |
+| C#         | `13.25.0`      | `Anthropic` on NuGet                        |
+| Go         | `2.27.0`       | `github.com/anthropics/anthropic-sdk-go/v2` |
+| Java       | `3.27.0`       | `com.anthropic:anthropic-java`              |
+| PHP        | `1.25.0`       | `anthropic-ai/sdk` on Packagist             |
+| Ruby       | `2.25.0`       | `anthropic` on RubyGems                     |
 
 The same versions are available as JSON at `https://platform.claude.com/docs/sdk-versions.json`.
 

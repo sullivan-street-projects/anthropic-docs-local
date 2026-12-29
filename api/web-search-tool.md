@@ -2,13 +2,13 @@
 title: "Web Search Tool"
 source_url: "https://platform.claude.com/docs/en/docs/agents-and-tools/tool-use/web-search-tool"
 source_type: "web-extracted"
-fetched_at: "2026-12-22T00:00:00Z"
+fetched_at: "2026-12-29T00:00:00Z"
 category: "api"
 ---
 
 # Web Search Tool
 
-**API support**: On the Messages API, add a `web_search` tool to the request's `tools`; settings such as `max_uses`, domain lists and `user_location` go on that tool. On Managed Agents, web search is on by default in the agent toolset (domain lists and `user_location` go on the toolset's `web_search` entry; `max_uses`, `citations` and `cache_control` are not available).
+**API support**: On the Messages API, add a `web_search` tool to the request's `tools`; settings such as `max_uses`, domain lists and `user_location` go on that tool. On Managed Agents, web search is on by default in the agent toolset, without `max_uses`, `citations` or `cache_control` (domain lists and `user_location` go on the toolset's `web_search` entry; see Domain Filtering and Localization below).
 
 The web search tool gives Claude direct access to real-time web content, allowing it to answer questions with up-to-date information beyond its knowledge cutoff. The response includes citations for sources drawn from search results.
 
@@ -190,6 +190,8 @@ Failed searches count against the limit. If Claude calls web search directly mor
 
 A turn can span several requests: a request continues a turn when it resumes after `pause_turn` or when its last message contains only `tool_result` blocks. Searches from earlier requests in that turn count against the limit, unless Claude ran them from code execution through dynamic filtering.
 
+If you resume a turn with a resumption token, `max_uses` applies to each request, not to the whole turn. The turn can then make more than `max_uses` calls. For Resumable Messages, which are in beta, see [Controlling spend](https://platform.claude.com/docs/en/build-with-claude/resumption-pricing#controlling-spend) in Resumable Messages pricing.
+
 ### Domain Filtering
 
 Provide `allowed_domains` or `blocked_domains`, not both. If a request includes both, the API returns a 400 error. Entries are bare domains with an optional path, for example `example.com` or `example.com/blog`, without a scheme. For the full domain filtering rules, see Domain filtering in the Server tools guide. On Claude Managed Agents, set these fields (and `user_location`) on the `web_search` entry of the agent toolset.
@@ -340,6 +342,8 @@ Possible error codes:
 The API can pause a long-running search turn and return `stop_reason: "pause_turn"`. To continue, send the paused assistant message back unchanged in a new request.
 
 If Claude calls web search and one of your client tools in the same group of parallel tool calls, the API returns `stop_reason: "tool_use"` instead and does not run the search yet. To continue, return the client tool results, and the API runs the search in the next request (see "Mixing server tools and client tools in one turn" and "The server-side loop and pause_turn" in the Server tools guide).
+
+If the request enables Resumable Messages, which are in beta, continue a `pause_turn` response with its resumption token. A continuation request that enables Resumable Messages and has no token can return a 400 error. For the steps, see [Server tools](https://platform.claude.com/docs/en/build-with-claude/resumption-special-cases#server-tools) in Resumable Messages with other features.
 
 ## Prompt Caching
 

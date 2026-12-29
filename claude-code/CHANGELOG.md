@@ -2,10 +2,22 @@
 title: "Claude Code CHANGELOG"
 source_url: "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md"
 source_type: "github-raw"
-fetched_at: "2026-12-22T00:00:00Z"
+fetched_at: "2026-12-29T00:00:00Z"
 category: "claude-code"
 ---
 # Changelog
+
+## 2.1.358
+
+- Windows: Improved auto mode to check an `rm` in Git Bash whose target isn't written out, such as `cd out && rm -rf *`, instead of asking or refusing
+
+## 2.1.357
+
+- Bug fixes and reliability improvements
+
+## 2.1.356
+
+- Bug fixes and reliability improvements
 
 ## 2.1.355
 

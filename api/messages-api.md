@@ -2,7 +2,7 @@
 title: "Messages API"
 source_url: "https://platform.claude.com/docs/en/api/messages"
 source_type: "web-extracted"
-fetched_at: "2026-12-22T00:00:00Z"
+fetched_at: "2026-12-29T00:00:00Z"
 category: "api"
 ---
 
@@ -226,7 +226,7 @@ Custom sequences that cause the model to stop generating. The stop sequence itse
 
 ### `stream` (boolean)
 
-Enable incremental streaming of the response using server-sent events (SSE). See the Streaming documentation for details.
+Enable incremental streaming of the response using server-sent events (SSE). When `true`, SDKs return a raw event stream. In the TypeScript, Python and Ruby SDKs, the recommended way to stream is `messages.stream()`, which sets `stream` for you and accumulates the events into the final message. See the Streaming documentation for details.
 
 ### `metadata` (object)
 
@@ -516,14 +516,14 @@ The token counting endpoint accepts the same request-shaping parameters as the M
 
 On the Messages API, some errors carry an `error.details.error_code` in the response body (on a streaming call these apply only to rejections before the stream starts). Examples by HTTP status:
 
-- 400: `available_tools_limit_exceeded`, `claude_code_version_too_old`, `claude_code_key_creator_not_member`, `cmek_key_disabled`, `cmek_key_network_blocked`, `cmek_not_approved` (Anthropic has not approved, or has paused or withdrawn approval of, customer-managed encryption keys for the organization, project, or user profile), `compaction_*` (for example `compaction_block_ambiguous`, `compaction_block_misplaced`, `compaction_content_mismatch`, `compaction_incomplete_turn`, `compaction_nothing_to_summarize`, `compaction_signature_invalid`, `compaction_too_many_tool_references`, `compaction_tool_changes_mismatch`), `image_dimensions_too_large`, `inference_geo_required` (no `inference_geo` and no usable workspace default), `media_download_failed` / `media_processing_failed` (image or document blocks that can't be downloaded or processed; `details.paths` lists them), `organization_on_hold`, `organization_url_fetch_disabled`, `request_body_encoding_invalid` / `request_body_encoding_unsupported`, `request_json_values_limit_exceeded` (too many JSON values in the body), `thread_*` (for example `thread_already_continued`, `thread_continue_in_flight`, `thread_fingerprint_mismatch`, `thread_unsupported_request`), `tool_name_conflict`, `tool_reference_unresolved`, `user_profile_required`
+- 400: `access_transparency_not_approved` (Access Transparency applies and Anthropic has not approved it for the request's user profile or organization), `available_tools_limit_exceeded`, `claude_code_version_too_old`, `claude_code_key_creator_not_member`, `cmek_key_disabled`, `cmek_key_network_blocked`, `cmek_not_approved` (Anthropic has not approved, or has paused or withdrawn approval of, customer-managed encryption keys for the organization, project, or user profile), `compaction_*` (for example `compaction_block_ambiguous`, `compaction_block_misplaced`, `compaction_content_mismatch`, `compaction_incomplete_turn`, `compaction_nothing_to_summarize`, `compaction_signature_invalid`, `compaction_too_many_tool_references`, `compaction_tool_changes_mismatch`), `human_review_exemption_not_approved` (human review is off for the request and Anthropic has not approved that for the user profile or organization), `image_dimensions_too_large`, `inference_geo_required` (no `inference_geo` and no usable workspace default), `media_download_failed` / `media_processing_failed` (image or document blocks that can't be downloaded or processed; `details.paths` lists them), `organization_on_hold`, `organization_url_fetch_disabled`, `request_body_encoding_invalid` / `request_body_encoding_unsupported`, `request_json_values_limit_exceeded` (too many JSON values in the body), `storage_not_approved` (Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile, or has paused or withdrawn approval), `thread_*` (for example `thread_already_continued`, `thread_continue_in_flight`, `thread_fingerprint_mismatch`, `thread_unsupported_request`), `tool_name_conflict`, `tool_reference_unresolved`, `user_profile_required`
 - 402: `linked_organization_billing_unavailable`, `linked_organization_spend_limit_reached`
 - 403: `linked_billing_required` (organization may only send requests billed to a customer through Linked billing), `organization_media_urls_disabled` (an admin turned off URL sources for images and documents in the Console), `user_profile_billing_not_authorized`, `user_profile_not_billable`
 - 404: `thread_not_found`
 - 409: `skill_read_blocked_undecryptable`
 - 413: `request_body_too_large_after_decoding`
 - 429: `contract_spend_limit_reached`, `enforced_spend_limit_reached`, `ramp_limit_exceeded`, `schema_compilation_rate_limit_exceeded` (JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit; retry after `retry-after`)
-- 503: `cmek_key_unreachable`, `storage_not_ready`
+- 503: `authorization_check_inconclusive` (a required authorization check could not be completed; retrying will not help), `authorization_check_unavailable` (one of the organization's approvals could not be read right now; retry, after `Retry-After` if given), `cmek_key_unreachable`, `storage_not_ready`
 - 529: `compaction_unavailable`
 
 The token counting endpoint can also return 400 `document_text_limit_exceeded` (PDFs hold too much text, or cited documents and web search results split into too many sentences).

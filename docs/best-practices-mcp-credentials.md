@@ -2,7 +2,7 @@
 title: "Best Practices: MCP Server Credential Management & Access Control"
 source_url: "https://code.claude.com/docs/en/mcp"
 source_type: "manual"
-fetched_at: "2026-12-22T00:00:00Z"
+fetched_at: "2026-12-29T00:00:00Z"
 category: "claude-code"
 ---
 
@@ -344,7 +344,9 @@ When a server you already signed in to rejects your stored token with `401`: if 
 
 Removing a remote server (`claude mcp remove`) deletes the OAuth tokens and client registration Claude Code stored, but doesn't revoke them at the authorization server; to revoke where the authorization server supports it, run `claude mcp logout <name>` first.
 
-On the v2 MCP client runtime (default on several platforms from v2.1.274), Claude Code fails an OAuth sign-in whose authorization response names an unexpected issuer, and sends OAuth credentials only to an HTTPS token endpoint (or `localhost`, `127.0.0.1`, `::1`).
+On v2.1.323+ Claude Code uses only the v2 MCP client runtime: it fails an OAuth sign-in whose authorization response names an unexpected issuer, and sends OAuth credentials only to an HTTPS token endpoint (or `localhost`, `*.localhost`, `127.0.0.1`, `::1`); an `http://` token endpoint elsewhere, such as a device on your local network, fails sign-in. Setting `MCP_SDK_GENERATION=v1` runs the runtime in compatibility mode, which drops both checks: a sign-in can then complete during an authorization-server mix-up attack and credentials can cross the network unencrypted, so remove the variable once your servers work without it.
+
+To sign out, select the server in `/mcp` and choose **Clear authentication**: Claude Code deletes the stored tokens and, if the authorization server supports revocation, asks it to revoke them. If the service lists apps connected to your account, remove Claude Code there too. Sign out of a claude.ai connector by disconnecting it at claude.ai/customize/connectors.
 
 ### Command-Line OAuth Login
 
@@ -738,7 +740,7 @@ If an HTTP or SSE server disconnects mid-session, Claude Code automatically reco
 
 Initial HTTP/SSE connections also retry up to three times on transient errors (5xx, connection refused, timeout). Authentication and not-found errors are not retried, except when a `headersHelper` is the only source of the `Authorization` header (it re-runs and may pick up a fresh credential).
 
-A remote server you've used before can show a `cached` status in `/mcp` (tool list loaded from a previous session; connects on first use; v2.1.221+). The discovery cache is off by default unless a gradual rollout enabled it; set `MCP_DISCOVERY_CACHE=1` to turn it on or `0` to keep it off.
+A remote server you've used before can show a `cached` status in `/mcp` (tool list loaded from a previous session; connects on first use; v2.1.221+). The discovery cache is off by default unless a gradual rollout enabled it; set `MCP_DISCOVERY_CACHE=1` to turn it on or `0` to keep it off, or `"discoveryCache": false` on one server to keep it out of the cache.
 
 As of v2.1.191, capability discovery requests (`tools/list`, `prompts/list`, `resources/list`) also retry transient errors up to three times with short backoff.
 

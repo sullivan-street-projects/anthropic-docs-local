@@ -2,7 +2,7 @@
 title: "Claude Code Features"
 source_url: "https://code.claude.com/docs/en/features-overview"
 source_type: "manual"
-fetched_at: "2026-12-22T00:00:00Z"
+fetched_at: "2026-12-29T00:00:00Z"
 category: "claude-code"
 ---
 
@@ -22,13 +22,14 @@ Claude Code combines a model that reasons about your code with built-in tools fo
 | **Output Style**            | Instructions that set Claude's role, tone, and response format for a whole session    | A voice, length, or format you want in every response, or Claude working as something other than a software engineer | The built-in Concise style for shorter responses; a custom style that answers every question with a diagram first |
 | **Skills**                  | Instructions, knowledge, and workflows Claude can use                                 | Reusable content, reference docs, repeatable tasks                                                                   | `/deploy` runs your deployment checklist; API docs skill with endpoint patterns                                   |
 | **Subagents**               | Isolated execution context that returns summarized results                            | Context isolation, parallel tasks, specialized workers                                                               | Research task that reads many files but returns only key findings                                                 |
-| **Dynamic Workflows**       | Script Claude writes that runs many subagents in the background, returning one result | Work that outgrows a handful of subagents, or findings you want cross-checked                                        | Audit a whole codebase, with a second set of agents verifying each finding                                        |
+| **Dynamic Workflows**       | Script Claude writes that runs many subagents in the background                       | Work that outgrows a handful of subagents, or findings you want cross-checked                                        | Audit a whole codebase, with a second set of agents verifying each finding                                        |
 | **Cross-Session Messaging** | Claude delivers a message from one of your sessions to another                        | Sessions you run yourself that need each other's findings mid-task                                                   | One session warns another that a change it made breaks what the other is building on                              |
 | **Code Intelligence**       | Language-server navigation and diagnostics                                            | Typed languages, large codebases where grep is slow or imprecise                                                     | Jump to a symbol's definition instead of reading the whole file                                                   |
 | **MCP**                     | Connect to external services                                                          | External data or actions                                                                                             | Query your database, post to Slack, control a browser                                                             |
 | **Hooks**                   | Script, HTTP request, MCP tool call, prompt, or subagent triggered by events          | Automation that must run on every matching event                                                                     | Run ESLint after every file edit                                                                                  |
 | **Artifacts**               | Publish session output as a private, interactive web page                             | Output you want to see or share visually rather than as terminal text                                                | An incident timeline that updates as Claude investigates                                                          |
-| **Plugins**                 | Package and distribute feature sets (skills, hooks, subagents, MCP servers)           | Reuse across repos, share with teams via marketplaces                                                                | Namespaced skills like `/my-plugin:review`                                                                        |
+
+**Plugins** are the packaging layer, not a row in the table: a plugin bundles skills, hooks, subagents, and MCP servers into a single installable unit. Plugin skills are namespaced (like `/my-plugin:review`) so multiple plugins can coexist. Use plugins to reuse the same setup across repositories or distribute it via a marketplace.
 
 ## Built-in Tools
 
@@ -64,7 +65,7 @@ Research preview feature for Opus 4.6 that provides ~2.5x faster output at the s
 
 ## Build Your Setup Over Time
 
-You don't need to configure everything up front. Each feature has a recognizable trigger:
+You don't need to configure everything up front. Each feature has a recognizable trigger, and most teams add them in roughly this order:
 
 | Trigger                                                                          | Add                                                  |
 | -------------------------------------------------------------------------------- | ---------------------------------------------------- |
@@ -147,6 +148,8 @@ Run `/mcp` to see each MCP server's connection status and `/context all` to see 
 *By default, skill descriptions load at session start so Claude can decide when to use them. Set `disable-model-invocation: true` in a skill's frontmatter to keep its description out of Claude's context until you invoke it manually. This reduces context cost to zero for skills you only trigger yourself. For skills you didn't write, set `skillOverrides` in settings to do the same without editing the file.
 
 ## Comparing Similar Features
+
+For a deeper walkthrough of choosing between features, the page points to the blog post [Steering Claude Code: when to use CLAUDE.md, skills, hooks, and subagents](https://claude.com/blog/steering-claude-code-skills-hooks-rules-subagents-and-more).
 
 ### Skill vs Subagent
 
@@ -406,5 +409,8 @@ claude -p 'parse logs' --output-format stream-json
 - [CLI Reference](https://code.claude.com/docs/en/cli-usage)
 - [Remote Control](https://code.claude.com/docs/en/remote-control)
 - [Chrome Integration](https://code.claude.com/docs/en/chrome)
+- [Plugins overview](https://code.claude.com/docs/en/plugins/overview.md)
+- [Code intelligence plugins](https://code.claude.com/docs/en/plugins/code-intelligence.md)
+- [Create a marketplace](https://code.claude.com/docs/en/plugins/create-marketplace.md)
 - [Artifacts](https://code.claude.com/docs/en/artifacts)
 - [Channels](https://code.claude.com/docs/en/channels)
